@@ -1,0 +1,11 @@
+<p-toast [breakpoints]="{
+    '1920px': { width: '30rem', position: 'top-right' },
+    '1366px': { width: '25rem', position: 'top-right' },
+    '1024px': { width: '22rem', position: 'top-center' },
+    '768px':  { width: '20rem', position: 'top-center' },
+    '480px':  { width: '90%', position: 'bottom-center' }
+  }" />
+<p-confirmDialog key="globalDialog" />
+<main class="w-full h-full">
+  <router-outlet></router-outlet>
+</main>

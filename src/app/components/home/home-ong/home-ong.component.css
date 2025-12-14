@@ -1,0 +1,552 @@
+:host {
+  height: auto;
+  min-height: var(--min-height);
+  width: 100%;
+}
+
+.loading {
+  width: 100%;
+  height: var(--min-height);
+}
+
+.banner-section {
+  background: linear-gradient(135deg, #40957f 0%, #e8f4f1 100%);
+  border-radius: 12px;
+  margin: 2rem 0;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.banner-text {
+  flex: 1;
+}
+
+.banner-text .title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1rem 0;
+  color: #2d5548;
+  /* Tom mais escuro do verde para contraste */
+  text-align: left;
+  border-bottom: none;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #2d7a65;
+  /* Tom médio do verde */
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #3a6657;
+  /* Verde mais suave para legibilidade */
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  max-width: 500px;
+  font-weight: 400;
+}
+
+.banner-image {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration {
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+  filter: drop-shadow(0 4px 8px rgba(45, 122, 101, 0.2));
+  /* Sombra verde suave */
+}
+
+/* Container Principal */
+.home_ong {
+  padding: 1rem 0;
+}
+
+/* Saudação - Ajustada para combinar */
+.welcome-section {
+  margin-bottom: 2rem;
+}
+
+.welcome-content {
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  color: #2d5548;
+  /* Combinando com o título do banner */
+  margin: 0 0 0.5rem 0;
+  font-weight: 600;
+}
+
+.user-name {
+  color: #40957f;
+  /* Usando a cor base do gradiente */
+  font-weight: 700;
+}
+
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: #5a7a6f;
+  /* Tom mais suave do verde */
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Layout do Dashboard */
+.dashboard-content {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Cards Section */
+.cards-section {
+  width: 100%;
+  height: 100%;
+}
+
+.cards_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  height: 100%;
+}
+
+/* Cards de Navegação - Ajustando cores para combinar */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 4px solid;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 220px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(64, 149, 127, 0.15);
+  /* Sombra com a cor base */
+  border-color: #40957f;
+  /* Cor base no hover */
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.card_img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d5548;
+  /* Combinando com o esquema de cores */
+  margin: 0;
+  flex: 1;
+}
+
+.card-body {
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #5a7a6f;
+  /* Verde mais suave */
+  margin: 0;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.card_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: 2px solid;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.card_btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  filter: brightness(1.1);
+}
+
+.stats-section {
+  position: sticky;
+  top: 2rem;
+}
+
+.stats-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.stats-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2d5548;
+  /* Combinando com o esquema */
+  padding-bottom: 0.75rem;
+}
+
+/* Stat Items - Ajustando cores dos ícones */
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.stat-icon.primary {
+  background: linear-gradient(135deg, #40957f, #5bb59a);
+  /* Verde da paleta */
+}
+
+.stat-icon.success {
+  background: linear-gradient(135deg, #2d7a65, #40957f);
+  /* Verde mais escuro */
+}
+
+.stat-icon.warning {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  /* Mantendo laranja para contraste */
+}
+
+.stat-icon.info {
+  background: linear-gradient(135deg, #5bb59a, #8fd3b9);
+  /* Verde mais claro */
+}
+
+.stat-icon.danger {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  /* Mantendo vermelho para alertas */
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d5548;
+  /* Combinando com o esquema */
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #5a7a6f;
+  /* Verde mais suave */
+  margin-top: 0.25rem;
+}
+
+.stat-subtext {
+  font-size: 0.75rem;
+  color: #8a9c94;
+  /* Verde ainda mais suave */
+  margin-top: 0.125rem;
+}
+
+/* Quick Actions - Ajustando para combinar */
+.quick-actions {
+  padding-top: 1.5rem;
+}
+
+.actions-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2d5548;
+  /* Combinando com o esquema */
+  margin: 0 0 1rem 0;
+}
+
+.quick-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  justify-content: flex-start;
+}
+
+.quick-btn:hover {
+  background: #f0f7f4;
+  /* Fundo verde muito claro */
+  border-color: #40957f;
+  /* Cor base */
+  color: #2d7a65;
+  /* Verde mais escuro */
+  transform: translateX(4px);
+}
+
+.quick-btn:last-child {
+  margin-bottom: 0;
+}
+
+/* Novos estilos para cards com estatísticas */
+.card-title-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.25rem;
+}
+
+.card-stat {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2d5548;
+  /* Combinando com o esquema */
+  line-height: 1;
+}
+
+.card-badge {
+  background: #dc2626;
+  /* Vermelho para contraste */
+  color: white;
+  border-radius: 12px;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+.action-badge {
+  background: #dc2626;
+  /* Vermelho para contraste */
+  color: white;
+  border-radius: 10px;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+}
+
+/* Responsividade */
+@media (max-width: 1200px) {
+  .dashboard-content {
+    grid-template-columns: 1fr 300px;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .banner-text .title {
+    text-align: center;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .banner-image {
+    flex: 0 0 auto;
+    max-width: 300px;
+  }
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .stats-section {
+    position: static;
+  }
+
+  .cards_container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .banner-section {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .welcome-title {
+    font-size: 1.75rem;
+  }
+
+  .cards_container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card {
+    min-height: 200px;
+    padding: 1.25rem;
+  }
+
+  .card-header {
+    gap: 0.75rem;
+  }
+
+  .card-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .stat-item {
+    padding: 0.75rem 0;
+  }
+
+  .stat-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+
+  .card-stat {
+    font-size: 1.25rem;
+  }
+
+  .card-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner-section {
+    padding: 1rem;
+  }
+
+  .welcome-title {
+    font-size: 1.5rem;
+  }
+
+  .welcome-subtitle {
+    font-size: 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+    min-height: 180px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-description {
+    font-size: 0.9rem;
+  }
+
+  .card_btn {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .stats-card {
+    padding: 1.25rem;
+  }
+
+  .quick-btn {
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}

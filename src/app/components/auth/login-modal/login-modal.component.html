@@ -1,0 +1,120 @@
+<p-dialog [(visible)]="visible" [modal]="true" [closable]="false" [closeOnEscape]="true" [dismissableMask]="true"
+  (onHide)="onHide()" [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" [style]="{ width: '500px' }"
+  [contentStyle]="{ padding: '0' }">
+
+  <ng-template pTemplate="headless">
+    <div class="custom-dialog">
+      <!-- Header -->
+      <div class="dialog-header">
+        <h2 class="dialog-title">Acesso ao Sistema</h2>
+        <button class="dialog-close-btn" (click)="visible = false" aria-label="Fechar">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="dialog-content">
+        <p-tabView [(activeIndex)]="activeTabIndex">
+          <!-- Tab de Login -->
+          <p-tabPanel header="Login">
+            <div class="form-group">
+              <label for="loginEmail">E-mail</label>
+              <input id="loginEmail" type="email" pInputText [(ngModel)]="loginData.email" placeholder="Seu e-mail"
+                (input)="clearErrors()" [disabled]="loading">
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Senha</label>
+              <p-password id="loginPassword" [(ngModel)]="loginData.password" [feedback]="false" placeholder="Sua senha"
+                (input)="clearErrors()" [disabled]="loading" [toggleMask]="true">
+              </p-password>
+            </div>
+
+            @if (errorMessage && activeTabIndex === 0) {
+            <p-message severity="error" [text]="errorMessage"></p-message>
+            }
+
+            <div class="form-actions">
+              <button class="btn btn-login" (click)="onLogin()" [disabled]="loading">
+                @if (loading) {
+                <i class="pi pi-spinner pi-spin"></i>
+                }
+                Entrar
+              </button>
+            </div>
+          </p-tabPanel>
+
+          <!-- Tab de Cadastro -->
+          <p-tabPanel header="Cadastro">
+            <div class="form-group">
+              <label for="registerName">Nome Completo *</label>
+              <input id="registerName" type="text" pInputText [(ngModel)]="registerData.name"
+                placeholder="Seu nome completo" (input)="clearErrors()" [disabled]="loading">
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail">E-mail *</label>
+              <input id="registerEmail" type="email" pInputText [(ngModel)]="registerData.email"
+                placeholder="Seu e-mail" (input)="clearErrors()" [disabled]="loading">
+            </div>
+
+            <div class="form-group">
+              <label for="registerPhone">Telefone *</label>
+
+              <div class="check_">
+                <input id="registerPhone" type="tel" pInputText [(ngModel)]="registerData.phone"
+                  placeholder="(99) 99999-9999" maxlength="15" (input)="formatPhoneLoginModal($event); clearErrors()"
+                  [disabled]="loading" />
+
+                <div class="checkbox_">
+                  <input id="registerWhatsapp" type="checkbox" [(ngModel)]="registerData.isWhatsapp"
+                    [disabled]="loading" />
+                  <label for="registerWhatsapp">Whatsapp</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword">Senha *</label>
+              <p-password id="registerPassword" [(ngModel)]="registerData.password" [feedback]="true"
+                promptLabel="Digite uma senha" weakLabel="Senha muito simples" mediumLabel="Complexidade média"
+                strongLabel="Senha complexa" placeholder="Digite a senha" (input)="clearErrors()" [disabled]="loading"
+                [toggleMask]="true">
+                <ng-template pTemplate="footer">
+                  <p-divider />
+                  <ul class="pl-2 ml-2 my-0 leading-normal">
+                    <li>Pelo menos uma letra minúscula</li>
+                    <li>Pelo menos uma letra maiúscula</li>
+                    <li>Pelo menos um número</li>
+                    <li>Mínimo de 8 caracteres</li>
+                  </ul>
+                </ng-template>
+              </p-password>
+            </div>
+
+            <div class="form-group">
+              <label for="registerConfirmPassword">Confirmar Senha *</label>
+              <p-password id="registerConfirmPassword" [(ngModel)]="registerData.confirmPassword" [feedback]="false"
+                placeholder="Digite novamente sua senha" (input)="clearErrors()" [disabled]="loading"
+                [toggleMask]="true">
+              </p-password>
+            </div>
+
+            @if (errorMessage && activeTabIndex === 1) {
+            <p-message severity="error" [text]="errorMessage"></p-message>
+            }
+
+            <div class="form-actions">
+              <button class="btn btn-register" (click)="onRegister()" [disabled]="loading">
+                @if (loading) {
+                <i class="pi pi-spinner pi-spin"></i>
+                }
+                Cadastrar
+              </button>
+            </div>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+    </div>
+  </ng-template>
+</p-dialog>

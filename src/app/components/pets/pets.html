@@ -1,0 +1,86 @@
+<div class="default_base">
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Adote um Amigo</h1>
+        <p class="subtitle">Dê um lar cheio de amor para um pet</p>
+        <p class="description">Encontre seu companheiro perfeito entre nossos pets que buscam um novo lar.</p>
+        <div class="banner-actions">
+          <button class="btn_success_custom" routerLink="/adopted">
+            <i class="bi bi-eye"></i>
+            Visualizar pets adotados
+          </button>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/img/adopt-pet.png" alt="Adoção de pets" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <div class="pet-base">
+    <app-filter [items]="items" [selectedFilters]="selectedFilters" [imageSrc]="'@assets/img/fotos/adopter-animals.png'"
+      (filtersChange)="onFilterChange()">
+    </app-filter>
+
+    <main class="list">
+      <div class="search-input" [ngClass]="isLoading ? 'disabled' : ''">
+        <input type="text" placeholder="Busque uma ONG pelo nome..." [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()" #searchInput [disabled]="isLoading" />
+
+        @if (searchTerm) {
+        <button class="clear-search" (click)="clearSearch()" type="button" [disabled]="isLoading">
+          <i class="bi bi-x-circle"></i>
+        </button>
+        }
+        <i class="bi bi-search"></i>
+      </div>
+
+      <div class="card_list">
+
+        @if (isLoading) {
+        <div class="loading shadow-1">
+          <app-loading txt="Aguarde um pouquinho… estamos buscando os pets 🐶🐱" />
+        </div>
+        }@else {
+        @for (pet of pets; track $index) {
+        <div class="card_pet">
+          <app-pet-card [pet]="pet" [cardType]="'compact'" />
+        </div>
+        } @empty {
+        <div class="empty-state">
+          <div class="empty-illustration">
+            <img src="@assets/img/not-found.png" alt="Nenhum pet encontrado" class="illustration">
+          </div>
+          <h3 class="f-inter">
+            @if (searchTerm) {
+            Nenhum pet encontrado para "{{searchTerm}}"
+            } @else {
+            Nenhum pet disponível no momento
+            }
+          </h3>
+          <p class="f-inter">
+            @if (searchTerm) {
+            Tente ajustar os termos da busca ou verificar a ortografia.
+            } @else {
+            Volte em breve para conhecer nossos novos amigos que buscam um lar.
+            }
+          </p>
+
+          @if (searchTerm) {
+          <button class="btn_success_outline_custom" (click)="clearSearch()">
+            Limpar Busca
+          </button>
+          }
+        </div>
+        }
+        }
+      </div>
+      @if (paginationConfig.totalCount > 0 && !isLoading) {
+      <app-pagination [config]="paginationConfig" [showPageSizeSelector]="true" [pageSizeOptions]="pageSizeOptions"
+        (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+      </app-pagination>
+      }
+    </main>
+  </div>
+</div>

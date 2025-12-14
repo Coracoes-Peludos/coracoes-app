@@ -1,0 +1,50 @@
+<div class="pagination-wrapper" *ngIf="config.totalPages > 0">
+  <!-- Informações no canto esquerdo -->
+  <div class="pagination-info" *ngIf="showInfo && config.totalCount > 0">
+    <span class="pagination-text">{{ getDisplayText() }}</span>
+  </div>
+
+  <!-- Navegação no centro -->
+  <div class="pagination-controls">
+    <button class="pagination-nav pagination-first" (click)="goToFirstPage()" [disabled]="!config.hasPrevious"
+      [attr.aria-label]="'Primeira página'" title="Primeira página">
+      &laquo;
+    </button>
+
+    <button class="pagination-nav pagination-prev" (click)="goToPreviousPage()" [disabled]="!config.hasPrevious"
+      [attr.aria-label]="'Página anterior'" title="Página anterior">
+      &lt;
+    </button>
+
+    <div class="pagination-pages">
+      <ng-container *ngFor="let page of pages">
+        <button class="pagination-page" [class.active]="page === config.pageNumber" [class.ellipsis]="page === -1"
+          [attr.aria-label]="page === -1 ? 'Mais páginas' : 'Ir para página ' + page"
+          [attr.aria-current]="page === config.pageNumber ? 'page' : null" (click)="page !== -1 && goToPage(page)">
+          {{ page === -1 ? '...' : page }}
+        </button>
+      </ng-container>
+    </div>
+
+    <button class="pagination-nav pagination-next" (click)="goToNextPage()" [disabled]="!config.hasNext"
+      [attr.aria-label]="'Próxima página'" title="Próxima página">
+      &gt;
+    </button>
+
+    <button class="pagination-nav pagination-last" (click)="goToLastPage()" [disabled]="!config.hasNext"
+      [attr.aria-label]="'Última página'" title="Última página">
+      &raquo;
+    </button>
+  </div>
+
+  <!-- Seletor de itens por página no canto direito -->
+  <div class="pagination-options" *ngIf="showPageSizeSelector">
+    <label for="pageSizeSelect" class="page-size-label">Itens por página:</label>
+    <select id="pageSizeSelect" class="page-size-select" [value]="config.pageSize" (change)="onPageSizeChange($event)"
+      [attr.aria-label]="'Itens por página'">
+      <option *ngFor="let size of pageSizeOptions" [value]="size">
+        {{ size }}
+      </option>
+    </select>
+  </div>
+</div>

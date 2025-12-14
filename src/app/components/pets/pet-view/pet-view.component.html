@@ -1,0 +1,492 @@
+<div class="view-pet default_base">
+  @if (isLoading) {
+  <div class="loading">
+    <app-loading txt="Aguarde um pouquinho… estamos carregando os detalhes do PET 🐶🐱" />
+  </div>
+  } @else {
+
+  <!-- Header -->
+  <div class="page-header">
+    <button type="button" class="back-button" (click)="returnPage()">
+      <i class="pi pi-arrow-left"></i>
+      Voltar
+    </button>
+    <h1 class="page-title f-aboreto">Conheça {{ pet?.name }}</h1>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="pet-content">
+
+    <!-- Seção de Galeria e Informações Básicas -->
+    <div class="profile-section">
+      <div class="gallery-section">
+        <p-carousel [value]="pet?.photos ?? []" [numVisible]="1" [numScroll]="1" [circular]="true"
+          autoplayInterval="3000">
+          <ng-template let-photo #item>
+            <div class="carousel-item">
+              <img [src]="photo.url" [alt]="photo.fileName" />
+            </div>
+          </ng-template>
+        </p-carousel>
+      </div>
+      <div class="basic-info-section">
+        <div class="info-card">
+          <h2 class="section-title f-aboreto">Informações Básicas</h2>
+
+          <div class="status-badge" [ngClass]="getStatusClass(pet?.adoptionStatus!)">
+            {{ getStatusLabel(pet?.adoptionStatus!) }}
+          </div>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">Data de Cadastro:</span>
+              <span class="value">{{ pet?.admissionDate | date: 'dd/MM/yyyy' }}</span>
+            </div>
+
+            @if (pet?.adoptedDate) {
+            <div class="info-item">
+              <span class="label">Data de Adoção:</span>
+              <span class="value">{{ pet?.adoptedDate | date: 'dd/MM/yyyy' }}</span>
+            </div>
+            }
+          </div>
+
+
+          @if(pet?.adoptionStatus === 'DISPONIVEL'){
+          <button type="button" class="btn_success_custom" (click)="openModal()">
+            {{isOng ? 'Registrar pedido de adoção' : 'Quero Adotar'}}
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Informações do Adotante (se aplicável) -->
+    @if (isOng && pet?.adopter) {
+    <div class="adopter-section">
+      <div class="section-card">
+        <div class="adopter-header">
+          <h2 class="section-title f-aboreto">
+            <i class="bi bi-heart mr-2"></i>
+            Pedido de Adoção
+          </h2>
+          <div class="status-badge" [ngClass]="pet?.adopter?.status?.toLowerCase()">
+            {{ pet?.adopter?.status }}
+          </div>
+        </div>
+
+        <div class="adopter-info-grid">
+          <div class="adopter-info-item">
+            <strong>Nome:</strong> {{ pet?.adopter?.name }}
+          </div>
+          <div class="adopter-info-item">
+            <strong>CPF:</strong> {{ pet?.adopter?.cpf }}
+          </div>
+          <div class="adopter-info-item">
+            <strong>Data de nascimento:</strong> {{ pet?.adopter?.birthDate | date:'dd/MM/yyyy' }}
+          </div>
+          <div class="adopter-info-item">
+            <strong>E-mail:</strong> {{ pet?.adopter?.email }}
+          </div>
+          <div class="adopter-info-item">
+            <strong>Telefone:</strong> {{ pet?.adopter?.phone }}
+          </div>
+          <div class="adopter-info-item full-width">
+            <strong>Endereço:</strong> {{ pet?.adopter?.address }}
+          </div>
+          <div class="adopter-info-item">
+            <strong>Data da solicitação:</strong> {{ pet?.adopter?.created | date:'dd/MM/yyyy HH:mm' }}
+          </div>
+        </div>
+
+        <!-- Ações específicas para pedido pendente -->
+        @if (pet?.adopter?.status === 'PENDENTE') {
+        <p-confirmdialog key="confirmDialog" position="center" [style]="{ width: '400px' }" />
+        <div class="adopter-actions">
+          <button class="btn_success_custom" type="button" (click)="onApproveAdoption()">
+            <i class="bi bi-check2-circle"></i> Aprovar Adoção
+          </button>
+          <button class="btn_error_custom" type="button" (click)="showRejectModal=true">
+            <i class="bi bi-x-circle"></i> Recusar Pedido
+          </button>
+        </div>
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Informações Gerais em Cards -->
+    <div class="info-sections">
+
+      <!-- Informações Gerais -->
+      <div class="info-section">
+        <div class="section-card">
+          <h2 class="section-title f-aboreto">Informações Gerais</h2>
+          <div class="info-grid-card">
+            @for (item of infoGerais; track item.label) {
+            <div class="info-card-item">
+              <span class="card-label">{{ item.label }}</span>
+              <span class="card-value">
+                {{
+                item.transform
+                ? capitalize(item.transform($any(pet)?.[item.field]))
+                : capitalize($any(pet)?.[item.field])
+                }}
+              </span>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Saúde e Cuidados -->
+      <div class="info-section">
+        <div class="section-card">
+          <h2 class="section-title f-aboreto">Saúde e Cuidados</h2>
+          <div class="info-grid-card">
+            @for (item of saudeCuidados; track item.label) {
+            <div class="info-card-item">
+              <span class="card-label">{{ item.label }}</span>
+              <span class="card-value">
+                {{ $any(item.transform)($any(pet)?.[item.field]) }}
+              </span>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sobre -->
+    <div class="about-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Sobre {{ pet?.name }}</h2>
+        <div class="about-content quill-content" [innerHTML]="sanitizedContent"></div>
+      </div>
+    </div>
+
+    <!-- Localização -->
+    @if (pet?.address != null) {
+    <div class="location-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Localização</h2>
+        <app-map-view [addresses]="[pet?.address]"></app-map-view>
+      </div>
+    </div>
+    }
+
+    <!-- ONG Responsável -->
+    @if (pet?.ong != null) {
+    <div class="ong-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">ONG Responsável</h2>
+        <div class="ong-card">
+          <div class="ong-image">
+            <img [src]="pet?.ong?.profilePicture?.url ?? 'assets/img/banner_home.png'"
+              [alt]="'Logo da ' + pet?.ong?.name" />
+          </div>
+
+          <div class="ong-info">
+            <h3 class="ong-name">{{ pet?.ong?.name }}</h3>
+
+            <div class="ong-details">
+              <div class="ong-detail-item">
+                <i class="pi pi-map-marker"></i>
+                <span>{{ getAddress(pet?.ong?.addresses!) }}</span>
+              </div>
+
+              <div class="ong-detail-item">
+                <i class="pi pi-phone"></i>
+                <span>{{ getPhonesFormatted() }}</span>
+              </div>
+
+              <div class="ong-detail-item">
+                <i class="pi pi-envelope"></i>
+                <span>{{ pet?.ong?.email }}</span>
+              </div>
+            </div>
+
+            @if (pet?.ong?.socialMedias && pet?.ong?.socialMedias!.length > 0) {
+            <div class="ong-social">
+              <span class="social-label">Redes Sociais:</span>
+              <div class="social-links">
+                @for (social of pet?.ong?.socialMedias; track social.id) {
+                <a [href]="social.link" target="_blank" rel="noopener noreferrer" class="social-link"
+                  [pTooltip]="social.name">
+                  <i [ngClass]="[getIcon(social.name), 'icon-social', social.name]"></i>
+                </a>
+                }
+              </div>
+            </div>
+            }
+          </div>
+
+          @if (!isOng) {
+          <div class="ong-action">
+            <button class="btn_success_outline_custom" (click)="navigate(pet?.ong?.id)">
+              Conhecer ONG
+            </button>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    }
+
+  </div>
+  }
+</div>
+
+<p-dialog header="Formulário de Adoção" [(visible)]="showAdoptionModal" [modal]="true" [style]="{ width: '520px' }"
+  [draggable]="false" [resizable]="false" [breakpoints]="{ '960px': '90vw', '640px': '95vw' }" styleClass="modern-modal"
+  (onHide)="onModalHide()">
+  <form [formGroup]="adoptionForm" (ngSubmit)="onSubmit()">
+    <div class="p-fluid">
+      <!-- Grid responsivo para os campos -->
+      <div class="form-grid">
+        <div class="field">
+          <label for="name" class="input-label">
+            Nome completo <span class="required-asterisk">*</span>
+          </label>
+          <span class="p-input-icon-left">
+            <i class="pi pi-user"></i>
+            <input id="name" type="text" pInputText formControlName="name" class="modern-input"
+              placeholder="Seu nome completo" />
+          </span>
+          <div *ngIf="adoptionForm.get('name')?.invalid && adoptionForm.get('name')?.touched" class="field-error">
+            <small *ngIf="adoptionForm.get('name')?.errors?.['required']">Nome é obrigatório</small>
+            <small *ngIf="adoptionForm.get('name')?.errors?.['minlength']">Nome deve ter pelo menos 3 caracteres</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cpf" class="input-label">
+            CPF <span class="required-asterisk">*</span>
+          </label>
+          <span class="p-input-icon-left">
+            <i class="pi pi-id-card"></i>
+            <input id="cpf" type="text" pInputText formControlName="cpf" maxlength="14" class="modern-input"
+              placeholder="000.000.000-00" (input)="formatCPF($event)" />
+          </span>
+          <div *ngIf="adoptionForm.get('cpf')?.invalid && adoptionForm.get('cpf')?.touched" class="field-error">
+            <small *ngIf="adoptionForm.get('cpf')?.errors?.['required']">CPF é obrigatório</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="birthDate" class="input-label">
+            Data de nascimento <span class="required-asterisk">*</span>
+          </label>
+          <span class="p-input-icon-left">
+            <i class="pi pi-calendar"></i>
+            <input id="birthDate" type="date" pInputText formControlName="birthDate" class="modern-input"
+              (change)="validateBirthDate()" />
+          </span>
+          <div *ngIf="adoptionForm.get('birthDate')?.invalid && adoptionForm.get('birthDate')?.touched"
+            class="field-error">
+            <small *ngIf="adoptionForm.get('birthDate')?.errors?.['required']">Data de nascimento é obrigatória</small>
+            <small *ngIf="adoptionForm.get('birthDate')?.errors?.['underage']">É necessário ter 18 anos ou mais para
+              adotar</small>
+            <small *ngIf="adoptionForm.get('birthDate')?.errors?.['futureDate']">Data de nascimento não pode ser no
+              futuro</small>
+            <small *ngIf="adoptionForm.get('birthDate')?.errors?.['invalidDate']">Data de nascimento inválida</small>
+            <small *ngIf="adoptionForm.get('birthDate')?.errors?.['invalidAge']">Data de nascimento parece
+              incorreta</small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone" class="input-label">
+            Telefone / WhatsApp <span class="required-asterisk">*</span>
+          </label>
+          <span class="p-input-icon-left">
+            <i class="pi pi-phone"></i>
+            <input id="phone" type="text" pInputText formControlName="phone" class="modern-input"
+              placeholder="(00) 00000-0000" (input)="formatPhone($event)" />
+          </span>
+          <div *ngIf="adoptionForm.get('phone')?.invalid && adoptionForm.get('phone')?.touched" class="field-error">
+            <small *ngIf="adoptionForm.get('phone')?.errors?.['required']">Telefone é obrigatório</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email" class="input-label">
+          E-mail <span class="required-asterisk">*</span>
+        </label>
+        <span class="p-input-icon-left">
+          <i class="pi pi-envelope"></i>
+          <input id="email" type="email" pInputText formControlName="email" class="modern-input"
+            placeholder="seu@email.com" />
+        </span>
+        <div *ngIf="adoptionForm.get('email')?.invalid && adoptionForm.get('email')?.touched" class="field-error">
+          <small *ngIf="adoptionForm.get('email')?.errors?.['required']">E-mail é obrigatório</small>
+          <small *ngIf="adoptionForm.get('email')?.errors?.['email']">Digite um e-mail válido</small>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address" class="input-label">
+          Endereço completo <span class="required-asterisk">*</span>
+        </label>
+        <span class="p-input-icon-left">
+          <i class="pi pi-map-marker"></i>
+          <input id="address" type="text" pInputText formControlName="address" class="modern-input"
+            placeholder="Digite seu endereço completo..." />
+        </span>
+        <div *ngIf="adoptionForm.get('address')?.invalid && adoptionForm.get('address')?.touched" class="field-error">
+          <small *ngIf="adoptionForm.get('address')?.errors?.['required']">Endereço é obrigatório</small>
+        </div>
+      </div>
+      <div class="terms-section">
+        <h4 class="terms-title">
+          <i class="pi pi-file-pdf mr-2"></i>
+          TERMOS DE ADOÇÃO & CONSENTIMENTO LGPD
+        </h4>
+
+        <div class="terms-container">
+          <!-- Introdução -->
+          <p class="terms-intro">Ao prosseguir com o pedido de adoção, declaro estar ciente e de acordo com os seguintes
+            termos:</p>
+
+          <!-- Termos de Adoção -->
+          <h5 class="terms-subtitle font-bold">Responsabilidades do adotante</h5>
+          <ol class="terms-list">
+            <li>Garantir o bem-estar do animal, respeitando suas características e necessidades físicas e emocionais;
+            </li>
+            <li>Fornecer abrigo, alimentação adequada, higiene, vacinas e acompanhamento veterinário regular;</li>
+            <li>Manter ambiente limpo, ventilado e seguro, sem correntes ou espaços inadequados;</li>
+            <li>Jamais abandonar o animal ou entregá-lo a terceiros sem autorização da ONG;</li>
+            <li>Devolvê-lo à ONG responsável em caso de desistência;</li>
+            <li>Comunicar imediatamente qualquer situação de desaparecimento ou falecimento;</li>
+          </ol>
+
+          <p class="terms-warning"><strong>Estou ciente de que:</strong></p>
+          <ul class="terms-list warning">
+            <li>O descumprimento destes termos poderá ser considerado maus-tratos;</li>
+            <li>Maus-tratos a animais configuram crime conforme a <strong>Lei 9.605/1998</strong> e o <strong>Decreto
+                6.514/2008</strong>;</li>
+          </ul>
+
+          <!-- LGPD -->
+          <h5 class="terms-subtitle font-bold mt-3">LGPD — Tratamento de Dados Pessoais</h5>
+          <ul class="terms-list">
+            <li>Meus dados pessoais serão utilizados exclusivamente para análise e acompanhamento deste processo de
+              adoção;</li>
+            <li>Os dados poderão ser compartilhados apenas com órgãos públicos ou autoridades competentes, quando
+              necessário;</li>
+            <li>Tenho direito de solicitar revisão, correção ou exclusão das minhas informações conforme a Lei
+              13.709/2018;</li>
+            <li>Posso revogar meu consentimento a qualquer momento, comunicando a ONG responsável;</li>
+          </ul>
+
+          <p class="terms-warning">
+            <strong>Importante:</strong> A não autorização do uso dos dados pode impedir a continuidade do processo de
+            adoção.
+          </p>
+
+          <p class="terms-signature"><em>Brasília – DF</em></p>
+        </div>
+      </div>
+
+      <div class="field-checkbox terms-agreement">
+        <p-checkbox formControlName="agreesToTerms" binary="true" inputId="terms"
+          [style]="{'border-color': '#4CAF50'}"></p-checkbox>
+        <label for="terms" class="checkbox-label">
+          Li, compreendi e concordo com os termos de adoção <span class="required-asterisk">*</span>
+        </label>
+        <div *ngIf="adoptionForm.get('agreesToTerms')?.invalid && adoptionForm.get('agreesToTerms')?.touched"
+          class="field-error">
+          <small>É necessário concordar com os termos</small>
+        </div>
+      </div>
+
+      <div class="field-checkbox terms-agreement">
+        <p-checkbox formControlName="lgpdConsent" binary="true" inputId="lgpdConsent"></p-checkbox>
+        <label for="lgpdConsent" class="checkbox-label">
+          Autorizo o uso dos meus dados pessoais conforme previsto na LGPD <span class="required-asterisk">*</span>
+        </label>
+
+        <div *ngIf="adoptionForm.get('lgpdConsent')?.invalid && adoptionForm.get('lgpdConsent')?.touched"
+          class="field-error">
+          <small>É necessário autorizar o uso dos seus dados para continuar</small>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn_success_outline_custom" (click)="closeAdoptionModal()">Cancelar</button>
+        <button type="submit" class="btn_success_custom" [disabled]="!adoptionForm.valid || isSubmitting">
+          @if(isSubmitting) {
+          <i class="pi pi-spin pi-spinner"></i> Enviando... } @else {
+          Enviar pedido
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+</p-dialog>
+
+<p-dialog header="Recusar Pedido de Adoção" [(visible)]="showRejectModal" [modal]="true" [style]="{ width: '450px' }">
+  <form [formGroup]="rejectForm">
+    <textarea formControlName="adoptionCancellationReason" rows="4" class="w-full p-inputtextarea"
+      placeholder="Descreva o motivo da recusa..."></textarea>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <button type="button" class="btn_success_outline_custom" (click)="showRejectModal=false">
+      Cancelar
+    </button>
+    <button type="button" [disabled]="rejectForm.invalid || isSubmitting" class="btn_error_custom"
+      (click)="confirmRejectAdoption()">
+      @if(isSubmitting) {
+      <i class="pi pi-spin pi-spinner"></i> Enviando... } @else {
+      Confirmar
+      }
+    </button>
+  </ng-template>
+</p-dialog>
+
+<p-dialog header="Pedido de Adoção Registrado!" [(visible)]="showSuccessModal" [modal]="true"
+  [style]="{ width: '450px' }" [draggable]="false" [resizable]="false" [closable]="true"
+  [breakpoints]="{ '960px': '90vw', '640px': '95vw' }" styleClass="success-modal" (onHide)="closeSuccessModal()">
+
+  <div class="modal-success-content">
+    <div class="success-icon-container">
+      <div class="success-icon-circle">
+        <i class="pi pi-check"></i>
+      </div>
+    </div>
+    <div class="success-message-section">
+      <h3 class="success-title f-aboreto">Parabéns!</h3>
+      <p class="success-main-text">Seu pedido de adoção foi registrado com sucesso.</p>
+
+      <div class="success-details-card">
+        <div class="detail-item">
+          <span class="detail-label">Animal:</span>
+          <span class="detail-value">{{ pet?.name }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">ONG:</span>
+          <span class="detail-value">{{ pet?.ong?.name }}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Data:</span>
+          <span class="detail-value">{{ today | date: 'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+      </div>
+      <div class="success-instructions">
+        <p class="instructions-text">
+          <i class="pi pi-info-circle text-primary mr-2"></i>
+          Em breve a ONG entrará em contato para dar continuidade ao processo de adoção.
+        </p>
+      </div>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="modal-footer-actions">
+      <button type="button" class="btn_success_custom w-full justify-center" (click)="closeSuccessModal()">
+        <i class="pi pi-check mr-2"></i>
+        Entendi
+      </button>
+    </div>
+  </ng-template>
+</p-dialog>

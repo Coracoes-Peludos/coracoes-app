@@ -1,0 +1,265 @@
+<!-- Card padrão -->
+@if (cardType === 'default'&& pet) {
+<div class="pet_card shadow-2 f-inter">
+  <div class="img shadow-1" [style.backgroundImage]="'url(' + imageUrl() + ')'"></div>
+  <div class="content">
+    <div class="body">
+      <div class="card-title">
+        <p class="pet-name">{{ pet.name }}</p>
+        <span [ngClass]="getStatusClass(pet.adoptionStatus)">
+          {{ getStatusLabel(pet.adoptionStatus) }}
+        </span>
+      </div>
+      <p class="card-text uppercase">
+        {{ pet.gender === 'F' ? 'Fêmea' : 'Macho' }} /
+        {{ getIdade(pet.approximateAge) }} / {{ pet.size }}
+      </p>
+      <div class="card-description" [innerHTML]="pet.description"></div>
+    </div>
+
+    <div class="actions">
+      @for (a of actions; track $index) {
+      <i class="bi {{ a.icon }} {{ a.cssClass }} cursor-pointer" [pTooltip]="a.tooltip" tooltipPosition="top"
+        (click)="a.action()"></i>
+      }
+    </div>
+  </div>
+</div>
+}
+
+<!-- Card compacto -->
+@if (cardType === 'compact' && pet) {
+<div class="pet_card_compact shadow-1 f-inter">
+  <div class="pet-thumb" [style.backgroundImage]="'url(' + imageUrl() + ')'"></div>
+  <div class="content">
+    <div class="body">
+      <div class="card-title">
+        <p class="pet-name">{{ pet.name }}</p>
+        <span [ngClass]="getStatusClass(pet.adoptionStatus)">
+          {{ getStatusLabel(pet.adoptionStatus) }}
+        </span>
+      </div>
+      <p class="card-text uppercase infos">
+        {{ pet.gender === 'F' ? 'Fêmea' : 'Macho' }} /
+        {{getIdade(pet.approximateAge) }} / {{ pet.size }}
+      </p>
+      <div class="card-description" [innerHTML]="pet.description"></div>
+    </div>
+  </div>
+  <div class="action">
+    <button class="btn_success_custom" (click)="openPetDetails()">Visualizar</button>
+  </div>
+</div>
+}
+
+<!-- Card Achados e Perdidos -->
+@if (cardType === 'lost-found' && lost_found) {
+<div class="pet_card_compact shadow-1 f-inter">
+  <div class="pet-thumb" [style.backgroundImage]="'url(' + imageUrl() + ')'"></div>
+  <div class="content">
+    <div class="body">
+      <div class="card-title">
+        <p class="pet-name">{{ lost_found.name }}</p>
+        <span [ngClass]="getStatusClass(lost_found.status)">
+          {{ getStatusLabel(lost_found.status) }}
+        </span>
+      </div>
+
+      <!-- Linha original -->
+      <p class="card-text uppercase infos">
+        {{ lost_found.gender === 'F' ? 'Fêmea' : 'Macho' }} /
+        {{ getIdade(lost_found.approximateAge) }} / {{ lost_found.size }}
+      </p>
+
+      <!-- Data Perdido/Encontrado -->
+      <p class="card-text uppercase infos" style="margin-top: 2px;">
+        <strong>Data {{ lost_found.status === 'PERDIDO' ? 'Perdido' : 'Encontrado' }}</strong>:
+        {{
+        (lost_found.status === 'PERDIDO'
+        ? lost_found.lastSeenDate
+        : lost_found.foundDate) | date:'dd/MM/yyyy'
+        }}
+      </p>
+
+      <!-- Cor predominante -->
+      <p class="card-text uppercase infos" style="margin-top: 2px;">
+        <strong>Cor predominante</strong>:
+        {{ lost_found.mainColor || 'Não informada' }}
+      </p>
+
+      <!-- Raça -->
+      <p class="card-text uppercase infos" style="margin-top: 2px;">
+        <strong>Raça</strong>:
+        {{ lost_found.breed || 'Não informada' }}
+      </p>
+
+      <!-- Bairro -->
+      <p class="card-text uppercase infos" style="margin-top: 2px;">
+        <strong>Endereço</strong>:
+        {{ getAddress(lost_found.address)}}
+      </p>
+
+    </div>
+  </div>
+
+  <div class="action">
+    @if (typeButtonsLostFound === 'simple') {
+    <button class="btn_success_custom" (click)="openLostFoundDetails()">Visualizar</button>
+
+    } @else if (typeButtonsLostFound === 'all') {
+    <div class="actions-lostfound">
+        @if (lost_found.status === 'PERDIDO' || lost_found.status === 'ENCONTRADO') {
+          <i class="bi bi-check-circle icon_reunited" pTooltip="Marcar como Reunido" tooltipPosition="top"
+            (click)="confirmReunited()"></i>
+        }
+
+      <i class="bi bi-eye-fill icon_view" pTooltip="Visualizar" tooltipPosition="top"
+        (click)="openLostFoundDetails()"></i>
+
+      <i class="bi bi-pencil-square icon_success" pTooltip="Editar" tooltipPosition="top" (click)="editLostFound()"></i>
+
+      <i class="bi bi-trash3 icon_del" pTooltip="Excluir" tooltipPosition="top" (click)="confirmDeleteLostFound()"></i>
+
+    </div>
+
+    }
+  </div>
+</div>
+}
+
+@if (cardType === 'adopted' && pet) {
+<div class="pet_card_adopted shadow-1 f-inter">
+  <div class="pet-thumb" [style.backgroundImage]="'url(' + imageUrl() + ')'">
+    <div class="adopted-badge">
+      <i class="bi bi-heart-fill"></i>
+      Adotado
+      @if(pet.adoptedDate != null){
+      <p>| {{ getAdoptionDate() | date:'dd/MM/yyyy' }} </p>
+      }
+    </div>
+  </div>
+  <div class="content">
+    <div class="body">
+      <div class="card-title">
+        <p class="pet-name">{{ pet.name }}</p>
+        <span class="status-adopted">
+          {{ getStatusLabel(pet.adoptionStatus) }}
+        </span>
+      </div>
+
+      <p class="card-text uppercase infos">
+        {{ getGenderText(pet.gender) }} /
+        {{ getIdade(pet.approximateAge) }} /
+        {{ pet.size }}
+      </p>
+      @if (showAdoptedInfos == true) {
+      <!-- Informações da adoção -->
+      <div class="adoption-info">
+        <p class="info-line">
+          <strong>Adotante:</strong> {{ getAdopterName() }}
+        </p>
+        @if(pet.adoptedDate != null){
+        <p class="info-line">
+          <strong>Data da adoção:</strong> {{ getAdoptionDate() | date:'dd/MM/yyyy' }}
+        </p>
+        }
+      </div>
+      }
+
+      <div class="card-description" [innerHTML]="pet.description"></div>
+    </div>
+  </div>
+
+  <div class="action">
+    <button class="btn_success_custom" (click)="view()">
+      <i class="bi bi-eye-fill"></i>
+      Visualizar
+    </button>
+  </div>
+</div>
+}
+
+<!-- Modal de Confirmação para Excluir Pet -->
+<p-dialog header="Confirmar Exclusão" [modal]="true" [style]="{ width: '450px' }" [(visible)]="showDeletePetModal">
+  <div class="delete-confirmation-modal">
+    <div class="confirmation-icon">
+      <i class="bi bi-exclamation-triangle"></i>
+    </div>
+
+    <div class="confirmation-content">
+      <h3>Deseja realmente excluir este pet?</h3>
+      <p class="confirmation-text">
+        Você está prestes a excluir <strong>{{ petToDelete?.name || 'o pet' }}</strong>.
+        Esta ação não poderá ser desfeita.
+      </p>
+
+      <div class="confirmation-actions">
+        <button class="btn-cancel" (click)="closeDeletePetModal()">
+          <i class="bi bi-x-circle"></i>
+          Cancelar
+        </button>
+        <button class="btn-confirm-delete" (click)="deletePet()">
+          <i class="bi bi-trash3"></i>
+          Sim, excluir
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<!-- Modal de Confirmação para Excluir LostFound -->
+<p-dialog header="Confirmar Exclusão" [modal]="true" [style]="{ width: '450px' }"
+  [(visible)]="showDeleteLostFoundModal">
+  <div class="delete-confirmation-modal">
+    <div class="confirmation-icon">
+      <i class="bi bi-exclamation-triangle"></i>
+    </div>
+
+    <div class="confirmation-content">
+      <h3>Deseja realmente excluir este registro?</h3>
+      <p class="confirmation-text">
+        Você está prestes a excluir <strong>{{ lostFoundToDelete?.name || 'o registro' }}</strong>
+        de {{ lostFoundToDelete?.status === 'PERDIDO' ? 'achados e perdidos' : 'encontrados' }}.
+        Esta ação não poderá ser desfeita.
+      </p>
+
+      <div class="confirmation-actions">
+        <button class="btn-cancel" (click)="closeDeleteLostFoundModal()">
+          <i class="bi bi-x-circle"></i>
+          Cancelar
+        </button>
+        <button class="btn-confirm-delete" (click)="deleteLostFound()">
+          <i class="bi bi-trash3"></i>
+          Sim, excluir
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>
+
+<p-dialog header="Confirmar Reunião" [modal]="true" [style]="{ width: '450px' }" [(visible)]="showReunitedModal">
+  <div class="reunited-confirmation-modal">
+    <div class="confirmation-icon">
+      <i class="bi bi-check-circle"></i>
+    </div>
+
+    <div class="confirmation-content">
+      <h3>Deseja marcar este pet como reunido?</h3>
+      <p class="confirmation-text">
+        Você está prestes a marcar <strong>{{ lost_found?.name }}</strong> como reunido.
+        Esta ação não poderá ser desfeita.
+      </p>
+
+      <div class="confirmation-actions">
+        <button class="btn-cancel" (click)="closeReunitedModal()">
+          <i class="bi bi-x-circle"></i>
+          Cancelar
+        </button>
+        <button class="btn-confirm-reunited" (click)="reunitedPet()">
+          <i class="bi bi-check-circle"></i>
+          Sim, marcar como reunido
+        </button>
+      </div>
+    </div>
+  </div>
+</p-dialog>

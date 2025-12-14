@@ -1,0 +1,300 @@
+<div class="lost-found-details default_base f-inter">
+  @if (isLoading()) {
+  <div class="loading">
+    <app-loading txt="Carregando detalhes do pet..." />
+  </div>
+  } @else if (pet()) {
+  <!-- Header -->
+  <div class="page-header">
+    <button type="button" class="back-button" (click)="goBack()">
+      <i class="pi pi-arrow-left"></i>
+      Voltar
+    </button>
+    <h1 class="page-title f-aboreto">
+      @if (pet()!.status === 'PERDIDO') {
+      {{ pet()!.name || 'Pet' }} está perdido
+      } @else if (pet()!.status === 'ENCONTRADO') {
+      {{ pet()!.name || 'Pet' }} foi encontrado
+      } @else {
+      {{ pet()!.name || 'Pet' }}
+      }
+    </h1>
+
+    <!-- Ações do cabeçalho -->
+    <div class="header-actions">
+      <button class="btn-action" (click)="sharePet()" pTooltip="Compartilhar" tooltipPosition="top">
+        <i class="bi bi-share"></i>
+      </button>
+      @if (isPetOwner()) {
+      <button class="btn-action" (click)="editPet()" pTooltip="Editar" tooltipPosition="top">
+        <i class="bi bi-pencil"></i>
+      </button>
+      }
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="pet-content">
+    <!-- Seção de Galeria e Status -->
+    <div class="profile-section">
+      <div class="gallery-section">
+        <div class="carousel-container">
+          @if (pet()!.photos && pet()!.photos!.length > 1) {
+          <!-- Galeria com múltiplas fotos -->
+          <div class="gallery-view">
+            <div class="gallery-main">
+              <img [src]="pet()!.photos?.[currentImageIndex()]?.url || 'assets/img/banner_dogs_cats_1.png'"
+                [alt]="pet()!.name" class="pet-main-photo" />
+              <div class="gallery-controls">
+                <button class="gallery-btn prev" (click)="previousImage()">
+                  <i class="pi pi-chevron-left"></i>
+                </button>
+                <button class="gallery-btn next" (click)="nextImage()">
+                  <i class="pi pi-chevron-right"></i>
+                </button>
+              </div>
+              <div class="gallery-counter">
+                {{ currentImageIndex() + 1 }} / {{ pet()!.photos!.length }}
+              </div>
+            </div>
+
+            <!-- Miniaturas em grid -->
+            <div class="gallery-thumbnails">
+              @for (photo of pet()!.photos; track $index; let i = $index) {
+              <div class="gallery-thumb" [class.active]="i === currentImageIndex()" (click)="setImageIndex(i)">
+                <img [src]="photo.url" [alt]="'Foto ' + (i + 1)" />
+              </div>
+              }
+            </div>
+          </div>
+          } @else {
+          <!-- Apenas uma foto -->
+          <div class="single-photo">
+            <img [src]="pet()!.photos?.[0]?.url || 'assets/img/banner_dogs_cats_1.png'" [alt]="pet()!.name"
+              class="pet-main-photo" />
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="basic-info-section">
+        <div class="info-card">
+          <h2 class="section-title f-aboreto">Informações do Caso</h2>
+
+          <!-- Status Banner -->
+          <div class="status-badge" [ngClass]="getStatusClass(pet()!.status)">
+            {{ getStatusLabel(pet()!.status) }}
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">Última vez visto:</span>
+              <span class="value">{{ getDateInfo() }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="label">Relatado por:</span>
+              <span class="value">{{ pet()!.reporterName }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="label">Contato:</span>
+              <span class="value">{{ pet()!.reporterPhone }}</span>
+            </div>
+          </div>
+
+          <!-- Ação de marcar como reunido -->
+          @if (isPetOwner() && pet()!.status !== 'ENCONTRADO') {
+          <button type="button" class="btn_success_custom" (click)="markAsReunited()">
+            <i class="bi bi-check-circle mr-2"></i>
+            Marcar como Reunido
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Contato -->
+    @if (!isPetOwner()) {
+    <div class="contact-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Você viu este pet?</h2>
+        <p class="contact-subtitle">Entre em contato para ajudar a reunir este pet com sua família</p>
+
+        <div class="contact-options-grid">
+          <button class="contact-option-btn whatsapp-btn" (click)="sendMessage('WhatsApp')">
+            <div class="contact-option-icon">
+              <i class="bi bi-whatsapp"></i>
+            </div>
+            <div class="contact-option-content">
+              <span class="contact-option-title">WhatsApp</span>
+              <span class="contact-option-desc">Mensagem rápida e direta</span>
+            </div>
+            <i class="bi bi-chevron-right contact-option-arrow"></i>
+          </button>
+
+          <button class="contact-option-btn email-btn" (click)="sendMessage('Email')">
+            <div class="contact-option-icon">
+              <i class="bi bi-envelope"></i>
+            </div>
+            <div class="contact-option-content">
+              <span class="contact-option-title">E-mail</span>
+              <span class="contact-option-desc">Enviar mensagem por e-mail</span>
+            </div>
+            <i class="bi bi-chevron-right contact-option-arrow"></i>
+          </button>
+
+          <button class="contact-option-btn phone-btn" (click)="sendMessage('Telefone')">
+            <div class="contact-option-icon">
+              <i class="bi bi-telephone"></i>
+            </div>
+            <div class="contact-option-content">
+              <span class="contact-option-title">Ligar agora</span>
+              <span class="contact-option-desc">Falar diretamente</span>
+            </div>
+            <i class="bi bi-chevron-right contact-option-arrow"></i>
+          </button>
+
+          <div class="contact-info-footer">
+            <div class="contact-info-item">
+              <i class="bi bi-person contact-info-icon"></i>
+              <span class="contact-info-text">{{ pet()!.reporterName }}</span>
+            </div>
+            @if (pet()!.reporterEmail) {
+            <div class="contact-info-item">
+              <i class="bi bi-envelope contact-info-icon"></i>
+              <span class="contact-info-text">{{ pet()!.reporterEmail }}</span>
+            </div>
+            }
+            <div class="contact-info-item">
+              <i class="bi bi-telephone contact-info-icon"></i>
+              <span class="contact-info-text">{{ pet()!.reporterPhone }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+    <!-- Informações do Pet -->
+    <div class="info-section pet-info-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Informações do Pet</h2>
+        <div class="info-grid-card">
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-card-text"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Nome</span>
+              <span class="card-value">{{ pet()!.name || 'Não informado' }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-heart"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Espécie</span>
+              <span class="card-value">{{ pet()!.species === 'CAO' ? 'Cão' : 'Gato' }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-tag"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Raça</span>
+              <span class="card-value">{{ pet()!.breed || 'Não informada' }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-gender-ambiguous"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Sexo</span>
+              <span class="card-value">{{ getGenderText(pet()!.gender) }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-rulers"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Porte</span>
+              <span class="card-value">{{ pet()!.size }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-calendar"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Idade</span>
+              <span class="card-value">{{ getIdade(pet()!.approximateAge) }}</span>
+            </div>
+          </div>
+
+          <div class="info-card-item">
+            <div class="info-icon">
+              <i class="bi bi-palette"></i>
+            </div>
+            <div class="info-content">
+              <span class="card-label">Cor principal</span>
+              <span class="card-value">{{ pet()!.mainColor }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localização -->
+    <div class="info-section location-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Localização</h2>
+        <div class="location-content">
+          <div class="location-header">
+            <i class="pi pi-map-marker location-icon"></i>
+            <div class="location-details">
+              <h3 class="location-title">Último local visto</h3>
+              <p class="location-text">{{ getLocationInfo() }}</p>
+            </div>
+          </div>
+
+          @if (pet()!.address?.complement) {
+          <div class="location-complement">
+            <div class="complement-icon">
+              <i class="bi bi-signpost"></i>
+            </div>
+            <div class="complement-content">
+              <strong>Ponto de referência:</strong>
+              <p>{{ pet()!.address!.complement }}</p>
+            </div>
+          </div>
+          }
+
+          @if (pet()!.address?.geo) {
+          <div class="map-container">
+            <app-map-view [id_map]="'lost_found'" [addresses]="[pet()!.address]"></app-map-view>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Descrição -->
+    <div class="about-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Descrição</h2>
+        <div class="about-content quill-content" [innerHTML]="sanitizedContent()"></div>
+      </div>
+    </div>
+
+  </div>
+  }

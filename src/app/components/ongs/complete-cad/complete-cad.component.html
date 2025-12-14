@@ -1,0 +1,998 @@
+<div class="default_base">
+  <!-- Banner Section -->
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">{{title()}}</h1>
+        <p class="subtitle">Complete o cadastro da sua organização</p>
+        <p class="description">Preencha todas as informações necessárias para fazer parte da nossa rede de proteção
+          animal.</p>
+        @if (type === 'ong-edit') {
+        <button class="back-home-btn" (click)="goBackToHome()">
+          <i class="pi pi-arrow-left"></i>
+          Voltar para Home
+        </button>
+        }
+        @if (type === 'finish-cad') {
+        <button class="back-home-btn" (click)="logout()">
+          <i class="bi bi-box-arrow-left"></i>
+          Sair e continuar mais tarde
+        </button>
+        }
+      </div>
+      <div class="banner-image">
+        <img src="@assets/img/dog_and_cat.png" alt="Cadastro completo" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  @if (!ongLoaded) {
+  <div class="loading">
+    <app-loading txt="Aguarde um pouquinho… estamos carregando os detalhes da ONG 🐾" />
+  </div>
+  } @else {
+  <form [formGroup]="form">
+    <div class="complete_cad">
+      <!-- Mensagens -->
+      @if(vars.observation.hasObservation && type != 'ong-edit'){
+      <div class="py-4">
+        <p-message icon="pi pi-exclamation-triangle" size="large" severity="warn"
+          [text]="'Observação: ' + vars.observation.text" styleClass="w-full" />
+      </div>
+      }
+
+      @if (vars.msg.visible && type != 'ong-edit') {
+      <p-message [icon]="vars.msg.icon" [severity]="vars.msg.severity" [text]="vars.msg.text" styleClass="w-full" />
+      }
+
+      <!-- Stepper -->
+      <p-stepper [(value)]="activeStep" class="basis-[50rem]" (valueChange)="onStepChange($event)">
+        <p-step-list>
+          <p-step [value]="1">ONG Básicos</p-step>
+          <p-step [value]="2">Coordenador</p-step>
+          <p-step [value]="3">Redes Sociais</p-step>
+          <p-step [value]="4">Endereço</p-step>
+          <p-step [value]="5">Filiais</p-step>
+        </p-step-list>
+
+        <p-step-panels>
+          <!-- PASSO 1: INFORMAÇÕES DA ONG -->
+          <p-step-panel [value]="1">
+            <ng-template #content>
+              <div formGroupName="ong" class="form-section">
+                <div class="section-header">
+                  <h3 class="section-title">Informações da ONG</h3>
+                  <p class="section-description">Dados institucionais da organização</p>
+                </div>
+
+                <div class="form-content">
+                  <div class="form-row">
+                    <!-- Upload de Foto -->
+                    <div class="photo-section">
+                      @if (!previewUrl) {
+                      <div class="photo-upload-large" [class.dragover]="isDragOver" (dragover)="onDragOver($event)"
+                        (dragleave)="onDragLeave($event)" (drop)="onDrop($event)" (click)="fileInput.click()">
+                        <div class="upload-content">
+                          <i class="pi pi-camera"></i>
+                          <span>Clique ou arraste a foto de perfil aqui</span>
+                          <small>Formatos: JPG, PNG • Máx: 5MB</small>
+                        </div>
+                        <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+                      </div>
+                      } @else {
+                      <div class="photo-preview-large">
+                        <div class="photo-container">
+                          <img [src]="previewUrl" alt="Foto de perfil da ONG" class="profile-image" />
+                          <div class="photo-actions">
+                            <button type="button" class="btn-remove" (click)="removePhoto()">
+                              <i class="pi pi-trash"></i> Remover
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      }
+                    </div>
+
+                    <!-- Dados Básicos -->
+                    <div class="form-row single-column w-full">
+                      <div class="form_group">
+                        <label class="form-label" for="ong-name">Nome da ONG *</label>
+                        <input id="ong-name" formControlName="name" class="form-input"
+                          [class.error]="form.get('ong.name')?.touched && form.get('ong.name')?.invalid"
+                          placeholder="Nome da organização" />
+                        @if (form.get('ong.name')?.touched && form.get('ong.name')?.invalid) {
+                        <small class="error-message">Nome da ONG é obrigatório.</small>
+                        }
+                      </div>
+
+                      <div class="form-row">
+                        <div class="form_group">
+                          <label class="form-label" for="ong-email">E-mail da ONG *</label>
+                          <input id="ong-email" type="email" formControlName="email" class="form-input"
+                            [class.error]="form.get('ong.email')?.touched && form.get('ong.email')?.invalid"
+                            placeholder="ong@email.com" />
+                          @if (form.get('ong.email')?.touched && form.get('ong.email')?.invalid) {
+                          @if (form.get('ong.email')?.hasError('required')) {
+                          <small class="error-message">E-mail é obrigatório.</small>
+                          }
+                          @if (form.get('ong.email')?.hasError('email')) {
+                          <small class="error-message">E-mail inválido.</small>
+                          }
+                          }
+                        </div>
+
+                        <div class="form_group">
+                          <label class="form-label" for="ong-created_date">Data de Criação *</label>
+                          <input type="date" id="ong-created_date" formControlName="created_date" class="form-input"
+                            [class.error]="form.get('ong.created_date')?.touched && form.get('ong.created_date')?.invalid"
+                            [max]="vars.maxDate" />
+                          @if (form.get('ong.created_date')?.touched && form.get('ong.created_date')?.invalid) {
+                          <small class="error-message">Data de criação é obrigatória.</small>
+                          }
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Telefones -->
+                  <div class="form-row">
+                    <div class="form_group full-width">
+                      <label class="form-label">Telefones da ONG *</label>
+
+                      <div formArrayName="phones" class="phones-container">
+                        @for (phone of getPhones().controls; track phone; let i = $index){
+                        <div [formGroupName]="i" class="phone-input-group">
+                          <input class="form-input" placeholder="(99) 99999-9999" maxlength="15"
+                            (input)="formatPhone($event, 'ong', i)" formControlName="number"
+                            [class.error]="phone.get('number')?.touched && phone.get('number')?.invalid" />
+                          <div class="phone-actions">
+                            <label class="checkbox-label">
+                              <input type="checkbox" formControlName="isWhatsapp" [id]="'ong-whatsapp-' + i" />
+                              <span class="checkmark"></span>
+                              WhatsApp
+                            </label>
+                            @if (getPhones().length > 1) {
+                            <button type="button" class="btn-icon-remove" (click)="removePhone(i)">
+                              <i class="pi pi-trash"></i>
+                            </button>
+                            }
+                          </div>
+                        </div>
+                        }
+                      </div>
+
+                      <button [disabled]="getPhones().invalid" type="button" class="btn-add-phone" (click)="addPhone()">
+                        <i class="pi pi-plus"></i> Adicionar Telefone
+                      </button>
+
+                      @if (getPhones().at(0).get('number')?.touched && getPhones().at(0).get('number')?.invalid) {
+                      <small class="error-message">Pelo menos um telefone válido é obrigatório.</small>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Descrição -->
+                  <div class="form-row">
+                    <div class="form_group full-width">
+                      <div class="textarea-container">
+                        <label class="form-label" for="ong-description">Descrição da ONG *</label>
+
+                        <app-quill-editor [formControl]="descriptionControl"
+                          [placeholder]="'Descreva a missão, atividades e objetivos da sua ONG (máximo 3500 caracteres)'"
+                          [isError]="descriptionControl.touched && descriptionControl.invalid">
+                        </app-quill-editor>
+
+                        <div class="editor-footer">
+                          <div class="char-counter" [class.warning]="descriptionTextLength > 300"
+                            [class.error]="descriptionTextLength > 3500">
+                            {{ descriptionTextLength }}/3500 caracteres
+                          </div>
+                        </div>
+
+                        @if (form.get('ong.description')?.touched && form.get('ong.description')?.invalid) {
+                        @if (form.get('ong.description')?.hasError('required')) {
+                        <small class="error-message">Descrição é obrigatória.</small>
+                        }
+                        @if (form.get('ong.description')?.hasError('maxlength')) {
+                        <small class="error-message">Máximo de 3000 caracteres excedido.</small>
+                        }
+                        }
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Ações -->
+                <div class="form-actions">
+                  @if (type === 'ong-edit') {
+                  <button type="button" class="btn_success_outline_custom"
+                    [disabled]="form.get('ong')?.invalid || isLoading" (click)="saveAndFinish(1)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Finalizando...
+                    } @else {
+                    <i class="pi pi-save"></i> Finalizar
+                    }
+                  </button>
+                  }
+                  <button class="btn_success_custom" [disabled]="form.get('ong')?.invalid || isLoading"
+                    (click)="nextStep(2)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Próximo <i class="pi pi-arrow-right"></i>
+                    }
+                  </button>
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <!-- PASSO 2: COORDENADOR -->
+          <p-step-panel [value]="2">
+            <ng-template #content>
+              <div formGroupName="coordenador" class="form-section">
+                <div class="section-header">
+                  <h3 class="section-title">Informações do Coordenador</h3>
+                  <p class="section-description">Dados pessoais do responsável pela ONG</p>
+                </div>
+
+                <div class="form-content">
+                  <div class="form-row single-column">
+                    <div class="form_group">
+                      <label class="form-label" for="coord-name">Nome *</label>
+                      <input id="coord-name" formControlName="name" class="form-input"
+                        [class.error]="form.get('coordenador.name')?.touched && form.get('coordenador.name')?.invalid"
+                        placeholder="Digite o nome completo" />
+                      @if (form.get('coordenador.name')?.touched && form.get('coordenador.name')?.invalid) {
+                      @if (form.get('coordenador.name')?.hasError('required')) {
+                      <small class="error-message">Nome é obrigatório.</small>
+                      }
+                      @if (form.get('coordenador.name')?.hasError('minlength')) {
+                      <small class="error-message">Nome deve ter pelo menos 3 caracteres.</small>
+                      }
+                      }
+                    </div>
+
+                    <div class="form_group">
+                      <label class="form-label" for="coord-email">E-mail Pessoal *</label>
+                      <input id="coord-email" type="email" formControlName="email" class="form-input"
+                        [class.error]="form.get('coordenador.email')?.touched && form.get('coordenador.email')?.invalid"
+                        placeholder="exemplo@email.com" />
+                      @if (form.get('coordenador.email')?.touched && form.get('coordenador.email')?.invalid) {
+                      @if (form.get('coordenador.email')?.hasError('required')) {
+                      <small class="error-message">E-mail é obrigatório.</small>
+                      }
+                      @if (form.get('coordenador.email')?.hasError('email')) {
+                      <small class="error-message">E-mail inválido.</small>
+                      }
+                      }
+                    </div>
+
+                    <div class="form_group">
+                      <label class="form-label" for="coord-tel">Telefone *</label>
+                      <div class="input-with-checkbox">
+                        <input class="form-input" id="coord-tel" formControlName="tel"
+                          (input)="formatPhone($event, 'coordenador')"
+                          [class.error]="form.get('coordenador.tel')?.touched && form.get('coordenador.tel')?.invalid"
+                          placeholder="(99) 99999-9999" maxlength="15" />
+                        <label class="checkbox-label">
+                          <input id="coord-whatsapp" formControlName="isWhatsapp" type="checkbox" />
+                          <span class="checkmark"></span>
+                          WhatsApp
+                        </label>
+                      </div>
+                      @if (form.get('coordenador.tel')?.touched && form.get('coordenador.tel')?.invalid) {
+                      <small class="error-message">Telefone é obrigatório.</small>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn_success_outline_custom" (click)="prevStep(1)">
+                    <i class="pi pi-arrow-left"></i> Voltar
+                  </button>
+                  @if (type === 'ong-edit') {
+                  <button type="button" class="btn_success_outline_custom"
+                    [disabled]="form.get('coordenador')?.invalid || isLoading" (click)="saveAndFinish(2)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Finalizando...
+                    } @else {
+                    <i class="pi pi-save"></i> Finalizar
+                    }
+                  </button>
+                  }
+                  <button class="btn_success_custom" [disabled]="form.get('coordenador')?.invalid || isLoading"
+                    (click)="nextStep(3)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Próximo <i class="pi pi-arrow-right"></i>
+                    }
+                  </button>
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <!-- PASSO 3: REDES SOCIAIS -->
+          <p-step-panel [value]="3">
+            <ng-template #content>
+              <div class="form-section">
+                <div class="section-header">
+                  <h3 class="section-title">Redes Sociais</h3>
+                  <p class="section-description">Adicione as redes sociais da sua ONG</p>
+                </div>
+
+                <div class="form-content">
+                  <!-- Formulário de Nova Rede Social -->
+                  <div [formGroup]="newSocialForm" class="social-form-container">
+                    <div class="form-row">
+                      <div class="form_group">
+                        <label class="form-label" for="social-type">Rede Social *</label>
+                        <select id="social-type" formControlName="type" class="form-select"
+                          [class.error]="newSocialForm.get('type')?.touched && newSocialForm.get('type')?.invalid">
+                          <option value="">Selecione uma rede social</option>
+                          <option value="instagram">Instagram</option>
+                          <option value="facebook">Facebook</option>
+                          <option value="tiktok">TikTok</option>
+                          <option value="twitter">X (Twitter)</option>
+                          <option value="outro">Outro</option>
+                        </select>
+                        @if (newSocialForm.get('type')?.touched && newSocialForm.get('type')?.invalid) {
+                        <small class="error-message">Selecione uma rede social.</small>
+                        }
+                      </div>
+
+                      @if (vars.showCustomNameSocial) {
+                      <div class="form_group">
+                        <label class="form-label" for="social-custom-name">Nome da Rede *</label>
+                        <input type="text" id="social-custom-name" placeholder="Digite o nome da rede"
+                          formControlName="customName" class="form-input"
+                          [class.error]="newSocialForm.get('customName')?.touched && newSocialForm.get('customName')?.invalid" />
+                        @if (newSocialForm.get('customName')?.touched && newSocialForm.get('customName')?.invalid) {
+                        <small class="error-message">Nome da rede social é obrigatório.</small>
+                        }
+                      </div>
+                      }
+                    </div>
+
+                    <div class="form-row">
+                      <div class="form_group full-width">
+                        <label class="form-label" for="social-link">Link *</label>
+                        <div class="link-input-container">
+                          <input id="social-link" formControlName="link" class="form-input"
+                            [class.error]="newSocialForm.get('link')?.touched && newSocialForm.get('link')?.invalid"
+                            placeholder="https://exemplo.com" />
+                          <button type="button" class="btn-add-social" (click)="addSocial()"
+                            [disabled]="newSocialForm.invalid">
+                            Adicionar
+                          </button>
+                        </div>
+                        @if (newSocialForm.get('link')?.touched && newSocialForm.get('link')?.invalid) {
+                        <small class="error-message">Link é obrigatório.</small>
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Lista de Redes Sociais -->
+                  <div class="socials-container">
+                    <label class="form-label">Redes Adicionadas:</label>
+
+                    <div class="social-cards-container">
+                      @if (socials.controls.length === 0) {
+                      <div class="no-socials">
+                        <i class="pi pi-share-alt"></i>
+                        <span>Nenhuma rede social adicionada</span>
+                      </div>
+                      }
+
+                      @for (social of socials.controls; track social; let i = $index) {
+                      <div class="social-card" [ngClass]="social.get('name')?.value">
+                        <div class="social-card-content">
+                          <i
+                            [ngClass]="[getIcon(social.get('name')?.value), 'social-icon icon-social', social.get('name')?.value]"></i>
+                          <div class="social-info">
+                            <span class="social-name">{{ social.get('name')?.value }}</span>
+                            <a [href]="social.get('link')?.value" target="_blank" rel="noopener noreferrer"
+                              class="social-link">
+                              {{ social.get('link')?.value }}
+                            </a>
+                          </div>
+                        </div>
+                        <button type="button" class="social-remove" (click)="removeSocial(i)">
+                          <i class="pi pi-trash"></i>
+                        </button>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn_success_outline_custom" (click)="prevStep(2)">
+                    <i class="pi pi-arrow-left"></i> Voltar
+                  </button>
+                  @if (type === 'ong-edit') {
+                  <button type="button" class="btn_success_outline_custom" [disabled]="isLoading"
+                    (click)="saveAndFinish(3)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Finalizando...
+                    } @else {
+                    <i class="pi pi-save"></i> Finalizar
+                    }
+                  </button>
+                  }
+                  <button class="btn_success_custom" [disabled]="form.get('socials')?.invalid || isLoading"
+                    (click)="nextStep(4)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Próximo <i class="pi pi-arrow-right"></i>
+                    }
+                  </button>
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <!-- PASSO 4: ENDEREÇO -->
+          <p-step-panel [value]="4">
+            <ng-template #content>
+              <div formGroupName="address" class="form-section">
+                <div class="section-header">
+                  <h3 class="section-title">Endereço da ONG</h3>
+                  <p class="section-description">Localização física da organização</p>
+                </div>
+
+                <div class="form-content">
+                  <div class="location-container">
+                    <div class="location-form">
+                      <!-- CEP -->
+                      <div class="form-row">
+                        <div class="form_group cep-group">
+                          <label class="form-label" for="address-cep">CEP *</label>
+                          <div class="cep-wrapper">
+                            <input id="address-cep" formControlName="cep" (blur)="onCepChange()"
+                              (input)="cepFormat($event)" class="form-input"
+                              [class.error]="form.get('address.cep')?.touched && form.get('address.cep')?.invalid"
+                              placeholder="00000-000" maxlength="9" />
+                            @if (vars.isLoadingCep) {
+                            <i class="pi pi-spin pi-spinner cep-spinner"></i>
+                            }
+                          </div>
+                          @if (form.get('address.cep')?.touched && form.get('address.cep')?.invalid) {
+                          <small class="error-message">CEP é obrigatório.</small>
+                          }
+                        </div>
+                      </div>
+
+                      <!-- Endereço -->
+                      <div class="form-row">
+                        <div class="form_group">
+                          <label class="form-label" for="address-uf">UF *</label>
+                          <select id="address-uf" formControlName="uf" class="form-select"
+                            [class.error]="form.get('address.uf')?.touched && form.get('address.uf')?.invalid">
+                            <option value="">Selecione o estado</option>
+                            @for (estado of vars.ufs; track $index) {
+                            <option [value]="estado">{{ estado }}</option>
+                            }
+                          </select>
+                          @if (form.get('address.uf')?.touched && form.get('address.uf')?.invalid) {
+                          <small class="error-message">UF é obrigatório.</small>
+                          }
+                        </div>
+
+                        <div class="form_group">
+                          <label class="form-label" for="address-logradouro">Logradouro *</label>
+                          <input id="address-logradouro" formControlName="logradouro" class="form-input"
+                            [class.error]="form.get('address.logradouro')?.touched && form.get('address.logradouro')?.invalid"
+                            placeholder="Rua, Avenida, etc." />
+                          @if (form.get('address.logradouro')?.touched && form.get('address.logradouro')?.invalid) {
+                          <small class="error-message">Logradouro é obrigatório.</small>
+                          }
+                        </div>
+
+                        <div class="form_group">
+                          <label class="form-label" for="address-numero">Número</label>
+                          <div class="number-input-container">
+                            <input class="form-input number-input" id="address-numero" formControlName="numero"
+                              placeholder="123" maxlength="10" [disabled]="form.get('address.no_numero')?.value" />
+                            <label class="checkbox-label">
+                              <input id="no-number" (change)="toggleNoNumber()" formControlName="no_numero"
+                                type="checkbox" />
+                              <span class="checkmark"></span>
+                              S/N
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-row">
+                        <div class="form_group">
+                          <label class="form-label" for="address-bairro">Bairro *</label>
+                          <input id="address-bairro" formControlName="bairro" class="form-input"
+                            [class.error]="form.get('address.bairro')?.touched && form.get('address.bairro')?.invalid"
+                            placeholder="Bairro" />
+                          @if (form.get('address.bairro')?.touched && form.get('address.bairro')?.invalid) {
+                          <small class="error-message">Bairro é obrigatório.</small>
+                          }
+                        </div>
+
+                        <div class="form_group">
+                          <label class="form-label" for="address-cidade">Cidade *</label>
+                          <input id="address-cidade" formControlName="cidade" class="form-input"
+                            [class.error]="form.get('address.cidade')?.touched && form.get('address.cidade')?.invalid"
+                            placeholder="Cidade" />
+                          @if (form.get('address.cidade')?.touched && form.get('address.cidade')?.invalid) {
+                          <small class="error-message">Cidade é obrigatória.</small>
+                          }
+                        </div>
+                      </div>
+
+                      <!-- Complemento e Coordenadas -->
+                      <div class="form-row">
+                        <div class="form_group full-width">
+                          <label class="form-label" for="address-complemento">Complemento</label>
+                          <input id="address-complemento" formControlName="complemento" class="form-input"
+                            placeholder="Apartamento, bloco, etc." />
+                        </div>
+                      </div>
+
+                      <div class="form-row">
+                        <div class="form_group full-width">
+                          <label class="form-label" for="address-geo">Coordenadas</label>
+                          <input id="address-geo" formControlName="geo" [disabled]="true" class="form-input"
+                            placeholder="Geolocalização" />
+                        </div>
+                      </div>
+
+                      <!-- Buscar Localização -->
+                      @if (vars.buttonSearchingLocation) {
+                      <div class="location-actions">
+                        <button type="button" class="btn-location" (click)="findLocationOnMap()"
+                          [disabled]="vars.isSearchingLocation">
+                          @if(vars.isSearchingLocation) {
+                          <i class="pi pi-spin pi-spinner"></i> Buscando...
+                          } @else {
+                          <i class="pi pi-map-marker"></i> Buscar Localização no Mapa
+                          }
+                        </button>
+                      </div>
+                      }
+                    </div>
+
+                    <!-- Mapa -->
+                    <div class="map-container">
+                      @if (vars.showMap) {
+                      @if (vars.msgMap.visible) {
+                      <div class="p-2">
+                        <p-message [severity]="vars.msgMap.severity" [text]="vars.msgMap.text"
+                          styleClass="w-full mt-2" />
+                      </div>
+                      }
+                      <div id="map" class="map"></div>
+                      } @else {
+                      <div class="map-placeholder">
+                        <i class="pi pi-map"></i>
+                        <p>Mapa será exibido aqui</p>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn_success_outline_custom" (click)="prevStep(3)">
+                    <i class="pi pi-arrow-left"></i> Voltar
+                  </button>
+                  <button type="button" class="btn_success_outline_custom"
+                    [disabled]="form.get('address')?.invalid || isLoading" (click)="nextStep(5)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Adicionar Filiais <i class="pi pi-arrow-right"></i>
+                    }
+                  </button>
+                  <button class="btn_success_custom" [disabled]="form.get('address')?.invalid || isLoading"
+                    (click)="submitForm(4)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Finalizar
+                    }
+                  </button>
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+
+          <!-- PASSO 5: FILIAIS -->
+          <p-step-panel [value]="5">
+            <ng-template #content>
+              <div class="form-section">
+                <div class="section-header">
+                  <h3 class="section-title">Filiais da ONG</h3>
+                  <p class="section-description">Gerencie as filiais da sua organização</p>
+                </div>
+
+                <div class="form-content">
+                  <!-- Checkbox para indicar se tem filiais -->
+                  <div class="form-row" formGroupName="ong">
+                    <div class="form_group full-width">
+                      <label class="checkbox-label large">
+                        <input type="checkbox" formControlName="hasBranches" (change)="onHasBranchesChange()" />
+                        <span class="checkmark"></span>
+                        <div class="checkbox-text">
+                          <strong>Esta ONG possui filiais</strong>
+                          <small>Marque esta opção se sua organização tem unidades em diferentes localidades</small>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Lista de Filiais -->
+                  @if (form.get('ong.hasBranches')?.value) {
+                  <div class="branches-container">
+                    <div class="branches-header">
+                      <label class="form-label">Filiais Cadastradas</label>
+                      <button type="button" class="btn_success_custom" (click)="addBranch()">
+                        <i class="pi pi-plus"></i> Adicionar Filial
+                      </button>
+                    </div>
+
+                    <div formArrayName="branches" class="branches-list">
+                      @for (branch of branches.controls; track branch; let i = $index) {
+                      <div [formGroupName]="i" class="branch-card">
+                        <p-panel [toggleable]="true" [collapsed]="true" expandIcon="pi pi-chevron-down"
+                          collapseIcon="pi pi-chevron-left">
+                          <ng-template pTemplate="header">
+                            <div class="flex items-center gap-2">
+                              <i class="pi pi-building"></i>
+                              <span class="font-bold">{{ branch.get('name')?.value || 'Filial ' + (i + 1) }}</span>
+                              @if (branch.get('name')?.value) {
+                              <span class="branch-status" [class.active]="branch.get('active')?.value">
+                                {{ branch.get('active')?.value ? 'Ativa' : 'Inativa' }}
+                              </span>
+                              }
+                            </div>
+                          </ng-template>
+
+                          <ng-template pTemplate="icons">
+                            <p-confirmpopup />
+                            <button type="button" class="btn-icon-remove p-panel-header-icon"
+                              (click)="removeBranch(i, $event)">
+                              <i class="pi pi-trash"></i>
+                            </button>
+                          </ng-template>
+                          <div class="branch-content">
+                            <!-- Dados da Filial -->
+                            <div class="form-row">
+                              <div class="form_group">
+                                <label class="form-label">Nome da Filial *</label>
+                                <input formControlName="name" class="form-input"
+                                  placeholder="Ex: Filial Centro, Unidade Zona Norte"
+                                  [class.error]="branch.get('name')?.touched && branch.get('name')?.invalid" />
+                                @if (branch.get('name')?.touched && branch.get('name')?.invalid) {
+                                <small class="error-message">Nome da filial é obrigatório.</small>
+                                }
+                              </div>
+                            </div>
+
+                            <div class="form-row">
+                              <div class="form_group full-width">
+                                <label class="form-label">Descrição</label>
+                                <textarea formControlName="description" class="form-input textarea"
+                                  placeholder="Descreva as atividades específicas desta filial..." rows="3"></textarea>
+                              </div>
+                            </div>
+                            <div class="form-row">
+                              <div class="form_group">
+                                <label class="checkbox-label">
+                                  <input type="checkbox" formControlName="active" />
+                                  <span class="checkmark"></span>
+                                  Filial ativa
+                                </label>
+                                <small class="form-hint">Desmarque para desativar temporariamente esta filial</small>
+                              </div>
+                            </div>
+
+
+                            <!-- Telefones da Filial -->
+                            <div class="branch-phones">
+                              <h5 class="branch-subtitle">Telefones da Filial</h5>
+
+                              <div formArrayName="phones" class="phones-container">
+                                @for (phone of getBranchPhones(i).controls; track phone; let j = $index) {
+                                <div [formGroupName]="j" class="phone-input-group">
+                                  <input class="form-input" placeholder="(99) 99999-9999" maxlength="15"
+                                    (input)="formatBranchPhone($event, i, j)" formControlName="number"
+                                    [class.error]="phone.get('number')?.touched && phone.get('number')?.invalid" />
+                                  <div class="phone-actions">
+                                    <label class="checkbox-label">
+                                      <input type="checkbox" formControlName="isWhatsapp" />
+                                      <span class="checkmark"></span>
+                                      WhatsApp
+                                    </label>
+                                    @if (getBranchPhones(i).length > 1) {
+                                    <button type="button" class="btn-icon-remove" (click)="removeBranchPhone(i, j)">
+                                      <i class="pi pi-trash"></i>
+                                    </button>
+                                    }
+                                  </div>
+                                </div>
+                                }
+                              </div>
+
+                              <button type="button" class="btn-add-phone" (click)="addBranchPhone(i)">
+                                <i class="pi pi-plus"></i> Adicionar Telefone
+                              </button>
+                            </div>
+                            <!-- Redes Sociais da Filial -->
+                            <div class="branch-socials">
+                              <h5 class="branch-subtitle">Redes Sociais da Filial</h5>
+
+                              <!-- Formulário para nova rede social -->
+                              <div class="social-form-container">
+                                <div class="form-row">
+                                  <div class="form_group">
+                                    <label class="form-label">Rede Social</label>
+                                    <select [formControl]="getBranchNewSocialControl(i, 'type')" class="form-select"
+                                      [class.error]="getBranchNewSocialControl(i, 'type').touched && getBranchNewSocialControl(i, 'type').invalid">
+                                      <option value="">Selecione uma rede social</option>
+                                      <option value="instagram">Instagram</option>
+                                      <option value="facebook">Facebook</option>
+                                      <option value="tiktok">TikTok</option>
+                                      <option value="twitter">X (Twitter)</option>
+                                      <option value="outro">Outro</option>
+                                    </select>
+                                    @if (getBranchNewSocialForm(i).get('type')?.touched &&
+                                    getBranchNewSocialForm(i).get('type')?.invalid) {
+                                    <small class="error-message">Selecione uma rede social.</small>
+                                    }
+                                  </div>
+
+                                  @if (getBranchNewSocialForm(i).get('type')?.value === 'outro') {
+                                  <div class="form_group">
+                                    <label class="form-label">Nome da Rede *</label>
+                                    <input type="text" [formControl]="getBranchNewSocialControl(i, 'customName')"
+                                      class="form-input" placeholder="Digite o nome da rede"
+                                      [class.error]="getBranchNewSocialControl(i, 'customName').touched && getBranchNewSocialControl(i, 'customName').invalid" />
+                                    @if (getBranchNewSocialForm(i).get('customName')?.touched &&
+                                    getBranchNewSocialForm(i).get('customName')?.invalid) {
+                                    <small class="error-message">Nome da rede social é obrigatório.</small>
+                                    }
+                                  </div>
+                                  }
+                                </div>
+
+                                <div class="form-row">
+                                  <div class="form_group full-width">
+                                    <label class="form-label">Link *</label>
+                                    <div class="link-input-container">
+                                      <input [formControl]="getBranchNewSocialControl(i, 'link')" class="form-input"
+                                        placeholder="https://exemplo.com"
+                                        [class.error]="getBranchNewSocialControl(i, 'link').touched && getBranchNewSocialControl(i, 'link').invalid" />
+                                      <button type="button" class="btn-add-social" (click)="addBranchSocialFromForm(i)"
+                                        [disabled]="getBranchNewSocialForm(i).invalid">
+                                        Adicionar
+                                      </button>
+                                    </div>
+                                    @if (getBranchNewSocialForm(i).get('link')?.touched &&
+                                    getBranchNewSocialForm(i).get('link')?.invalid) {
+                                    <small class="error-message">Link é obrigatório.</small>
+                                    }
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!-- Lista de redes sociais da filial -->
+                              <div class="socials-container">
+                                <label class="form-label">Redes da Filial:</label>
+
+                                <div class="social-cards-container">
+                                  @if (getBranchSocials(i).controls.length === 0) {
+                                  <div class="no-socials">
+                                    <i class="pi pi-share-alt"></i>
+                                    <span>Nenhuma rede social adicionada</span>
+                                  </div>
+                                  }
+
+                                  @for (social of getBranchSocials(i).controls; track social; let j = $index) {
+                                  <div class="social-card" [ngClass]="social.get('name')?.value || ''">
+                                    <div class="social-card-content">
+                                      <i
+                                        [ngClass]="[getIcon(social.get('name')?.value || ''), 'social-icon icon-social', social.get('name')?.value || '']"></i>
+                                      <div class="social-info">
+                                        <span class="social-name">{{ social.get('name')?.value || '' }}</span>
+                                        <a [href]="social.get('link')?.value || '#'" target="_blank"
+                                          rel="noopener noreferrer" class="social-link">
+                                          {{ social.get('link')?.value || '' }}
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <button type="button" class="social-remove" (click)="removeBranchSocial(i, j)">
+                                      <i class="pi pi-trash"></i>
+                                    </button>
+                                  </div>
+                                  }
+                                </div>
+                              </div>
+                            </div>
+
+                            <!-- Endereço da Filial -->
+                            <div class="branch-address">
+                              <h5 class="branch-subtitle">Endereço da Filial</h5>
+
+                              <div class="form-row">
+                                <div class="form_group cep-group">
+                                  <label class="form-label">CEP *</label>
+                                  <div class="cep-wrapper">
+                                    <input formControlName="cep" (blur)="onBranchCepChange(i)"
+                                      (input)="branchCepFormat($event, i)" class="form-input" placeholder="00000-000"
+                                      maxlength="9"
+                                      [class.error]="branch.get('cep')?.touched && branch.get('cep')?.invalid" />
+                                    @if (branch.get('isLoadingCep')?.value) {
+                                    <i class="pi pi-spin pi-spinner cep-spinner"></i>
+                                    }
+                                  </div>
+                                  @if (branch.get('cep')?.touched && branch.get('cep')?.invalid) {
+                                  <small class="error-message">CEP é obrigatório.</small>
+                                  }
+                                </div>
+                              </div>
+
+                              <div class="form-row">
+                                <div class="form_group">
+                                  <label class="form-label">UF *</label>
+                                  <select formControlName="uf" class="form-select"
+                                    [class.error]="branch.get('uf')?.touched && branch.get('uf')?.invalid">
+                                    <option value="">Selecione o estado</option>
+                                    @for (estado of vars.ufs; track $index) {
+                                    <option [value]="estado">{{ estado }}</option>
+                                    }
+                                  </select>
+                                  @if (branch.get('uf')?.touched && branch.get('uf')?.invalid) {
+                                  <small class="error-message">UF é obrigatório.</small>
+                                  }
+                                </div>
+
+                                <div class="form_group">
+                                  <label class="form-label">Logradouro *</label>
+                                  <input formControlName="logradouro" class="form-input"
+                                    placeholder="Rua, Avenida, etc."
+                                    [class.error]="branch.get('logradouro')?.touched && branch.get('logradouro')?.invalid" />
+                                  @if (branch.get('logradouro')?.touched && branch.get('logradouro')?.invalid) {
+                                  <small class="error-message">Logradouro é obrigatório.</small>
+                                  }
+                                </div>
+
+                                <div class="form_group">
+                                  <label class="form-label">Número</label>
+                                  <div class="number-input-container">
+                                    <input class="form-input number-input" formControlName="numero" placeholder="123"
+                                      maxlength="10" [disabled]="branch.get('no_numero')?.value" />
+                                    <label class="checkbox-label">
+                                      <input type="checkbox" formControlName="no_numero"
+                                        (change)="toggleBranchNoNumber(i)" />
+                                      <span class="checkmark"></span>
+                                      S/N
+                                    </label>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div class="form-row">
+                                <div class="form_group">
+                                  <label class="form-label">Bairro *</label>
+                                  <input formControlName="bairro" class="form-input" placeholder="Bairro"
+                                    [class.error]="branch.get('bairro')?.touched && branch.get('bairro')?.invalid" />
+                                  @if (branch.get('bairro')?.touched && branch.get('bairro')?.invalid) {
+                                  <small class="error-message">Bairro é obrigatório.</small>
+                                  }
+                                </div>
+
+                                <div class="form_group">
+                                  <label class="form-label">Cidade *</label>
+                                  <input formControlName="cidade" class="form-input" placeholder="Cidade"
+                                    [class.error]="branch.get('cidade')?.touched && branch.get('cidade')?.invalid" />
+                                  @if (branch.get('cidade')?.touched && branch.get('cidade')?.invalid) {
+                                  <small class="error-message">Cidade é obrigatória.</small>
+                                  }
+                                </div>
+                              </div>
+
+                              <div class="form-row">
+                                <div class="form_group full-width">
+                                  <label class="form-label">Complemento</label>
+                                  <input formControlName="complemento" class="form-input"
+                                    placeholder="Apartamento, bloco, etc." />
+                                </div>
+                              </div>
+
+                              <!-- Mapa da Filial -->
+                              <div class="branch-map-section">
+                                <h5 class="branch-subtitle">Localização no Mapa</h5>
+
+                                <div class="form-row">
+                                  <div class="form_group full-width">
+                                    <label class="form-label">Coordenadas</label>
+                                    <input formControlName="geo" [disabled]="true" class="form-input"
+                                      placeholder="Geolocalização da filial" />
+                                  </div>
+                                </div>
+
+                                @if (branch.get('logradouro')?.value && branch.get('cidade')?.value &&
+                                branch.get('uf')?.value) {
+                                <div class="location-actions">
+                                  <button type="button" class="btn-location" (click)="findBranchLocationOnMap(i)"
+                                    [disabled]="branch.get('isSearchingLocation')?.value">
+                                    @if(branch.get('isSearchingLocation')?.value) {
+                                    <i class="pi pi-spin pi-spinner"></i> Buscando...
+                                    } @else {
+                                    <i class="pi pi-map-marker"></i> Buscar Localização no Mapa
+                                    }
+                                  </button>
+                                </div>
+                                } @else {
+                                <div class="location-hint">
+                                  <small>Preencha o endereço completo para buscar a localização no mapa</small>
+                                </div>
+                                }
+
+                                <div class="map-container">
+                                  @if (branch.get('showMap')?.value) {
+                                  @if (branch.get('msgMap')?.value?.visible) {
+                                  <div class="p-2">
+                                    <p-message [severity]="branch.get('msgMap')?.value?.severity"
+                                      [text]="branch.get('msgMap')?.value?.text" styleClass="w-full mt-2" />
+                                  </div>
+                                  }
+                                  <div [id]="'branch-map-' + i" class="map branch-map"></div>
+                                  } @else {
+                                  <div class="map-placeholder">
+                                    <i class="pi pi-map"></i>
+                                    <p>Preencha o CEP ou busque a localização para exibir o mapa</p>
+                                  </div>
+                                  }
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </p-panel>
+                      </div>
+                      }
+
+                      @if (branches.controls.length === 0) {
+                      <div class="no-branches">
+                        <i class="pi pi-building"></i>
+                        <span>Nenhuma filial cadastrada</span>
+                        <p>Clique em "Adicionar Filial" para cadastrar a primeira unidade</p>
+                      </div>
+                      }
+                    </div>
+                  </div>
+                  }
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" class="btn_success_outline_custom" (click)="prevStep(4)">
+                    <i class="pi pi-arrow-left"></i> Voltar
+                  </button>
+                  <button class="btn_success_custom" [disabled]="isLoading" (click)="submitForm(5)">
+                    @if (isLoading) {
+                    <i class="pi pi-spin pi-spinner"></i> Salvando...
+                    } @else {
+                    Finalizar Cadastro
+                    }
+                  </button>
+                </div>
+              </div>
+            </ng-template>
+          </p-step-panel>
+        </p-step-panels>
+      </p-stepper>
+    </div>
+  </form>
+  }
+</div>

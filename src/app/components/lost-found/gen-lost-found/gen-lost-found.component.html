@@ -1,0 +1,388 @@
+<form class="w-full" [formGroup]="form" (ngSubmit)="send()">
+  <div class="default_base pet_add f-inter">
+    @if (isLoading) {
+    <div class="loading">
+      <app-loading txt="Aguarde um pouquinho… estamos carregando os detalhes do PET 🐶🐱" />
+    </div>
+    }@else {
+    <div class="form-header">
+      <p class="f-aboreto title">Reportar Pet {{ getReportTypeText() }}</p>
+      <p class="form-subtitle">Preencha as informações abaixo para reportar o pet {{ form.get('status')?.value ===
+        'PERDIDO' ? 'perdido' : 'achado' }}</p>
+    </div>
+
+    <div class="flex flex-col gap-8">
+      <!-- Status Section -->
+      <div class="form-section top">
+        <div class="w-full">
+          <div class="section-header">
+            <h3 class="section-title">Status do Reporte</h3>
+            <p class="section-description">Informe se o pet foi perdido ou encontrado</p>
+          </div>
+
+          <div class="form-row">
+            <div class="form_group">
+              <label class="form-label">Status do Pet *</label>
+              <select formControlName="status" class="form-select"
+                [class.error]="form.get('status')?.touched && form.get('status')?.invalid">
+                <option disabled value="">Selecione o status...</option>
+                @for (s of status; track $index) {
+                <option [value]="s.id">{{ s.label }}</option>
+                }
+              </select>
+              @if (form.get('status')?.touched && form.get('status')?.invalid) {
+              <small class="error-message">Status é obrigatório.</small>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="img">
+          <img src="@assets/img/lost-found-pet.png" alt="Pet perdido" width="50">
+        </div>
+      </div>
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Informações do Pet</h3>
+          <p class="section-description">Dados básicos sobre o animal</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label" for="name">Nome do Pet</label>
+            <input id="name" formControlName="name" placeholder="Nome do pet (se souber)" class="form-input"
+              [class.error]="form.get('name')?.touched && form.get('name')?.invalid" />
+            @if (form.get('name')?.touched && form.get('name')?.invalid) {
+            <small class="error-message">Nome muito longo (máx. 100 caracteres).</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label" for="lastSeenDate">
+              Data {{ form.get('status')?.value === 'PERDIDO' ? 'do Desaparecimento' : 'em que Encontrou' }} *
+            </label>
+            @if (form.get('status')?.value === 'PERDIDO'){
+            <input type="date" id="lastSeenDate" formControlName="lastSeenDate" [max]="maxDate" class="form-input"
+              [class.error]="form.get('lastSeenDate')?.touched && form.get('lastSeenDate')?.invalid" />
+            @if (form.get('lastSeenDate')?.touched && form.get('lastSeenDate')?.invalid) {
+            <small class="error-message">Data é obrigatória.</small>
+            }
+            } @else {
+            <input type="date" id="foundDate" formControlName="foundDate" [max]="maxDate" class="form-input"
+              [class.error]="form.get('foundDate')?.touched && form.get('foundDate')?.invalid" />
+            @if (form.get('foundDate')?.touched && form.get('foundDate')?.invalid) {
+            <small class="error-message">Data é obrigatória.</small>
+            }
+            }
+
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label" for="breed">Raça</label>
+            <input id="breed" formControlName="breed" placeholder="Raça do pet (se souber)" class="form-input"
+              [class.error]="form.get('breed')?.touched && form.get('breed')?.invalid" />
+            @if (form.get('breed')?.touched && form.get('breed')?.invalid) {
+            <small class="error-message">Raça muito longa (máx. 100 caracteres).</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Sexo *</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" id="genderF" formControlName="gender" value="F"
+                  [class.error]="form.get('gender')?.touched && form.get('gender')?.invalid" />
+                <span class="radio-label">Fêmea</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" id="genderM" formControlName="gender" value="M"
+                  [class.error]="form.get('gender')?.touched && form.get('gender')?.invalid" />
+                <span class="radio-label">Macho</span>
+              </label>
+            </div>
+            @if (form.get('gender')?.touched && form.get('gender')?.invalid) {
+            <small class="error-message">Sexo do animal é obrigatório.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Espécie *</label>
+            <select formControlName="species" class="form-select"
+              [class.error]="form.get('species')?.touched && form.get('species')?.invalid">
+              <option disabled value="">Selecione a espécie...</option>
+              @for (s of especie; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('species')?.touched && form.get('species')?.invalid) {
+            <small class="error-message">Espécie é obrigatória.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Porte</label>
+            <select formControlName="size" class="form-select"
+              [class.error]="form.get('size')?.touched && form.get('size')?.invalid">
+              <option disabled value="">Selecione o porte...</option>
+              @for (s of porte; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Cor Predominante</label>
+            <select formControlName="mainColor" class="form-select"
+              [class.error]="form.get('mainColor')?.touched && form.get('mainColor')?.invalid">
+              <option disabled value="">Selecione a cor...</option>
+              @for (s of cor; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Idade Aproximada</label>
+            <select formControlName="approximateAge" class="form-select"
+              [class.error]="form.get('approximateAge')?.touched && form.get('approximateAge')?.invalid">
+              <option disabled value="">Selecione a idade...</option>
+              @for (s of idade; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Localização -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Localização</h3>
+          <p class="section-description">
+            Local {{ form.get('status')?.value === 'PERDIDO' ? 'onde foi visto pela última vez' : 'onde foi encontrado'
+            }}
+          </p>
+        </div>
+
+        <div formGroupName="address" class="location-container">
+          <div class="location-form">
+            <div class="form-row">
+              <div class="form_group cep-group">
+                <label class="form-label" for="address-cep">CEP *</label>
+                <div class="cep-wrapper">
+                  <input id="address-cep" formControlName="cep" (blur)="onCepChange()" (input)="cepFormat($event)"
+                    class="form-input"
+                    [class.error]="form.get('address.cep')?.touched && form.get('address.cep')?.invalid"
+                    placeholder="00000-000" maxlength="9" />
+                  @if (isLoadingCep) {
+                  <i class="pi pi-spin pi-spinner cep-spinner"></i>
+                  }
+                </div>
+                @if (form.get('address.cep')?.touched && form.get('address.cep')?.invalid) {
+                <small class="error-message">CEP é obrigatório.</small>
+                }
+              </div>
+
+              <div class="form_group">
+                <label class="form-label" for="address-logradouro">Logradouro *</label>
+                <input id="address-logradouro" formControlName="logradouro" class="form-input"
+                  [class.error]="form.get('address.logradouro')?.touched && form.get('address.logradouro')?.invalid"
+                  placeholder="Rua, Avenida, etc." />
+                @if (form.get('address.logradouro')?.touched && form.get('address.logradouro')?.invalid) {
+                <small class="error-message">Logradouro é obrigatório.</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form_group">
+                <label class="form-label" for="address-bairro">Bairro *</label>
+                <input id="address-bairro" formControlName="bairro" placeholder="Bairro" class="form-input"
+                  [class.error]="form.get('address.bairro')?.touched && form.get('address.bairro')?.invalid" />
+                @if (form.get('address.bairro')?.touched && form.get('address.bairro')?.invalid) {
+                <small class="error-message">Bairro é obrigatório.</small>
+                }
+              </div>
+
+              <div class="form_group">
+                <label class="form-label" for="address-numero">Número</label>
+                <div class="number-input-container">
+                  <input class="number-input" id="address-numero" formControlName="numero" placeholder="123"
+                    maxlength="10" [disabled]="form.get('address.no_numero')?.value ?? false" />
+                  <label class="checkbox-label">
+                    <input id="no-number" (change)="toggleNoNumber()" formControlName="no_numero" type="checkbox" />
+                    <span class="checkmark"></span>
+                    S/N
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form_group">
+                <label class="form-label" for="address-uf">UF *</label>
+                <select id="address-uf" formControlName="uf" class="form-select"
+                  [class.error]="form.get('address.uf')?.touched && form.get('address.uf')?.invalid">
+                  <option value="">Selecione o estado</option>
+                  @for (estado of ufs; track $index) {
+                  <option [value]="estado">{{ estado }}</option>
+                  }
+                </select>
+                @if (form.get('address.uf')?.touched && form.get('address.uf')?.invalid) {
+                <small class="error-message">UF é obrigatório.</small>
+                }
+              </div>
+
+              <div class="form_group">
+                <label class="form-label" for="address-cidade">Cidade *</label>
+                <input id="address-cidade" formControlName="cidade" placeholder="Cidade" class="form-input"
+                  [class.error]="form.get('address.cidade')?.touched && form.get('address.cidade')?.invalid" />
+                @if (form.get('address.cidade')?.touched && form.get('address.cidade')?.invalid) {
+                <small class="error-message">Cidade é obrigatória.</small>
+                }
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form_group full-width">
+                <label class="form-label" for="address-complemento">Complemento</label>
+                <input id="address-complemento" formControlName="complemento" class="form-input"
+                  placeholder="Ponto de referência, próximo a..." />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form_group full-width">
+                <label class="form-label" for="address-geo">Coordenadas</label>
+                <input id="address-geo" formControlName="geo" [disabled]="true" class="form-input"
+                  placeholder="Geolocalização" />
+              </div>
+            </div>
+
+            @if (buttonSearchingLocation) {
+            <div class="location-actions">
+              <button type="button" class="btn-location btn-outline" (click)="findLocationOnMap()"
+                [disabled]="isSearchingLocation">
+                @if(isSearchingLocation) {
+                <i class="pi pi-spin pi-spinner"></i> Buscando... } @else {
+                <i class="pi pi-map-marker"></i> Buscar Localização no Mapa }
+              </button>
+            </div>
+            }
+          </div>
+
+          <div class="map-container">
+            @if (showMap) {
+            @if (msgMap.visible) {
+            <div class="p-2">
+              <p-message [severity]="msgMap.severity" [text]="msgMap.text" styleClass="w-full mt-2" />
+            </div>
+            }
+            <div id="map" class="map"></div>
+            } @else {
+            <div class="map-placeholder">
+              <i class="pi pi-map"></i>
+              <p>Mapa será exibido aqui</p>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Fotos -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Fotos do Pet</h3>
+          <p class="section-description">Adicione fotos para ajudar na identificação</p>
+        </div>
+
+        <div class="w-full files_" [class.dragover]="isDragOver" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+          <div class="photo-upload" (click)="fileInput.click()">
+            <i class="pi pi-cloud-upload"></i>
+            <div class="upload-text">
+              <span class="upload-title">Selecione ou arraste fotos aqui</span>
+              <span class="upload-subtitle">Formatos suportados: JPG, PNG (Máx. 5MB por imagem)</span>
+            </div>
+            <input #fileInput type="file" multiple accept="image/*" (change)="onFilesSelected($event)" hidden />
+          </div>
+
+          <div class="photo-preview">
+            @for (photo of previewItems; track $index) {
+            <div class="photo-thumb">
+              <img [src]="photo.url" alt="Preview" />
+              <button type="button" class="remove-btn" (click)="removePhoto($index)" title="Remover">
+                <i class="pi pi-times"></i>
+              </button>
+            </div>
+            }
+            @if (!previewItems.length) {
+            <p class="no-photo-text">Nenhuma imagem selecionada.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Descrição -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Descrição e Detalhes</h3>
+          <p class="section-description">Forneça informações adicionais sobre o pet e as circunstâncias</p>
+        </div>
+
+        <div class="textarea-container">
+          <label class="form-label" for="description">Descrição do Pet e Circunstâncias *</label>
+
+          <app-quill-editor formControlName="description"
+            [placeholder]="'Descreva o pet (cor, tamanho, características especiais) e como ' + (form.get('status')?.value === 'PERDIDO' ? 'ele se perdeu' : 'você o encontrou') + ' (máximo 2000 caracteres)'"
+            [isError]="(form.get('description')?.touched && form.get('description')?.invalid) ?? false">
+          </app-quill-editor>
+
+          <div class="editor-footer">
+            <div class="char-counter" [class.warning]="descriptionTextLength > 1800"
+              [class.error]="descriptionTextLength > 2000">
+              {{ descriptionTextLength }}/2000 caracteres
+            </div>
+          </div>
+
+          @if (form.get('description')?.touched && form.get('description')?.invalid) {
+          @if (form.get('description')?.hasError('required')) {
+          <small class="error-message">Descrição é obrigatória.</small>
+          }
+          @if (form.get('description')?.hasError('maxlength')) {
+          <small class="error-message">Máximo de 2000 caracteres excedido.</small>
+          }
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <p-confirmdialog key="confirmLostFoundDialog" [position]="'center'" [style]="{ width: '450px' }"
+        header="Pet reportado com sucesso!" icon="pi pi-paw text-green-500" acceptLabel="Ver meus reports"
+        acceptButtonStyleClass="p-button-success" [closable]="false" [rejectVisible]="false" />
+
+      <div class="actions">
+        <button type="button" class="btn_success_outline_custom" (click)="cancel()">
+          <i class="pi pi-arrow-left"></i> Voltar
+        </button>
+        <button type="submit" class="btn_success_custom" [disabled]="form.invalid || isSubmitting">
+          @if(isSubmitting) {
+          <i class="pi pi-spin pi-spinner"></i> Reportando... } @else {
+          @if(isEdit){
+          Salvar
+          }@else{
+          Reportar Pet {{ form.get('status')?.value === 'PERDIDO' ? 'Perdido' : 'Achado' }}
+          }
+          }
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</form>

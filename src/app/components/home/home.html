@@ -1,0 +1,94 @@
+<section class="home">
+  @if (isLoading()) {
+  <div class="loading">
+    <app-loading txt="Aguarde um pouquinho… estamos organizando tudo 🐶🐱" />
+  </div>
+  }@else {
+  <section class="home_img bg-[url('@assets/img/teste_banner.png')]"></section>
+  <section class="home_text">
+    <p>"Transforme vidas e encontre seu novo melhor amigo hoje mesmo!"</p>
+  </section>
+  <div class="default_base">
+    @if (pets.length > 0) {
+    <div class="pet_list">
+      <p class="f-aboreto title text-center">
+        <img src="@assets/img/pata.png" alt="pata" height="30" width="30">
+        Corações Peludos em Busca de um Lar!
+      </p>
+      <div class="card_list">
+        @for (pet of pets; track $index) {
+        <div class="card_pet">
+          <app-pet-card [pet]="pet" cardType="compact" />
+        </div>
+        }
+      </div>
+      <div class="action">
+        <button class="btn_success_custom" routerLink="/pets">Ver outros</button>
+      </div>
+    </div>
+    }
+
+    <!-- NOVO BANNER DE ACHADOS E PERDIDOS -->
+    <div class="lost-found-banner-section">
+      <div class="banner-content">
+        <div class="banner-text">
+          <h1 class="f-aboreto title">Achados e Perdidos</h1>
+          <p class="subtitle">Ajude a reunir pets com suas famílias</p>
+          <p class="description">Encontrou um pet perdido ou perdeu o seu? Nossa comunidade pode ajudar!</p>
+
+          <div class="banner-actions">
+            <button class="btn_success_custom" routerLink="/lost-found">
+              <i class="bi bi-search-heart"></i>
+              Ver/Reportar Pets
+            </button>
+          </div>
+        </div>
+        <div class="banner-image">
+          <img src="@assets/img/lost-pet.png" alt="Pets perdidos" class="illustration">
+        </div>
+      </div>
+    </div>
+
+    @if (ongAddressesList.length >0) {
+    <div class="addres">
+      <p class="f-aboreto title">Ongs</p>
+      <app-map-view id_map="map_home" [addresses]="ongAddressesList"></app-map-view>
+    </div>
+    }
+
+    <div class="about">
+      <img class="img-logo" src="@assets/img/fotos/logo-home.png" />
+      <div class="vertical-line-1"></div>
+      <div>
+        <p class="about-title">Sobre Nós</p>
+        <p class="about-text">
+          O Corações Peludos nasceu da paixão por cuidar e proteger animais em
+          situação de vulnerabilidade. Atuamos junto a abrigos e protetores
+          independentes para resgatar, cuidar e preparar cães e gatos para a
+          adoção. Nosso objetivo é promover a adoção responsável, reduzindo o
+          número de animais abandonados e garantindo que cada pet encontre uma
+          família que o ame e cuide dele para sempre. Trabalhamos com
+          transparência, amor e dedicação, acreditando que cada adoção é uma
+          oportunidade de criar um impacto positivo tanto na vida dos animais
+          quanto nas famílias que os acolhem.
+        </p>
+      </div>
+    </div>
+    <div class="about">
+      <div>
+        <p class="about-title">Por que Adotar?</p>
+        <p class="about-text">
+          Adotar um animal é uma experiência transformadora tanto para o pet
+          quanto para o adotante. Ao oferecer um lar seguro e amoroso, você
+          proporciona ao animal uma nova chance de viver com qualidade, enquanto
+          ganha um companheiro leal e cheio de carinho. Além disso, a adoção
+          ajuda a reduzir o número de animais abandonados, promovendo uma
+          sociedade mais consciente e solidária. Adotar é um ato de amor e
+          responsabilidade que beneficia a todos.
+        </p>
+      </div>
+      <div class="vertical-line-2"></div>
+      <img class="img-dog" src="@assets/img/fotos/dog-home.png" />
+    </div>
+  </div>}
+</section>

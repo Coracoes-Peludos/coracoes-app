@@ -1,0 +1,539 @@
+:host {
+  width: 100%;
+  height: auto;
+  min-height: var(--min-height);
+}
+
+/* Banner Section - Gerenciar Pets */
+.banner-section {
+  background: linear-gradient(135deg, #10b981 0%, #e8f4f1 100%);
+  border-radius: 12px;
+  margin: 2rem 0;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.banner-text {
+  flex: 1;
+}
+
+.banner-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #10b981;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+}
+
+.back-home-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-color: #10b981;
+}
+
+.add-pet-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  color: #10b981;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  font-family: inherit;
+}
+
+.add-pet-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  border-color: #10b981;
+}
+
+.back-home-btn i,
+.add-pet-btn i {
+  font-size: 0.9rem;
+}
+
+.banner-text .title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin: 0 0 1rem 0;
+  color: #ffffff;
+  text-align: left;
+  border-bottom: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #f0f7ff;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #e6f0ff;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.banner-image {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.illustration {
+  max-width: 75%;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+}
+
+/* Estilos para a seção de pets */
+.pets-admin {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* ===== List/Search ===== */
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.search-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  height: auto;
+  min-height: 6rem;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.loading {
+  width: 100%;
+  padding: 3rem;
+}
+
+.hidden {
+  display: none;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.empty-action {
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.empty-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Cards List */
+.pets-admin .card_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 2vw, 2rem);
+  justify-content: flex-start;
+  min-height: 300px;
+}
+
+.pets-admin .card_pet {
+  width: calc(50% - clamp(0.5rem, 1vw, 1rem));
+  min-width: 300px;
+}
+
+.loading-container,
+.empty-state,
+.card_list {
+  display: block;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  gap: 2rem;
+}
+
+.empty-illustration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.empty-image {
+  height: 180px;
+  width: auto;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.empty-content {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.empty-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.empty-description {
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.empty-action {
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.empty-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Media Queries */
+@media (max-width: 1200px) {
+  .pets-admin .card_pet {
+    width: calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 992px) {
+  .pets-admin {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .search-bar {
+    height: auto;
+    min-height: auto;
+    padding: 0.5rem 0;
+  }
+
+  .search-input {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .pets-admin .card_list {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .pets-admin {
+    padding: 0 0.5rem;
+  }
+
+  .empty-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .empty-action {
+    width: 100%;
+    max-width: 250px;
+    justify-content: center;
+  }
+
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .search-input {
+    order: 1;
+    width: 100%;
+  }
+
+  .banner-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .banner-text .title {
+    text-align: center;
+  }
+
+  .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .banner-image {
+    flex: 0 0 auto;
+    max-width: 250px;
+  }
+
+  .banner-actions {
+    justify-content: center;
+  }
+
+  /* Empty state responsivo */
+  .empty-state {
+    padding: 2rem 1rem;
+    height: 350px;
+    gap: 1.5rem;
+  }
+
+  .empty-image {
+    height: 150px;
+  }
+
+  .empty-title {
+    font-size: 1.25rem;
+  }
+
+  .empty-description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .pets-admin {
+    padding: 0 0.25rem;
+  }
+
+  .search-input {
+    min-width: auto;
+  }
+
+  .search-input input {
+    padding: 0.7rem 2.5rem 0.7rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .banner-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .back-home-btn,
+  .add-pet-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .pets-admin .card_pet {
+    max-width: none;
+  }
+
+  .empty-action {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .search-input input {
+    padding: 0.6rem 2.25rem 0.6rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .clear-search {
+    right: 2rem;
+    padding: 3px;
+  }
+
+  .search-input i.bi-search {
+    right: 0.6rem;
+  }
+
+  .banner-section {
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  /* Empty state mobile */
+  .empty-state {
+    height: 300px;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+
+  .empty-image {
+    height: 120px;
+  }
+
+  .empty-title {
+    font-size: 1.1rem;
+  }
+
+  .empty-description {
+    font-size: 0.85rem;
+  }
+
+  .empty-action {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .pets-admin {
+    padding: 0 0.15rem;
+  }
+
+  .search-input input {
+    padding: 0.5rem 2rem 0.5rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .clear-search {
+    right: 1.75rem;
+  }
+}
+
+/* Orientação Landscape em Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .search-bar {
+    min-height: 4rem;
+    padding: 0.5rem 0;
+  }
+
+  .pets-admin .card_list {
+    gap: 0.75rem;
+  }
+
+  .loading-container,
+  .empty-state {
+    height: 250px;
+  }
+}
+
+/* Telas muito grandes */
+@media (min-width: 2000px) {
+  .pets-admin {
+    max-width: 1600px;
+  }
+
+  .search-input input {
+    font-size: 1.1rem;
+    padding: 1rem 3.5rem 1rem 1rem;
+  }
+
+  .pets-admin .card_pet {
+    width: calc(50% - 1.5rem);
+  }
+}
+
+/* Acessibilidade - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .clear-search,
+  .empty-action,
+  .back-home-btn,
+  .add-pet-btn {
+    transition: none;
+  }
+}
+
+/* Loading state */
+.search-input input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+/* Placeholder styling */
+.search-input input::placeholder {
+  color: #999;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+}

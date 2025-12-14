@@ -1,0 +1,124 @@
+<div class="user-dashboard">
+  <!-- Header do Usuário -->
+  <div class="user-header">
+    <div class="user-welcome">
+      <h1 class="f-aboreto title">Meus Pets Achados e Perdidos</h1>
+      <p class="subtitle">Gerencie seus reports e ajude pets a encontrarem seus lares</p>
+    </div>
+    <div class="user-actions">
+      <button class="btn_success_custom" (click)="reportPet()">
+        <i class="bi bi-plus-circle"></i>
+        Reportar Novo Pet
+      </button>
+    </div>
+  </div>
+
+  <!-- Abas de Navegação -->
+  <div class="tabs-navigation">
+    <button class="tab-button" [class.active]="activeTab === 'all'" (click)="switchTab('all')">
+      <i class="bi bi-grid"></i>
+      Todos os Pets
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'myPets'" (click)="switchTab('myPets')">
+      <i class="bi bi-heart"></i>
+      Meus Reports
+      @if (hasUserPets()) {
+      <span class="badge">{{ userPets.length }}</span>
+      }
+    </button>
+  </div>
+
+  <!-- Conteúdo das Abas -->
+  <div class="tab-content">
+    @if (activeTab === 'all') {
+    <!-- Todos os Pets (similar à versão pública) -->
+    <div class="pet-base">
+      <app-filter [items]="items" [selectedFilters]="selectedFilters" [imageSrc]="'@assets/img/lost-found-pet.png'"
+        (filtersChange)="onFilterChange()">
+      </app-filter>
+
+      <main class="list">
+        <div class="search-input">
+          <input type="text" placeholder="Buscar pets..." [(ngModel)]="termoBusca" (ngModelChange)="onSearchChange()"
+            #searchInput [disabled]="isLoading" />
+
+          @if (termoBusca) {
+          <button class="clear-search" (click)="limparBusca()" type="button" [disabled]="isLoading">
+            <i class="bi bi-x-circle"></i>
+          </button>
+          }
+
+          <i class="bi bi-search"></i>
+        </div>
+
+        <div class="card_list">
+          @for (pet of pets; track $index) {
+          <div class="card_pet">
+            <app-pet-card [pet]="pet" [cardType]="'compact'" />
+          </div>
+          }
+          @empty {
+          <div class="empty-state">
+            <div class="empty-illustration">
+              <img src="@assets/img/not-found.png" alt="Nenhum pet encontrado" class="illustration">
+            </div>
+            <h3 class="f-inter">Nenhum pet encontrado</h3>
+            <p class="f-inter">Tente ajustar os filtros ou verificar novamente mais tarde.</p>
+          </div>
+          }
+        </div>
+
+        @if (paginationConfig.totalCount > 0) {
+        <app-pagination [config]="paginationConfig" [showPageSizeSelector]="true" [pageSizeOptions]="pageSizeOptions"
+          (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+        </app-pagination>
+        }
+      </main>
+    </div>
+    }
+
+    @if (activeTab === 'myPets') {
+    <!-- Meus Reports -->
+    <div class="my-pets-section">
+      @if (hasUserPets()) {
+      <div class="pets-grid">
+        @for (pet of userPets; track $index) {
+        <div class="pet-card-with-actions">
+          <app-pet-card [pet]="pet" [cardType]="'compact'" />
+          <div class="pet-actions">
+            @if (pet.adoptionStatus !== 'ENCONTRADO') {
+            <button class="btn_primary_small" (click)="editPet(pet)">
+              <i class="bi bi-pencil"></i>
+              Editar
+            </button>
+            <button class="btn_success_small" (click)="markAsReunited(pet)">
+              <i class="bi bi-check-circle"></i>
+              Marcar como Reunido
+            </button>
+            } @else {
+            <span class="reunited-badge">
+              <i class="bi bi-check-circle-fill"></i>
+              Reunido com sucesso!
+            </span>
+            }
+          </div>
+        </div>
+        }
+      </div>
+      } @else {
+      <div class="empty-my-pets">
+        <div class="empty-illustration">
+          <img src="@assets/img/no-reports.png" alt="Nenhum report encontrado" class="illustration">
+        </div>
+        <h3 class="f-inter">Você ainda não fez nenhum report</h3>
+        <p class="f-inter">Ajude pets a encontrarem seus lares reportando pets achados ou perdidos.</p>
+        <button class="btn_success_custom" (click)="reportPet()">
+          <i class="bi bi-plus-circle"></i>
+          Fazer Primeiro Report
+        </button>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

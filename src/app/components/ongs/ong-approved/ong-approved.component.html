@@ -1,0 +1,93 @@
+<section class="default_base approved_ong shadow-2">
+  <!-- Estado de carregamento -->
+  @if (!ong) {
+  <div class="loading-state">
+    <p-skeleton width="150px" height="150px" shape="circle" styleClass="mb-4" />
+
+    <p-skeleton width="10rem" height="20px" styleClass="mb-3" />
+
+    <p-skeleton width="17.5rem" height="16px" styleClass="mb-5" />
+
+    <div class="ong-card skeleton-card">
+      <p-skeleton width="15rem" height="18px" styleClass="mb-2" />
+
+      <p-skeleton width="10rem" height="14px" />
+    </div>
+
+    <div class="form">
+      <p-skeleton width="25rem" height="45px" styleClass="mb-3" />
+
+      <p-skeleton width="25rem" height="45px" styleClass="mb-4" />
+
+      <p-skeleton width="10rem" height="40px" />
+    </div>
+  </div>
+  }
+
+  <!-- Conteúdo real -->
+  @if (ong) {
+  <img src="@assets/svg/approved.svg" alt="Imagem de cadastro aprovado" />
+  <div class="header">
+    <h1 class="font-bold text-xl">Parabéns!</h1>
+    <p class="subtitle">
+      O cadastro da sua ONG foi aprovado. Agora, defina uma senha para começar.
+    </p>
+  </div>
+
+  <div class="ong-info">
+    <div class="ong-card">
+      <h2 class="font-bold text-xl">{{ ong.ongName }}</h2>
+      <p class="ong-code">
+        Código: <span class="font-bold">{{ ong.codigo }}</span>
+      </p>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="send()">
+    <div class="form">
+      <div class="form_group">
+        <label for="password">Senha *</label>
+        <p-password formControlName="password" id="password" [toggleMask]="true" autocomplete="off"
+          promptLabel="Digite uma senha" weakLabel="Senha muito simples" mediumLabel="Complexidade média"
+          strongLabel="Senha complexa" placeholder="Digite a senha" [ngClass]="{'ng-invalid ng-dirty': form.controls['password'].touched &&
+        form.controls['password'].invalid}">
+          <ng-template pTemplate="footer">
+            <p-divider />
+            <ul class="pl-2 ml-2 my-0 leading-normal">
+              <li>Pelo menos uma letra minúscula</li>
+              <li>Pelo menos uma letra maiúscula</li>
+              <li>Pelo menos um número</li>
+              <li>Mínimo de 8 caracteres</li>
+            </ul>
+          </ng-template>
+        </p-password>
+        @if (form.controls['password'].touched &&
+        form.controls['password'].invalid) {
+        <small class="text-red-500">Senha inválida</small>
+        }
+      </div>
+
+      <div class="form_group">
+        <label for="confirmPass">Confirmar Senha *</label>
+        <p-password formControlName="confirmPass" placeholder="Digite a senha novamente" [feedback]="false"
+          [toggleMask]="true" autocomplete="off"
+          [ngClass]="{'ng-invalid ng-dirty': form.hasError('passwordMismatch') && form.controls['confirmPass'].touched}" />
+        @if (form.hasError('passwordMismatch') &&
+        form.controls['confirmPass'].touched) {
+        <small class="text-red-500">As senhas não coincidem</small>
+        }
+      </div>
+
+      <div class="btns">
+        <button type="submit" class="btn_success_custom" [disabled]="isLoading || form.invalid">
+          @if (isLoading) {
+          <i class="pi pi-spin pi-spinner"></i>
+          } @else {
+          Definir senha
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+  }
+</section>

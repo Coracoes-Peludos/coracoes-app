@@ -1,0 +1,242 @@
+/* Estilos baseados no exemplo existente */
+.p-dialog {
+  border: none !important;
+}
+
+.custom-dialog {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.dialog-header {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.dialog-close-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: none;
+}
+
+.dialog-close-btn:hover,
+.dialog-close-btn:focus {
+  background: none;
+  transform: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.dialog-close-btn .pi-times {
+  font-size: 1.2rem;
+}
+
+/* Content */
+.dialog-content {
+  padding: 1.5rem;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+.required {
+  color: var(--cor-alerta);
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: normal;
+  margin-left: 0.25rem;
+}
+
+/* Phone Field */
+.phone-field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.phone-field ::ng-deep .p-inputmask {
+  flex: 1;
+  min-width: 200px;
+}
+
+.check_ {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.checkbox_ {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Permission Display */
+.permission-display {
+  padding: 0.75rem;
+  background: #f9fafb;
+  border-radius: 6px;
+}
+
+.permission-tag {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Inputs */
+input:not([type="checkbox"]):not([type="radio"]),
+.p-password input,
+::ng-deep .p-inputtext {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: var(--default-radius);
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+input:focus:not([type="checkbox"]):not([type="radio"]),
+::ng-deep .p-inputtext:focus {
+  outline: none;
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 0 3px rgba(64, 149, 127, 0.1);
+}
+
+input:disabled:not([type="checkbox"]):not([type="radio"]),
+::ng-deep .p-inputtext:disabled {
+  background-color: var(--cor-light);
+  opacity: 0.6;
+}
+
+/* Buttons */
+.form-actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.btn {
+  min-width: 120px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--default-radius);
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn .pi-spinner {
+  font-size: 0.875rem;
+}
+
+.btn-success {
+  background-color: var(--cor-secundaria);
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #368a71;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--cor-primaria);
+  color: white;
+}
+
+/* Password */
+.p-password {
+  width: 100%;
+}
+
+.p-password .p-inputtext {
+  width: 100%;
+}
+
+/* Error Messages */
+.p-error {
+  color: var(--cor-alerta);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+input.ng-invalid.ng-touched,
+::ng-deep .p-inputtext.ng-invalid.ng-touched {
+  border-color: var(--cor-alerta) !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+  .phone-field,
+  .check_ {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .checkbox_ {
+    justify-content: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

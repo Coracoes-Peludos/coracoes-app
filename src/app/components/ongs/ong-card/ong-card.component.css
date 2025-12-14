@@ -1,0 +1,276 @@
+/* ong-card.component.css */
+.ong_card {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: .35rem;
+  background-color: white;
+  height: 16rem;
+  min-height: 16rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.ong_card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo_container {
+  width: 40%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom-right-radius: 6rem;
+}
+
+.content_container {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 1rem 2rem;
+  justify-content: space-between;
+  gap: 0.25rem;
+  min-height: 0;
+}
+
+.content_container .title {
+  margin: 0;
+  padding: 0;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+.content_container .details {
+  font-size: 0.9em;
+  color: #555;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+
+.content_container .description {
+  font-size: 0.9em;
+  line-height: 1.25rem;
+  max-height: 3.75rem;
+  /* 3 linhas */
+  overflow: hidden;
+  position: relative;
+  display: block;
+  color: #666;
+}
+
+/* Gradiente para indicar que há mais conteúdo */
+.content_container .description::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 30%;
+  height: 1.25rem;
+  background: linear-gradient(90deg, transparent, white 50%);
+  pointer-events: none;
+}
+
+/* Estilização dos elementos HTML dentro da descrição */
+.content_container .description p {
+  margin: 0 0 0.3rem 0;
+  display: inline;
+}
+
+.content_container .description p:last-child {
+  margin-bottom: 0;
+}
+
+.content_container .description strong {
+  font-weight: 600;
+  color: #555;
+}
+
+.content_container .description em {
+  font-style: italic;
+}
+
+.content_container .description ul,
+.content_container .description ol {
+  display: inline;
+  padding-left: 1rem;
+}
+
+.content_container .description li {
+  display: inline;
+}
+
+.content_container .description li:after {
+  content: ', ';
+}
+
+.content_container .description li:last-child:after {
+  content: '';
+}
+
+.detail-item {
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.detail-item strong {
+  color: #333;
+}
+
+.btn_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.social_icons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.social_icons a {
+  color: #555;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.social_icons a:hover {
+  color: #007bff;
+  transform: translateY(-1px);
+}
+
+.btn_success_custom {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn_success_custom:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+/* Versão alternativa com line-clamp para navegadores modernos */
+@supports (-webkit-line-clamp: 3) or (line-clamp: 3) {
+  .content_container .description {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    box-orient: vertical;
+  }
+
+  .content_container .description::after {
+    display: none;
+    /* Não precisa do gradiente com line-clamp */
+  }
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .ong_card {
+    flex-direction: column;
+    height: auto;
+    min-height: auto;
+  }
+
+  .logo_container {
+    width: 100%;
+    height: 12rem;
+    border-bottom-right-radius: 2rem;
+  }
+
+  .content_container {
+    padding: 1rem;
+    gap: 0.5rem;
+  }
+
+  .content_container .description {
+    max-height: 6.25rem;
+    /* 5 linhas no mobile */
+  }
+
+  @supports (-webkit-line-clamp: 5) or (line-clamp: 5) {
+    .content_container .description {
+      -webkit-line-clamp: 5;
+      line-clamp: 5;
+    }
+  }
+
+  .btn_container {
+    flex-direction: column-reverse;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .social_icons {
+    order: 2;
+  }
+
+  .btn_success_custom {
+    order: 1;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .content_container .title {
+    font-size: 1.2rem;
+  }
+
+  .content_container .details {
+    font-size: 0.85em;
+  }
+
+  .social_icons {
+    gap: 0.5rem;
+  }
+
+  .social_icons a {
+    font-size: 1.1rem;
+  }
+}
+
+/* Estados de loading ou vazio */
+.ong_card:empty::before {
+  content: 'Carregando...';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #999;
+  font-style: italic;
+}
+
+.social_icons a:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Animações suaves */
+.ong_card {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

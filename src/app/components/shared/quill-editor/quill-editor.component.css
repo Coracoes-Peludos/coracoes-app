@@ -1,0 +1,287 @@
+/* Quill Toolbar Styles */
+.ql-toolbar.ql-snow {
+  border: 2px solid var(--cor-light) !important;
+  border-bottom: 1px solid var(--cor-light) !important;
+  border-radius: var(--default-radius) var(--default-radius) 0 0 !important;
+  background: var(--cor-background) !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.ql-toolbar.ql-snow .ql-formats {
+  margin-right: 1rem !important;
+}
+
+.ql-toolbar.ql-snow button {
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  padding: 0.25rem !important;
+  margin: 0 0.125rem !important;
+  transition: all 0.2s ease !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ql-toolbar.ql-snow button:hover {
+  border-color: var(--cor-light) !important;
+  background: white !important;
+}
+
+.ql-toolbar.ql-snow button.ql-active {
+  background: var(--cor-secundaria) !important;
+  border-color: var(--cor-secundaria) !important;
+  color: white !important;
+}
+
+.ql-toolbar.ql-snow button.ql-active .ql-stroke {
+  stroke: white !important;
+}
+
+.ql-toolbar.ql-snow button.ql-active .ql-fill {
+  fill: white !important;
+}
+
+.ql-toolbar.ql-snow .ql-picker-label {
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  padding: 0.25rem 0.5rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.ql-toolbar.ql-snow .ql-picker-label:hover {
+  border-color: var(--cor-light) !important;
+  color: var(--cor-primaria) !important;
+}
+
+.ql-toolbar.ql-snow .ql-picker.ql-expanded .ql-picker-label {
+  border-color: var(--cor-light) !important;
+  color: var(--cor-primaria) !important;
+}
+
+.ql-toolbar.ql-snow .ql-picker-options {
+  border: 1px solid var(--cor-light) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  background: white !important;
+  padding: 0.5rem !important;
+}
+
+/* Quill Container Styles */
+.ql-container.ql-snow {
+  border: 2px solid var(--cor-light) !important;
+  border-top: none !important;
+  border-radius: 0 0 var(--default-radius) var(--default-radius) !important;
+  font-size: 0.9rem !important;
+  font-family: 'Inter', sans-serif !important;
+  min-height: 160px !important;
+}
+
+.ql-editor {
+  padding: 1rem !important;
+  color: #374151 !important;
+  line-height: 1.6 !important;
+  min-height: 160px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.ql-editor.ql-blank::before {
+  color: #9ca3af !important;
+  font-style: normal !important;
+  font-size: 0.9rem !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* List Styles - CORRIGIDO */
+/* Remove espaçamento padrão do Quill */
+.ql-editor ul,
+.ql-editor ol {
+  padding-left: 0 !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* Remove os spans .ql-ui que estão causando problemas */
+.ql-editor .ql-ui {
+  display: none !important;
+}
+
+/* Listas não ordenadas (bullet) */
+.ql-editor ul li {
+  list-style-type: disc !important;
+  margin-left: 1.5em !important;
+  padding-left: 0.5em !important;
+}
+
+.ql-editor ul li::before {
+  display: none !important;
+}
+
+/* Listas ordenadas (numbered) */
+.ql-editor ol li {
+  list-style-type: decimal !important;
+  margin-left: 1.5em !important;
+  padding-left: 0.5em !important;
+}
+
+.ql-editor ol li::before {
+  display: none !important;
+}
+
+/* Estilo específico para data-list attributes */
+.ql-editor li[data-list="bullet"] {
+  list-style-type: disc !important;
+  margin-left: 1.5em !important;
+}
+
+.ql-editor li[data-list="ordered"] {
+  list-style-type: decimal !important;
+  margin-left: 1.5em !important;
+}
+
+/* Remove qualquer conteúdo before que possa estar interferindo */
+.ql-editor li::before {
+  content: none !important;
+}
+
+.ql-editor p {
+  margin-bottom: 0.75rem !important;
+}
+
+.ql-editor blockquote {
+  border-left: 4px solid var(--cor-light) !important;
+  padding-left: 1rem !important;
+  margin: 1rem 0 !important;
+  color: #6b7280 !important;
+  font-style: italic !important;
+}
+
+.ql-editor pre.ql-syntax {
+  background: var(--cor-background) !important;
+  color: #374151 !important;
+  padding: 1rem !important;
+  border-radius: 4px !important;
+  margin: 1rem 0 !important;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace !important;
+  font-size: 0.8rem !important;
+  overflow-x: auto !important;
+  border: 1px solid var(--cor-light) !important;
+}
+
+/* Error States */
+.editor-container.error .ql-toolbar.ql-snow {
+  border-color: var(--cor-alerta) !important;
+  border-bottom-color: var(--cor-light) !important;
+  background: #fef2f2 !important;
+}
+
+.editor-container.error .ql-container.ql-snow {
+  border-color: var(--cor-alerta) !important;
+  background: #fef2f2 !important;
+}
+
+/* Focus States */
+.ql-editor:focus {
+  outline: none !important;
+}
+
+/* Placeholder Styling */
+.ql-editor[data-placeholder]::before {
+  color: #9ca3af !important;
+  font-style: normal !important;
+  font-size: 0.9rem !important;
+}
+
+/* Icon Colors */
+.ql-toolbar .ql-stroke {
+  stroke: var(--cor-primaria) !important;
+}
+
+.ql-toolbar .ql-fill {
+  fill: var(--cor-primaria) !important;
+}
+
+.ql-toolbar button:hover .ql-stroke {
+  stroke: var(--cor-secundaria) !important;
+}
+
+.ql-toolbar button:hover .ql-fill {
+  fill: var(--cor-secundaria) !important;
+}
+
+.ql-toolbar .ql-active .ql-stroke {
+  stroke: white !important;
+}
+
+.ql-toolbar .ql-active .ql-fill {
+  fill: white !important;
+}
+
+/* Picker Items */
+.ql-snow .ql-picker-item {
+  color: var(--cor-primaria) !important;
+  padding: 0.25rem 0.5rem !important;
+  border-radius: 4px !important;
+}
+
+.ql-snow .ql-picker-item:hover {
+  background: var(--cor-background) !important;
+  color: var(--cor-secundaria) !important;
+}
+
+.ql-snow .ql-picker-item.ql-selected {
+  background: var(--cor-secundaria) !important;
+  color: white !important;
+}
+
+/* Remove any default Quill styles that might conflict */
+.ql-clipboard {
+  left: -100000px !important;
+  height: 1px !important;
+  overflow-y: hidden !important;
+  position: absolute !important;
+  top: 50% !important;
+}
+
+/* Container principal do editor */
+.editor-container {
+  border-radius: var(--default-radius);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.editor-container:focus-within {
+  box-shadow: 0 0 0 3px rgba(64, 149, 127, 0.1);
+}
+
+/* Estados de erro */
+.editor-container.error {
+  border: 2px solid var(--cor-alerta) !important;
+}
+
+.editor-container.error .ql-toolbar.ql-snow {
+  border-color: var(--cor-alerta) !important;
+  border-bottom-color: var(--cor-light) !important;
+  background: #fef2f2 !important;
+}
+
+.editor-container.error .ql-container.ql-snow {
+  border-color: var(--cor-alerta) !important;
+  background: #fef2f2 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ql-toolbar.ql-snow {
+    padding: 0.5rem !important;
+  }
+
+  .ql-toolbar.ql-snow .ql-formats {
+    margin-right: 0.5rem !important;
+  }
+
+  .ql-editor {
+    padding: 0.75rem !important;
+    min-height: 140px !important;
+  }
+}

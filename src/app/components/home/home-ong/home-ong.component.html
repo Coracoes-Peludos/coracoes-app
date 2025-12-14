@@ -1,0 +1,103 @@
+@if (isLoading()) {
+<div class="loading">
+  <app-loading txt="Aguarde um pouquinho… estamos carregando 🐾" />
+</div>
+} @else {
+<div class="default_base">
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Painel da ONG</h1>
+        <p class="subtitle">Gestão completa da sua organização</p>
+        <p class="description">Gerencie seus pets, acompanhe adoções e mantenha suas informações sempre atualizadas.</p>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/img/footer.png" alt="Dashboard ONG" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <section class="home_ong">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <h2 class="welcome-title">Olá, <span class="user-name">{{name()}}</span>!</h2>
+        <p class="welcome-subtitle">Resumo da sua organização</p>
+      </div>
+    </div>
+    <div class="dashboard-content">
+      <div class="cards-section">
+        <div class="cards_container">
+          @for (card of cards(); track $index) {
+          <div class="card f-inter" [style.border-left-color]="card.color">
+            <div class="card-header">
+              <div class="card-icon" [style.background-color]="card.color + '20'">
+                <img [src]="card.img" [alt]="card.title" class="card_img" />
+              </div>
+              <div class="card-title-section">
+                <h3 class="card-title">{{ card.title }}</h3>
+                @if (card.stat && getStat(card.stat)) {
+                <span class="card-stat">{{ getStat(card.stat) }}</span>
+                }
+              </div>
+              @if (card.badge && getBadgeCount(card.badge)) {
+              <span class="card-badge">{{ getBadgeCount(card.badge) }}</span>
+              }
+            </div>
+
+            <div class="card-body">
+              <p class="card-description">{{ card.description }}</p>
+            </div>
+
+            <div class="card-actions">
+              <button class="card_btn" [style.background-color]="card.color" [routerLink]="card.route" [queryParams]="card.queryParams ??''">
+                Acessar
+                <i class="pi pi-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Stats Sidebar -->
+      <div class="stats-section">
+        <div class="stats-card">
+          <h3 class="stats-title">Visão Geral</h3>
+
+          <!-- Stats Items Dinâmicos -->
+          @for (stat of statsItems; track stat.key) {
+          <div class="stat-item">
+            <div class="stat-icon" [ngClass]="stat.iconClass">
+              <i [class]="stat.icon"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">{{ getStatValue(stat.key) }}</span>
+              <span class="stat-label">{{ stat.label }}</span>
+              @if (stat.subtext) {
+              <span class="stat-subtext">{{ getStatSubtext(stat.subtext) }}</span>
+              }
+            </div>
+          </div>
+          }
+
+          <!-- Ações Rápidas Dinâmicas -->
+          <div class="quick-actions">
+            <h4 class="actions-title">Ações Rápidas</h4>
+            @for (action of quickActions; track action.label) {
+            @if (!action.condition || action.condition()) {
+            <button class="quick-btn" [routerLink]="action.route" [queryParams]="action.queryParams">
+              <i [class]="action.icon"></i>
+              {{ action.label }}
+              @if (action.badge) {
+              <span class="action-badge">{{ action.badge() }}</span>
+              }
+            </button>
+            }
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+}

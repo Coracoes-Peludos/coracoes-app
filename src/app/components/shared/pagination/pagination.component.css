@@ -1,0 +1,277 @@
+.pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Informações no canto esquerdo */
+.pagination-info {
+  flex: 1;
+  min-width: min-content;
+}
+
+.pagination-text {
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: #666;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Navegação no centro */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.35rem);
+  flex: 0 0 auto;
+}
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.25rem, 1vw, 0.35rem);
+}
+
+/* Opções no canto direito */
+.pagination-options {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: min-content;
+}
+
+/* Estilos dos botões */
+.pagination-nav,
+.pagination-page {
+  background: none;
+  border: 1px solid #e1e5e9;
+  color: #555;
+  padding: clamp(0.4rem, 1vw, 0.45rem) clamp(0.6rem, 1.5vw, 0.7rem);
+  border-radius: 8px;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: clamp(2rem, 4vw, 2.5rem);
+  height: clamp(2rem, 4vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.pagination-nav:hover:not(:disabled),
+.pagination-page:hover:not(:disabled, .ellipsis) {
+  background-color: #f0f7f4;
+  border-color: #166b58;
+  color: #166b58;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(22, 107, 88, 0.1);
+}
+
+.pagination-page.active {
+  background-color: #166b58;
+  border-color: #166b58;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(22, 107, 88, 0.2);
+}
+
+.pagination-page.ellipsis {
+  background: none;
+  border: none;
+  cursor: default;
+  min-width: auto;
+}
+
+.pagination-page.ellipsis:hover {
+  background: none;
+  border: none;
+  transform: none;
+  box-shadow: none;
+  color: #555;
+}
+
+.pagination-nav:disabled,
+.pagination-page:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Estilos do seletor */
+.page-size-label {
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: #666;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.page-size-select {
+  width: max-content;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  background: white;
+  padding: clamp(0.4rem, 1vw, 0.5rem) clamp(2rem, 3vw, 2.2rem) clamp(0.4rem, 1vw, 0.5rem) clamp(0.6rem, 1vw, 0.8rem);
+  color: #555;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  cursor: pointer;
+  transition: all 0.2s;
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='%23555' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.8rem;
+}
+
+.page-size-select:hover {
+  border-color: #166b58;
+  background-color: #f9fbfa;
+}
+
+.page-size-select:focus {
+  outline: none;
+  border-color: #166b58;
+  box-shadow: 0 0 0 3px rgba(22, 107, 88, 0.1);
+}
+
+/* Media Queries - Responsividade */
+@media (max-width: 1024px) {
+  .pagination-wrapper {
+    gap: 0.8rem;
+  }
+
+  .page-size-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagination-wrapper {
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .pagination-info {
+    flex: 0 0 100%;
+    text-align: center;
+    order: 1;
+  }
+
+  .pagination-controls {
+    flex: 0 0 auto;
+    order: 2;
+  }
+
+  .pagination-options {
+    flex: 0 0 100%;
+    justify-content: center;
+    order: 3;
+  }
+
+  .pagination-nav,
+  .pagination-page {
+    min-width: 2rem;
+    height: 2rem;
+    font-size: 0.85rem;
+  }
+
+  .page-size-label {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagination-controls {
+    gap: 0.15rem;
+  }
+
+  .pagination-pages {
+    gap: 0.15rem;
+  }
+
+  .pagination-nav,
+  .pagination-page {
+    min-width: 1.8rem;
+    height: 1.8rem;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  /* Esconder primeira e última página em telas muito pequenas */
+  .pagination-nav.pagination-first,
+  .pagination-nav.pagination-last {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagination-wrapper {
+    gap: 0.8rem;
+  }
+
+  .pagination-info .pagination-text {
+    font-size: 0.8rem;
+  }
+
+  .page-size-label {
+    display: none;
+  }
+
+  .page-size-select {
+    padding: 0.35rem 1.8rem 0.35rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  /* Reduzir número de páginas visíveis */
+  .pagination-pages .pagination-page:nth-child(n+4):nth-last-child(n+4) {
+    display: none;
+  }
+
+  .pagination-pages .pagination-page.ellipsis {
+    display: flex;
+  }
+}
+
+@media (max-width: 360px) {
+  .pagination-controls {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pagination-pages {
+    order: 1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pagination-nav.pagination-prev,
+  .pagination-nav.pagination-next {
+    order: 2;
+  }
+
+  .pagination-info .pagination-text {
+    font-size: 0.75rem;
+  }
+}
+
+/* Estados de foco para acessibilidade */
+.pagination-nav:focus-visible,
+.pagination-page:focus-visible,
+.page-size-select:focus-visible {
+  outline: 2px solid #166b58;
+  outline-offset: 2px;
+}
+
+/* Animações suaves */
+.pagination-nav,
+.pagination-page,
+.page-size-select {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

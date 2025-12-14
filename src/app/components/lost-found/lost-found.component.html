@@ -1,0 +1,108 @@
+<div class="default_base">
+  <!-- Banner DINÂMICO -->
+  <div class="banner-section" [class.user-banner]="isUserLoggedIn">
+    <div class="banner-content">
+      <div class="banner-text">
+        @if (!isUserLoggedIn) {
+        <h1 class="f-aboreto title">Achados e Perdidos</h1>
+        <p class="subtitle">Ajude a reunir pets com suas famílias</p>
+        <p class="description">Encontrou um pet perdido ou perdeu o seu? Nossa comunidade pode ajudar!</p>
+        } @else {
+        <h1 class="f-aboreto title">Meus Pets Achados e Perdidos</h1>
+        <p class="subtitle">Gerencie seus reports e ajude pets a encontrarem seus lares</p>
+        <p class="description">Olá, {{currentUser?.name}}! Veja seus reports ou explore outros pets da comunidade.</p>
+        }
+
+        <div class="banner-actions">
+          <button class="btn_success_custom" (click)="reportPet()">
+            <i class="bi bi-plus-circle"></i>
+            {{ isUserLoggedIn ? 'Reportar Novo Pet' : 'Reportar Pet Encontrado/Perdido' }}
+          </button>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img [src]="'@assets/img/lost-pet.png'" alt="Pets perdidos" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <!-- ABA DE NAVEGAÇÃO -->
+  @if (isUserLoggedIn) {
+  <div class="tabs-navigation">
+    <button class="tab-button" [class.active]="activeTab === 'all'" (click)="switchTab('all')">
+      <i class="bi bi-grid"></i>
+      Todos os Pets
+    </button>
+    <button class="tab-button" [class.active]="activeTab === 'myPets'" (click)="switchTab('myPets')">
+      <i class="bi bi-heart"></i>
+      Meus Reports
+    </button>
+  </div>
+  }
+
+  <div class="pet-base lost_found">
+    <app-filter [items]="items" [selectedFilters]="selectedFilters" [imageSrc]="'@assets/img/lost-found-pet.png'"
+      (filtersChange)="onFilterChange()">
+    </app-filter>
+
+    <main class="list">
+      <div class="search-input">
+        <input type="text"
+          [placeholder]="isUserLoggedIn && activeTab === 'myPets' ? 'Buscar meus pets...' : 'Buscar pets...'"
+          [(ngModel)]="termoBusca" (ngModelChange)="onSearchChange()" #searchInput [disabled]="isLoading" />
+
+        @if (termoBusca) {
+        <button class="clear-search" (click)="limparBusca()" type="button" [disabled]="isLoading">
+          <i class="bi bi-x-circle"></i>
+        </button>
+        }
+
+        <i class="bi bi-search"></i>
+      </div>
+
+      <!-- CARDS -->
+      <div class="card_list">
+        @if (isLoading) {
+        <div class="loading shadow-1">
+          <app-loading txt="Aguarde um pouquinho… estamos buscando os pets 🐶🐱" />
+        </div>
+        }@else {
+        @for (pet of pets; track $index) {
+        <div class="card_pet">
+          <app-pet-card [lost_found]="pet" [cardType]="'lost-found'"
+            [typeButtonsLostFound]=" isUserLoggedIn && activeTab === 'myPets' ? 'all':'simple'" />
+        </div>
+        }
+        @empty {
+        <div class="empty-state">
+          <div class="empty-illustration">
+            <img [src]="getEmptyStateImage()" alt="Nenhum pet encontrado" class="illustration">
+          </div>
+          <h3 class="f-inter">{{ getEmptyStateTitle() }}</h3>
+          <p class="f-inter">{{ getEmptyStateMessage() }}</p>
+          @if (isUserLoggedIn && activeTab === 'myPets' && pets.length === 0) {
+          <button class="btn_success_custom" (click)="reportPet()">
+            <i class="bi bi-plus-circle"></i>
+            Fazer Primeiro Report
+          </button>
+          }
+        </div>
+        }
+        }
+      </div>
+
+      <!-- PAGINAÇÃO PARA AMBAS AS TABS -->
+      @if (shouldShowPagination()) {
+      <app-pagination [config]="paginationConfig" [showPageSizeSelector]="true" [pageSizeOptions]="pageSizeOptions"
+        (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+      </app-pagination>
+      }
+    </main>
+  </div>
+
+  @if (showLoginModal) {
+  <app-login-modal (loginSuccess)="onLoginSuccess($event)" (registerSuccess)="onRegisterSuccess($event)"
+    (closeModal)="onCloseModal()">
+  </app-login-modal>
+  }
+</div>

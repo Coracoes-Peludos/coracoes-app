@@ -1,0 +1,400 @@
+:host {
+  width: 100%;
+  min-height: var(--min-height);
+}
+
+.user-dashboard {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+/* Header do Usuário */
+.user-header {
+  background: linear-gradient(135deg, var(--cor-light) 100%, #e8f4f1 100%);
+  border-radius: 12px;
+  margin: 2rem 0 1.5rem 0;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.user-welcome {
+  flex: 1;
+  min-width: 300px;
+}
+
+.user-welcome .title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  margin: 0 0 0.5rem 0;
+  color: var(--cor-primaria);
+  border-bottom: none;
+}
+
+.user-welcome .subtitle {
+  font-size: 1.1rem;
+  color: var(--cor-secundaria);
+  margin: 0;
+  font-weight: 500;
+}
+
+.user-actions {
+  flex-shrink: 0;
+}
+
+/* Navegação por Abas */
+.tabs-navigation {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding: 0 0.5rem;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #666;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+
+  i {
+    font-size: 1.1rem;
+  }
+
+  &:hover {
+    color: var(--cor-primaria);
+    background: #f8f9fa;
+  }
+
+  &.active {
+    color: var(--cor-primaria);
+    border-bottom-color: var(--cor-primaria);
+    background: #f8f9fa;
+  }
+}
+
+.badge {
+  background: var(--cor-secundaria);
+  color: white;
+  border-radius: 12px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-left: 0.25rem;
+}
+
+/* Conteúdo das Abas */
+.tab-content {
+  min-height: 400px;
+}
+
+/* Seção Meus Pets */
+.my-pets-section {
+  padding: 1rem 0;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pet-card-with-actions {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.pet-actions {
+  padding: 1rem;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    i {
+      font-size: 0.9rem;
+    }
+  }
+
+  .btn_primary_small {
+    background: var(--cor-primaria);
+    color: white;
+
+    &:hover {
+      background: darken(var(--cor-primaria), 10%);
+    }
+  }
+
+  .btn_success_small {
+    background: var(--cor-secundaria);
+    color: white;
+
+    &:hover {
+      background: darken(var(--cor-secundaria), 10%);
+    }
+  }
+}
+
+.reunited-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--cor-secundaria);
+  color: white;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+
+  i {
+    font-size: 1rem;
+  }
+}
+
+.empty-my-pets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+  .empty-illustration {
+    max-width: 200px;
+    margin-bottom: 2rem;
+  }
+
+  h3 {
+    color: var(--cor-primaria);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    color: #666;
+    margin-bottom: 2rem;
+    max-width: 400px;
+    line-height: 1.6;
+  }
+}
+
+/* Layout Pet Base (mantido da versão anterior) */
+.pet-base {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1rem, 8vw, 11rem) clamp(1rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem);
+}
+
+.pet-base .card_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 3rem);
+  justify-content: flex-start;
+}
+
+.pet-base .card_pet {
+  width: calc(50% - clamp(0.5rem, 1.5vw, 1.5rem));
+  min-width: 280px;
+}
+
+.search-input {
+  position: relative;
+  width: clamp(300px, 50%, 500px);
+  flex: 1;
+  min-width: 250px;
+  width: 100%;
+}
+
+.search-input input {
+  width: 100%;
+  padding: clamp(0.75rem, 1.5vw, 1rem) clamp(2.5rem, 3vw, 3rem) clamp(0.75rem, 1.5vw, 1rem) clamp(0.75rem, 1.5vw, 1rem);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.search-input input:focus {
+  outline: none;
+}
+
+.search-input i,
+.search-input .clear-search {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+.search-input i.bi-search {
+  right: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.clear-search {
+  right: clamp(2.25rem, 3.5vw, 2.75rem);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.clear-search:hover:not(:disabled) {
+  color: #666;
+}
+
+.clear-search:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.empty-illustration {
+  max-width: 250px;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #666;
+  max-width: 400px;
+}
+
+/* Media Queries */
+@media (max-width: 992px) {
+  .user-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .user-welcome {
+    min-width: auto;
+  }
+
+  .tabs-navigation {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tab-button {
+    justify-content: center;
+  }
+
+  .pet-base {
+    flex-direction: column;
+  }
+
+  .list {
+    padding: 1rem 0 0 0;
+  }
+
+  .pets-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-dashboard {
+    padding: 0 0.5rem;
+  }
+
+  .pet-base .card_pet {
+    width: 100%;
+    max-width: 400px;
+    min-width: auto;
+  }
+
+  .pet-actions {
+    flex-direction: column;
+
+    button {
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .user-dashboard {
+    padding: 0 0.25rem;
+  }
+
+  .user-header {
+    padding: 1rem;
+    margin: 1rem 0;
+  }
+
+  .tabs-navigation {
+    padding: 0;
+  }
+
+  .tab-button {
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+  }
+}

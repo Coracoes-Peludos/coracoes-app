@@ -1,0 +1,229 @@
+.p-dialog {
+  border: none !important;
+}
+
+.custom-dialog {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Header */
+.dialog-header {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.dialog-close-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: none;
+}
+
+.dialog-close-btn:hover,
+.dialog-close-btn:focus {
+  background: none;
+  transform: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.dialog-close-btn .pi-times {
+  font-size: 1.2rem;
+}
+
+
+/* Content */
+.dialog-content {
+  padding: 1.5rem;
+}
+
+/* Tabs */
+.p-tabview {
+  .p-tabview-nav {
+    margin-bottom: 1.5rem;
+    border: none;
+    background: transparent;
+
+    li .p-tabview-nav-link {
+      padding: 0.75rem 1rem;
+      border: none;
+      background-color: var(--cor-light);
+      color: var(--cor-primaria);
+      border-radius: var(--default-radius);
+      margin-right: 0.5rem;
+      transition: all 0.2s ease;
+      font-weight: 500;
+
+      &:not(.p-highlight):hover {
+        background-color: #c8d9d4;
+        color: var(--cor-primaria);
+      }
+    }
+
+    li.p-highlight .p-tabview-nav-link {
+      background-color: var(--cor-primaria);
+      color: var(--cor-light);
+      border: none;
+    }
+  }
+
+  .p-tabview-panels {
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--cor-primaria);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  .p-password input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: var(--default-radius);
+    transition: all 0.2s ease;
+    background-color: white;
+
+    &:focus {
+      outline: none;
+      border-color: var(--cor-secundaria);
+      box-shadow: 0 0 0 3px rgba(64, 149, 127, 0.1);
+    }
+
+    &:disabled {
+      background-color: var(--cor-light);
+      opacity: 0.6;
+    }
+  }
+
+  .p-password {
+    width: 100%;
+
+    .p-inputtext {
+      width: 100%;
+    }
+  }
+}
+
+/* Buttons */
+.form-actions {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.btn {
+  min-width: 120px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--default-radius);
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  .pi-spinner {
+    font-size: 0.875rem;
+  }
+}
+
+.btn-login {
+  background-color: var(--cor-secundaria);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: #368a71;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-register {
+  background-color: var(--cor-primaria);
+  color: white;
+
+  &:hover:not(:disabled) {
+    background-color: #345c5c;
+    transform: translateY(-1px);
+  }
+}
+
+/* Messages */
+.p-message {
+  margin: 1rem 0;
+  border-radius: var(--default-radius);
+
+  &.p-message-error {
+    background-color: rgba(220, 93, 93, 0.1);
+    border: 1px solid var(--cor-alerta);
+    color: var(--cor-alerta);
+  }
+}
+
+/* Password Strength Meter */
+.p-password-panel {
+  background-color: white;
+  border: 1px solid #d1d5db;
+  border-radius: var(--default-radius);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  .p-password-meter {
+    background-color: var(--cor-light);
+
+    .p-password-strength {
+      &.weak {
+        background-color: var(--cor-alerta);
+      }
+
+      &.medium {
+        background-color: var(--cor-terciaria);
+      }
+
+      &.strong {
+        background-color: var(--cor-secundaria);
+      }
+    }
+  }
+}
+
+.check_ {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.checkbox_ {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}

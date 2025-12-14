@@ -1,0 +1,761 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Aboreto&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "bootstrap-icons/font/bootstrap-icons.min.css";
+@import "primeicons/primeicons.css";
+@import "../node_modules/quill/dist/quill.core.css";
+@import "../node_modules/quill/dist/quill.snow.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cor-primaria: #3d6868;
+  --cor-secundaria: #40957f;
+  --cor-terciaria: #a7c686;
+  --cor-light: #dae7e3;
+  --cor-alerta: #dc5d5d;
+  --cor-background: #f8fafc;
+  --cor-blue: #21a2d9;
+  --default-radius: 5px;
+  --min-height: calc(100dvh - 12dvh);
+  --max-width: 87.5rem;
+  --cor-sutil: rgba(167, 198, 134, 0.1);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-optical-sizing: auto;
+  width: 100dvw;
+  height: 100dvh;
+  background-color: var(--cor-background);
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.border-round {
+  border-radius: 0.5rem;
+}
+
+.shadow-1 {
+  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.02), 0px 0px 2px rgba(0, 0, 0, 0.05),
+    0px 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.shadow-2 {
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.03), 0px 0px 2px rgba(0, 0, 0, 0.06),
+    0px 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.shadow-3 {
+  box-shadow: 0px 1px 8px rgba(0, 0, 0, 0.08), 0px 3px 4px rgba(0, 0, 0, 0.1),
+    0px 1px 4px -1px rgba(0, 0, 0, 0.1);
+}
+
+.f-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.f-aboreto {
+  font-family: "Aboreto", system-ui;
+}
+
+.default_base {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100%;
+
+  .title {
+    font-size: 1.5em;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+.btn_success_custom {
+  height: max-content;
+  background: var(--cor-secundaria) !important;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.25rem 2.25rem;
+  border: 2px solid var(--cor-secundaria) !important;
+  border-radius: var(--default-radius) !important;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  justify-content: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn_success_custom:hover {
+  background-color: var(--cor-primaria);
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn_success_custom:active {
+  transform: translateY(0);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn_success_custom:disabled,
+.disabled {
+  background-color: #cccccc;
+  color: #666666;
+  border-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #f5f5f5 !important;
+}
+
+.btn_success_custom .pi-spinner,
+.btn_success_outline_custom .pi-spinner {
+  font-size: 1.45em;
+}
+
+.btn_success_outline_custom {
+  color: var(--cor-secundaria) !important;
+  height: max-content;
+  background: none !important;
+  font-weight: 600;
+  padding: 0.25rem 2.25rem;
+  border: 2px solid var(--cor-secundaria) !important;
+  border-radius: var(--default-radius) !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn_success_outline_custom:hover {
+  background-color: var(--cor-secundaria);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn_success_outline_custom:active {
+  transform: translateY(0);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn_success_outline_custom:disabled {
+  color: #999999;
+  border-color: #cccccc;
+  background-color: #f5f5f5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+/* === BOTÃO DE AVISO (WARN) === */
+.btn_warn_custom {
+  height: max-content;
+  background: #f0ad4e !important;
+  /* tom amarelo alerta */
+  color: #fff;
+  font-weight: 600;
+  padding: 0.25rem 2.25rem;
+  border: 2px solid #f0ad4e !important;
+  border-radius: var(--default-radius) !important;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn_warn_custom:hover {
+  background-color: #d9902c !important;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn_warn_custom:active {
+  transform: translateY(0);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn_warn_custom:disabled {
+  background-color: #e9c78f !important;
+  color: #fff;
+  border-color: #e9c78f !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* === BOTÃO DE ERRO / RECUSA === */
+.btn_error_custom {
+  height: max-content;
+  background: var(--cor-alerta) !important;
+  /* usa cor definida no root (#dc5d5d) */
+  color: #fff;
+  font-weight: 600;
+  padding: 0.25rem 2.25rem;
+  border: 2px solid var(--cor-alerta) !important;
+  border-radius: var(--default-radius) !important;
+  cursor: pointer;
+  transition: all 0.3s ease !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn_error_custom:hover {
+  background-color: #b93e3e !important;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.btn_error_custom:active {
+  transform: translateY(0);
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn_error_custom:disabled {
+  background-color: #e38a8a !important;
+  border-color: #e38a8a !important;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.action_icon {
+  padding: 0.15rem 0.5rem !important;
+  border-radius: var(--default-radius) !important;
+  border-color: #e2e8f0 !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+
+  i {
+    color: #334155 !important;
+  }
+}
+
+.action_icon:enabled:hover {
+  border-color: #94a3b8;
+}
+
+.card {
+  background-color: white;
+  border-radius: 0.625rem;
+  height: auto;
+  padding: 1rem;
+}
+
+.textarea {
+  width: 100%;
+  height: auto;
+  position: relative;
+
+  .no-resize {
+    resize: none;
+  }
+
+  .char-counter {
+    text-align: right;
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.25rem;
+  }
+}
+
+label {
+  color: #3e3c3c;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+input,
+textarea,
+select {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: white;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 2px rgba(var(--cor-primaria-rgb), 0.1);
+}
+
+input.error,
+textarea.error,
+select.error {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 2px rgba(220, 53, 69, 0.1);
+}
+
+input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: var(--cor-primaria);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 4px;
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--cor-secundaria);
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  background-color: white;
+  transform: scale(1);
+}
+
+input[type="checkbox"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(61, 104, 104, 0.25);
+}
+
+input[type="checkbox"]:disabled {
+  background-color: #f2f2f2;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+input:disabled {
+  background-color: #f8f9fa !important;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+  margin: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+  background-color: var(--cor-secundaria);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+input:checked + .slider {
+  background-color: var(--cor-secundaria);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* === RADIO BUTTON PADRONIZADO (CORRIGIDO) === */
+input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: var(--cor-primaria);
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  vertical-align: middle;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+input[type="radio"]:hover {
+  border-color: var(--cor-secundaria);
+}
+
+input[type="radio"]:checked {
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+input[type="radio"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #fff;
+  display: block;
+}
+
+input[type="radio"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(61, 104, 104, 0.25);
+}
+
+input[type="radio"]:disabled {
+  background-color: #f2f2f2;
+  border-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+input[type="radio"].error {
+  border-color: var(--cor-alerta);
+  box-shadow: 0 0 0 2px rgba(220, 93, 93, 0.15);
+}
+
+input[type="radio"] + label {
+  margin-left: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.error-message {
+  color: #dc3545;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.p-carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.p-carousel-indicator button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.p-password {
+  width: 100%;
+}
+
+.ong_list {
+  .p-datatable-header {
+    background: none !important;
+    padding: 0 !important;
+    border: none;
+  }
+
+  .p-paginator,
+  .p-select {
+    background: none;
+  }
+}
+
+.adopted_status,
+.in_adoption_status,
+.available_status,
+.lost_status,
+.status-reunido {
+  padding: 0.1rem 0.7rem;
+  border-radius: 1rem;
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.8rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.lost_status {
+  background: var(--cor-alerta);
+}
+
+.available_status {
+  background: var(--cor-secundaria);
+}
+
+.in_adoption_status {
+  background: var(--cor-terciaria);
+}
+
+.adopted_status {
+  background: var(--cor-blue);
+  width: max-content;
+}
+.status-reunido {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+/* Cores por rede */
+.icon-social.instagram {
+  color: #d62976;
+}
+
+.icon-social.facebook {
+  color: #1877f2;
+}
+
+.icon-social.linkedin {
+  color: #0077b5;
+}
+
+.icon-social.twitter,
+.icon_view {
+  color: #1da1f2;
+}
+
+.icon-social.tiktok {
+  color: #000;
+}
+
+.icon-social.youtube,
+.icon_del {
+  color: #ff0000;
+}
+
+.icon-social.whatsapp,
+.icon_success {
+  color: #25d366;
+}
+
+.icon-social.outro {
+  color: #6b7280;
+}
+
+.search-input {
+  display: flex;
+  align-items: center;
+  width: clamp(300px, 50%, 500px);
+  min-width: 250px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background: white;
+}
+
+.search-input input {
+  width: 100%;
+  padding: clamp(0.75rem, 1.5vw, 1rem) clamp(2.5rem, 3vw, 3rem)
+    clamp(0.75rem, 1.5vw, 1rem) clamp(0.75rem, 1.5vw, 1rem);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  border: none;
+}
+
+.search-input input:focus {
+  outline: none;
+}
+
+.search-input i,
+.search-input .clear-search {
+  color: #888;
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+.search-input i.bi-search {
+  padding: 0 0.5rem;
+}
+
+.search-input .clear-search {
+  right: clamp(2.25rem, 3.5vw, 2.75rem);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.search-input .clear-search:hover:not(:disabled) {
+  color: #666;
+}
+
+.search-input .clear-search:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-input input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #f5f5f5;
+}
+
+.search-input input::placeholder {
+  color: #999;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+}
+
+@media (max-width: 1600px) {
+  .default_base,
+  .toolbar .itens {
+    max-width: 1400px;
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .default_base,
+  .toolbar .itens {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .default_base {
+    max-width: 100%;
+    padding: 1rem;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+.empty-illustration {
+  max-width: 250px;
+  margin-bottom: 1.5rem;
+}
+
+.empty-state h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #666;
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+}
+
+.pi.pi-paw {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background-color: currentColor;
+  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'><path d='M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5s.3-86.2 32.6-96.8s70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.7 179.3 21.8 165.3s59.7 .9 78.5 33.3zM69.2 401.2C121.6 259.9 214.7 224 256 224s134.4 35.9 186.8 177.2c3.6 9.7 5.2 20.1 5.2 30.5v1.6c0 25.8-20.9 46.7-46.7 46.7c-11.5 0-22.9-1.4-34-4.2l-88-22c-15.3-3.8-31.3-3.8-46.6 0l-88 22c-11.1 2.8-22.5 4.2-34 4.2C84.9 480 64 459.1 64 433.3v-1.6c0-10.4 1.6-20.8 5.2-30.5zM421.8 282.7c-24.5-14-29.1-51.7-10.2-84.1s54-47.3 78.5-33.3s29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3zM310.2 189.7c-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5s46.9 53.9 32.6 96.8s-52.1 69.1-84.4 58.5z'/></svg>");
+}
+
+/* Novo ícone de Gato */
+.ci.pi-cat {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'><path d='M788.384 405.568l23.872-21.312-0.16-0.16-0.16-0.192-23.552 21.664z m86.528 92.736l22.784-22.464-22.784 22.464z m6.656 98.784L857.472 576l24.096 21.088z m-36.896 42.144l24.096 21.056-24.096-21.088zM652.192 672v-32h-1.632l-1.632 0.16 3.264 31.84z m-51.776 271.232a32 32 0 0 0 56.256-30.464l-56.256 30.464z m-72-665.28l-30.4 9.92 5.12 15.776 15.872 4.896 9.44-30.592zM510.272 96h32a32 32 0 0 0-44.544-29.44l12.544 29.44zM96.128 816.032a32 32 0 0 0 63.744 5.44l-63.744-5.44z m546.656-112.16a32 32 0 1 0-5.568-63.744l5.568 63.744z m-167.36-112.32a32 32 0 0 0-54.848 32.896l54.848-32.928z m312.96-185.984l-23.84 21.344 0.128 0.16 0.416 0.448 1.6 1.76a2600.704 2600.704 0 0 0 26.496 29.184c16.768 18.24 38.688 41.728 58.944 62.272l45.568-44.896a2513.984 2513.984 0 0 1-57.376-60.672 3788.48 3788.48 0 0 1-20.256-22.208l-5.76-6.4-1.536-1.728-0.384-0.416a3.808 3.808 0 0 1-0.096-0.128l-23.904 21.28zM857.504 576l-36.896 42.144 48.16 42.144 36.864-42.144L857.472 576z m-85.056 64H652.16v64h120.256v-64z m-123.52 0.16c-47.84 4.928-114.112 64.352-87.84 169.536l62.08-15.52c-17.376-69.632 25.504-89.664 32.288-90.336l-6.528-63.68z m-87.84 169.536c11.008 44.032 19.488 74.656 25.664 95.168 5.76 19.04 10.24 32.128 13.664 38.4l56.256-30.496c0.352 0.64-2.4-5.6-8.64-26.336a2077.888 2077.888 0 0 1-24.832-92.256l-62.08 15.52zM519.04 308.544c26.688 8.224 50.08 12.992 70.592 17.184 20.864 4.288 38.08 7.872 55.328 13.76 32.704 11.2 68.384 31.84 119.936 87.776l47.04-43.36c-56.832-61.696-101.12-89.472-146.24-104.96-21.696-7.424-42.88-11.744-63.2-15.904-20.672-4.256-41.248-8.448-64.608-15.68l-18.88 61.184zM478.24 96c0 66.144-0.288 130.272 19.776 191.872l60.864-19.84c-16.352-50.176-16.64-103.712-16.64-172.032h-64zM159.872 821.44c8.96-105.12 48.672-258.88 113.184-397.6 65.216-140.288 151.84-256.704 249.728-298.4l-25.088-58.88c-120.928 51.52-216.128 187.2-282.688 330.304-67.264 144.672-109.248 305.696-118.88 419.2l63.744 5.376z m660.736-203.296a64 64 0 0 1-48.16 21.856v64a128 128 0 0 0 96.32-43.712l-48.16-42.144z m31.52-97.408c-0.064-0.032 0.512 0.544 1.408 2.176 0.896 1.568 1.888 3.744 2.848 6.56 1.92 5.696 3.392 12.8 3.968 20.256 0.576 7.488 0.192 14.368-0.864 19.68-1.152 5.76-2.56 7.232-2.016 6.592l48.16 42.144c9.632-11.008 14.304-24.608 16.64-36.224 2.4-12.096 2.816-24.96 1.92-37.12a147.392 147.392 0 0 0-7.296-36.128c-3.776-11.008-9.728-23.264-19.2-32.832l-45.568 44.896z m-214.912 119.36c-34.464 3.008-65.248 6.272-93.568 0.64-25.92-5.12-49.344-17.728-68.224-49.216l-54.848 32.96c29.12 48.512 68.864 70.752 110.592 79.04 39.264 7.808 80.512 3.072 111.616 0.352l-5.568-63.744z' fill='black'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'><path d='M788.384 405.568l23.872-21.312-0.16-0.16-0.16-0.192-23.552 21.664z m86.528 92.736l22.784-22.464-22.784 22.464z m6.656 98.784L857.472 576l24.096 21.088z m-36.896 42.144l24.096 21.056-24.096-21.088zM652.192 672v-32h-1.632l-1.632 0.16 3.264 31.84z m-51.776 271.232a32 32 0 0 0 56.256-30.464l-56.256 30.464z m-72-665.28l-30.4 9.92 5.12 15.776 15.872 4.896 9.44-30.592zM510.272 96h32a32 32 0 0 0-44.544-29.44l12.544 29.44zM96.128 816.032a32 32 0 0 0 63.744 5.44l-63.744-5.44z m546.656-112.16a32 32 0 1 0-5.568-63.744l5.568 63.744z m-167.36-112.32a32 32 0 0 0-54.848 32.896l54.848-32.928z m312.96-185.984l-23.84 21.344 0.128 0.16 0.416 0.448 1.6 1.76a2600.704 2600.704 0 0 0 26.496 29.184c16.768 18.24 38.688 41.728 58.944 62.272l45.568-44.896a2513.984 2513.984 0 0 1-57.376-60.672 3788.48 3788.48 0 0 1-20.256-22.208l-5.76-6.4-1.536-1.728-0.384-0.416a3.808 3.808 0 0 1-0.096-0.128l-23.904 21.28zM857.504 576l-36.896 42.144 48.16 42.144 36.864-42.144L857.472 576z m-85.056 64H652.16v64h120.256v-64z m-123.52 0.16c-47.84 4.928-114.112 64.352-87.84 169.536l62.08-15.52c-17.376-69.632 25.504-89.664 32.288-90.336l-6.528-63.68z m-87.84 169.536c11.008 44.032 19.488 74.656 25.664 95.168 5.76 19.04 10.24 32.128 13.664 38.4l56.256-30.496c0.352 0.64-2.4-5.6-8.64-26.336a2077.888 2077.888 0 0 1-24.832-92.256l-62.08 15.52zM519.04 308.544c26.688 8.224 50.08 12.992 70.592 17.184 20.864 4.288 38.08 7.872 55.328 13.76 32.704 11.2 68.384 31.84 119.936 87.776l47.04-43.36c-56.832-61.696-101.12-89.472-146.24-104.96-21.696-7.424-42.88-11.744-63.2-15.904-20.672-4.256-41.248-8.448-64.608-15.68l-18.88 61.184zM478.24 96c0 66.144-0.288 130.272 19.776 191.872l60.864-19.84c-16.352-50.176-16.64-103.712-16.64-172.032h-64zM159.872 821.44c8.96-105.12 48.672-258.88 113.184-397.6 65.216-140.288 151.84-256.704 249.728-298.4l-25.088-58.88c-120.928 51.52-216.128 187.2-282.688 330.304-67.264 144.672-109.248 305.696-118.88 419.2l63.744 5.376z m660.736-203.296a64 64 0 0 1-48.16 21.856v64a128 128 0 0 0 96.32-43.712l-48.16-42.144z m31.52-97.408c-0.064-0.032 0.512 0.544 1.408 2.176 0.896 1.568 1.888 3.744 2.848 6.56 1.92 5.696 3.392 12.8 3.968 20.256 0.576 7.488 0.192 14.368-0.864 19.68-1.152 5.76-2.56 7.232-2.016 6.592l48.16 42.144c9.632-11.008 14.304-24.608 16.64-36.224 2.4-12.096 2.816-24.96 1.92-37.12a147.392 147.392 0 0 0-7.296-36.128c-3.776-11.008-9.728-23.264-19.2-32.832l-45.568 44.896z m-214.912 119.36c-34.464 3.008-65.248 6.272-93.568 0.64-25.92-5.12-49.344-17.728-68.224-49.216l-54.848 32.96c29.12 48.512 68.864 70.752 110.592 79.04 39.264 7.808 80.512 3.072 111.616 0.352l-5.568-63.744z' fill='black'/></svg>");
+}
+
+/* Novo ícone de Cachorro */
+.ci.pi-dog {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'><path d='M689.12 613.632l-30.336 10.24 30.336-10.24z m47.104 318.08a32 32 0 1 0 63.552-7.424l-63.552 7.424zM65.056 744.32a32 32 0 1 0 61.888 16.224l-61.888-16.224zM287.648 204.544l25.952 18.688-25.92-18.688z m12-9.792l-14.464-28.544 14.464 28.544z m182.208-77.984l-10.24-30.336 10.24 30.336z m285.344 61.504l7.488 31.104-7.488-31.104z m79.488-21.216l-9.024-30.72 9.024 30.72z m56.32 21.44l-28.96 13.664 28.928-13.664z m-0.064 176.096l20.128 24.864-20.16-24.864z m-165.28 117.856l17.6 26.752-17.6-26.752zM591.712 121.312l19.52-25.376-19.52 25.376z m-33.472 524.064a32 32 0 0 0 35.52 53.248l-35.52-53.248zM256 336a32 32 0 0 0-64 0h64z m402.784 287.872c28.256 83.744 65.856 208.48 77.44 307.84l63.552-7.424c-12.384-106.496-51.936-236.672-80.32-320.896l-60.672 20.48z m-531.84 136.672C234.88 349.44 299.52 242.88 313.6 223.264l-51.904-37.44c-21.568 29.92-88.512 146.56-196.64 558.496l61.888 16.224z m187.2-537.28c23.424-11.872 101.76-50.528 177.92-76.16L471.616 86.4c-80.672 27.2-162.368 67.552-186.432 79.776l28.928 57.056z m460.544-13.888a1709.984 1709.984 0 0 0 81.024-21.6l-18.048-61.44c-19.776 5.824-46.656 13.28-77.952 20.8l14.976 62.24z m99.36-17.216c11.968 25.376 20.544 57.344 21.792 85.568 1.344 30.144-5.792 46.144-13.056 52l40.288 49.728c31.808-25.728 38.304-68.992 36.704-104.576-1.664-37.536-12.608-77.76-27.84-110.08l-57.92 27.36z m8.736 137.568c-33.312 26.976-94.272 71.008-162.688 116l35.168 53.472c69.376-45.632 132.224-90.944 167.808-119.744l-40.288-49.728z m-390.72-182.656c26.656-8.96 38.4-13.28 49.024-13.728 6.816-0.32 15.04 0.96 31.104 13.312l39.04-50.72c-24.128-18.56-46.784-27.648-72.864-26.56-22.24 0.96-45.376 9.856-66.752 17.056l20.48 60.64z m363.648 40.704a21.76 21.76 0 0 1 13.024-0.064c2.88 1.024 4.416 2.56 5.312 4.448l57.856-27.328c-18.4-39.008-61.664-48.032-94.24-38.464l18.048 61.408z m-136.288 415.616a90.56 90.56 0 0 1 35.84-104.192l-35.168-53.472a154.56 154.56 0 0 0-61.312 178.144l60.64-20.48zM572.192 146.656c23.616 18.176 57.664 36.992 92.8 49.792 33.984 12.384 74.848 21.312 109.696 12.928l-14.976-62.24c-16.128 3.904-42.24 0.32-72.832-10.816-29.504-10.752-57.696-26.56-75.648-40.384l-39.04 50.72z m-258.56 76.576c-0.384 0.512-0.64 0.736-0.64 0.704a7.264 7.264 0 0 1 1.12-0.64l-28.928-57.088a64.544 64.544 0 0 0-23.488 19.616L313.6 223.264z m280.128 475.392c46.688-31.136 105.888-69.248 125.28-146.88l-62.08-15.52c-12.608 50.4-49.408 76.256-98.72 109.152l35.52 53.248zM416 528a80 80 0 0 1-80 80v64a144 144 0 0 0 144-144h-64zM336 608A80 80 0 0 1 256 528H192a144 144 0 0 0 144 144v-64z m144-80c0-52.224-3.552-140-25.792-215.68-11.104-37.76-27.584-75.136-52.8-103.552C375.424 179.424 340.256 160 295.296 160v64c24.224 0 42.72 9.696 58.304 27.232 16.384 18.528 29.44 45.824 39.232 79.168 19.552 66.56 23.2 146.816 23.2 197.6h64z m-224 0v-192H192v192h64z' fill='black'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'><path d='M689.12 613.632l-30.336 10.24 30.336-10.24z m47.104 318.08a32 32 0 1 0 63.552-7.424l-63.552 7.424zM65.056 744.32a32 32 0 1 0 61.888 16.224l-61.888-16.224zM287.648 204.544l25.952 18.688-25.92-18.688z m12-9.792l-14.464-28.544 14.464 28.544z m182.208-77.984l-10.24-30.336 10.24 30.336z m285.344 61.504l7.488 31.104-7.488-31.104z m79.488-21.216l-9.024-30.72 9.024 30.72z m56.32 21.44l-28.96 13.664 28.928-13.664z m-0.064 176.096l20.128 24.864-20.16-24.864z m-165.28 117.856l17.6 26.752-17.6-26.752zM591.712 121.312l19.52-25.376-19.52 25.376z m-33.472 524.064a32 32 0 0 0 35.52 53.248l-35.52-53.248zM256 336a32 32 0 0 0-64 0h64z m402.784 287.872c28.256 83.744 65.856 208.48 77.44 307.84l63.552-7.424c-12.384-106.496-51.936-236.672-80.32-320.896l-60.672 20.48z m-531.84 136.672C234.88 349.44 299.52 242.88 313.6 223.264l-51.904-37.44c-21.568 29.92-88.512 146.56-196.64 558.496l61.888 16.224z m187.2-537.28c23.424-11.872 101.76-50.528 177.92-76.16L471.616 86.4c-80.672 27.2-162.368 67.552-186.432 79.776l28.928 57.056z m460.544-13.888a1709.984 1709.984 0 0 0 81.024-21.6l-18.048-61.44c-19.776 5.824-46.656 13.28-77.952 20.8l14.976 62.24z m99.36-17.216c11.968 25.376 20.544 57.344 21.792 85.568 1.344 30.144-5.792 46.144-13.056 52l40.288 49.728c31.808-25.728 38.304-68.992 36.704-104.576-1.664-37.536-12.608-77.76-27.84-110.08l-57.92 27.36z m8.736 137.568c-33.312 26.976-94.272 71.008-162.688 116l35.168 53.472c69.376-45.632 132.224-90.944 167.808-119.744l-40.288-49.728z m-390.72-182.656c26.656-8.96 38.4-13.28 49.024-13.728 6.816-0.32 15.04 0.96 31.104 13.312l39.04-50.72c-24.128-18.56-46.784-27.648-72.864-26.56-22.24 0.96-45.376 9.856-66.752 17.056l20.48 60.64z m363.648 40.704a21.76 21.76 0 0 1 13.024-0.064c2.88 1.024 4.416 2.56 5.312 4.448l57.856-27.328c-18.4-39.008-61.664-48.032-94.24-38.464l18.048 61.408z m-136.288 415.616a90.56 90.56 0 0 1 35.84-104.192l-35.168-53.472a154.56 154.56 0 0 0-61.312 178.144l60.64-20.48zM572.192 146.656c23.616 18.176 57.664 36.992 92.8 49.792 33.984 12.384 74.848 21.312 109.696 12.928l-14.976-62.24c-16.128 3.904-42.24 0.32-72.832-10.816-29.504-10.752-57.696-26.56-75.648-40.384l-39.04 50.72z m-258.56 76.576c-0.384 0.512-0.64 0.736-0.64 0.704a7.264 7.264 0 0 1 1.12-0.64l-28.928-57.088a64.544 64.544 0 0 0-23.488 19.616L313.6 223.264z m280.128 475.392c46.688-31.136 105.888-69.248 125.28-146.88l-62.08-15.52c-12.608 50.4-49.408 76.256-98.72 109.152l35.52 53.248zM416 528a80 80 0 0 1-80 80v64a144 144 0 0 0 144-144h-64zM336 608A80 80 0 0 1 256 528H192a144 144 0 0 0 144 144v-64z m144-80c0-52.224-3.552-140-25.792-215.68-11.104-37.76-27.584-75.136-52.8-103.552C375.424 179.424 340.256 160 295.296 160v64c24.224 0 42.72 9.696 58.304 27.232 16.384 18.528 29.44 45.824 39.232 79.168 19.552 66.56 23.2 146.816 23.2 197.6h64z m-224 0v-192H192v192h64z' fill='black'/></svg>");
+}
+
+/* Classe base (sugestão para evitar repetição de código) */
+.ci {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  /* O ícone assume a cor do texto */
+
+  /* Propriedades padrão */
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+
+  /* Propriedades Webkit (Chrome, Safari, Edge mais novos) */
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}

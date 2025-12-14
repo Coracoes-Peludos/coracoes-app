@@ -1,0 +1,230 @@
+@if (isLoading) {
+<div class="loading">
+  <app-loading txt="Aguarde um pouquinho… estamos carregando os detalhes da ONG 🐾" />
+</div>
+} @if(!isLoading && ong) {
+<div class="view-ong default_base">
+
+  <!-- Header Sutil -->
+  <div class="page-header">
+    <button type="button" class="back-button" (click)="returnPage()">
+      <i class="pi pi-arrow-left"></i>
+      Voltar
+    </button>
+    <h1 class="page-title f-aboreto">Conheça a {{ong.name }}</h1>
+    @if(isAdmin && ong.observation){
+    <div class="admin-alert">
+      <p-message icon="pi pi-exclamation-triangle" severity="warn" [text]="'Observação: ' + ong.observation"
+        styleClass="w-full" />
+    </div>
+    }
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <div class="ong-content">
+
+    <!-- Seção de Perfil -->
+    <div class="profile-section">
+      <div class="profile-image">
+        <img [src]="ong.profilePicture?.url ?? 'assets/img/banner_home.png'" [alt]="'Logo da ' + ong.name" />
+      </div>
+
+      <div class="profile-info">
+        <div class="info-card">
+          <h2 class="section-title f-aboreto">Informações de Contato</h2>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="label">Endereço:</span>
+              <span class="value">{{ getAddress(ong.addresses) }}</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="label">Telefone/WhatsApp:</span>
+              <span class="value">{{ getPhoneNumbers(ong.phones) }}</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="label">E-mail:</span>
+              <a [href]="'mailto:' + ong.email" class="value link">{{ ong.email }}</a>
+            </div>
+
+            @if (ong.coordenador) {
+            <div class="contact-item">
+              <span class="label">Coordenador:</span>
+              <span class="value">{{ ong.coordenador.name }}</span>
+            </div>
+
+            @if (ong.coordenador.phone) {
+            <div class="contact-item">
+              <span class="label">Contato do Coordenador:</span>
+              <span class="value">{{ ong.coordenador.phone.number }}
+                @if(ong.coordenador.phone.isWhatsapp) {
+                <span class="whatsapp-badge">WhatsApp</span>
+                }
+              </span>
+            </div>
+            }
+            }
+
+            @if (ong.socialMedias.length > 0) {
+            <div class="contact-item">
+              <span class="label">Redes Sociais:</span>
+              <div class="social-links">
+                @for (social of ong.socialMedias; track social.id) {
+                <a [href]="social.link" target="_blank" rel="noopener noreferrer" class="social-link"
+                  [pTooltip]="social.name">
+                  <i [ngClass]="[getIcon(social.name), 'icon-social', social.name]"></i>
+                </a>
+                }
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ações do Admin -->
+    @if (isAdmin && ong.status === 'PENDENTE') {
+    <div class="admin-actions">
+      <div class="actions-container">
+        @for (action of getActions(); track $index) {
+        @if (!action.showIf || action.showIf.includes(ong.status)) {
+        <button type="button" class="action-button" (click)="action.method(ong, $event)" [pTooltip]="action.label">
+          <i [ngClass]="action.icon"></i>
+          <span>{{ action.label }}</span>
+        </button>
+        }
+        }
+      </div>
+    </div>
+    }
+
+    <!-- Seção Sobre -->
+    <div class="about-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Sobre</h2>
+        <div class="about-content" [innerHTML]="ong.description | safeHtml"></div>
+      </div>
+    </div>
+    <!-- Filiais -->
+    @if (ong.branches && ong.branches.length > 0) {
+    <div class="branches-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Nossas Filiais</h2>
+        <div class="branches-list">
+          @for (branch of ong.branches; track branch.id) {
+          <div class="branch-card">
+            <h3 class="branch-name">{{ branch.name }}</h3>
+            @if (branch.description) {
+            <p class="branch-description">{{ branch.description }}</p>
+            }
+
+            <div class="branch-details">
+              @if (branch.addresses && branch.addresses.length > 0) {
+              <div class="branch-address">
+                <strong>Endereço:</strong> {{ getAddress(branch.addresses) }}
+              </div>
+              }
+
+              @if (branch.phones && branch.phones.length > 0) {
+              <div class="branch-phones">
+                <strong>Telefones:</strong>
+                @for (phone of branch.phones; track phone.id) {
+                <span class="phone-item">{{ phone.number }}
+                  @if(phone.isWhatsapp) {
+                  <span class="whatsapp-badge">WhatsApp</span>
+                  }
+                </span>
+                }
+              </div>
+              }
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    }
+
+    @if (allAddresses.length > 0) {
+    <!-- Localização -->
+    <div class="location-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Localização</h2>
+        <app-map-view [addresses]="allAddresses"></app-map-view>
+      </div>
+    </div>
+    }
+    <!-- Seção de Pets -->
+    @if (pets.length > 0) {
+    <div class="pets-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Nossos Pets para Adoção</h2>
+        <div class="pet-list">
+          <div class="card_list">
+            @for (pet of pets; track $index) {
+            <div class="card_pet">
+              <app-pet-card [pet]="pet" cardType="compact" />
+            </div>
+            }
+          </div>
+          <div class="action">
+            <button class="btn_success_custom" [routerLink]="['/pets']" [queryParams]="{ ongId: ong.id }">
+              Ver todos os pets
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    } @else {
+    <!-- Seção Pets (quando não há pets) -->
+    <div class="pets-section">
+      <div class="section-card">
+        <h2 class="section-title f-aboreto">Conheça nossos pets</h2>
+        <div class="empty-pets">
+          <i class="pi pi-heart"></i>
+          <span>Nenhum pet disponível para adoção no momento</span>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>
+}
+
+<!-- Modal -->
+<p-confirmDialog #cd>
+  <ng-template #headless let-message let-onAccept="onAccept" let-onReject="onReject">
+    <div class="modal">
+      <p class="modal_title">{{ cd.confirmation?.header }}</p>
+      <p class="modal-body" [innerHTML]="cd.confirmation?.message"></p>
+
+      <div *ngIf="currentAction === 'approve'" class="modal-option">
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="addObservation" />
+          <span class="slider round"></span>
+        </label>
+        <span (click)="addObservation = !addObservation">
+          Deseja adicionar uma observação?
+        </span>
+      </div>
+
+      <div *ngIf="currentAction === 'reject' || addObservation" class="modal-input">
+        <label *ngIf="currentAction === 'reject'">Motivo da recusa:</label>
+        <textarea [(ngModel)]="observationText" rows="3" placeholder="Digite..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn_success_outline_custom" (click)="onReject()">
+          Voltar
+        </button>
+        <button (click)="onAccept()" class="btn_success_custom"
+          [disabled]="currentAction === 'reject' && (!observationText || observationText == '')">
+          {{ cd.confirmation?.acceptButtonProps.label }}
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-confirmDialog>

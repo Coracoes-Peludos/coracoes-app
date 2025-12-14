@@ -1,0 +1,224 @@
+<div class="default_base">
+  <div class="banner-section">
+    <div class="banner-decoration decoration-1"></div>
+    <div class="banner-decoration decoration-2"></div>
+
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Gerenciar Usuários</h1>
+        <p class="subtitle">Controle acesso de usuários e gerencie permissões do sistema</p>
+        <p class="description">
+          Ative, desative, edite ou gerencie as permissões dos usuários que fazem parte da nossa rede de proteção
+          animal.
+          Mantenha o controle total sobre quem acessa o sistema e suas funcionalidades.
+        </p>
+        <button class="back-home-btn" (click)="goBackToHome()">
+          <i class="pi pi-arrow-left"></i>
+          Voltar para Home
+        </button>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/svg/users_card.svg" alt="Gerenciamento de Usuários" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <div class="user_list">
+    <div class="table-container">
+      @if (loading && (!users || users.length === 0)) {
+      <div class="loading-container">
+        <app-loading txt="Aguarde um pouquinho… estamos buscando os usuários 🐾" />
+      </div>
+      }
+
+      <div class="card shadow-2" [class.hidden]="loading && (!users || users.length === 0)">
+        <p-table #dt [value]="users" dataKey="id" [rows]="rows" [totalRecords]="totalRecords" [lazy]="true"
+          (onLazyLoad)="onPageChange($event)" [loading]="loadingPaginator" [paginator]="true"
+          [showCurrentPageReport]="true" [rowsPerPageOptions]="[5, 10, 20, 50]" [globalFilterFields]="getFields()"
+          [columns]="cols" [tableStyle]="{ 'min-width': '70rem', 'width': '100%' }" [sortMode]="'single'"
+          currentPageReportTemplate="Mostrando {first}-{last} de {totalRecords} usuários">
+          <ng-template pTemplate="caption">
+            <div class="table-header">
+              <div class="header-content">
+                <h3 class="table-title">Lista de Usuários Cadastrados</h3>
+
+                <div class="header-actions">
+                  <!-- Busca -->
+                  <p-iconfield iconPosition="left" class="search-field">
+                    <p-inputicon>
+                      <i class="pi pi-search"></i>
+                    </p-inputicon>
+                    <input #searchInput pInputText type="text"
+                      (input)="dt.filterGlobal($any($event.target)?.value, 'contains')"
+                      placeholder="Buscar usuário pelo nome ou e-mail..." class="search-input" />
+                  </p-iconfield>
+
+                  <!-- Botão Novo Usuário -->
+                  <button class="btn_success_custom new-user-btn" (click)="createNewUser()">
+                    <i class="pi pi-user-plus"></i>
+                    Novo Usuário
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="header" let-columns>
+            <tr class="table-header-row">
+              <th *ngFor="let col of columns" class="table-header-cell">
+                <div class="header-cell-content">
+                  <span class="header-text">{{ col.header }}</span>
+                </div>
+              </th>
+              <th class="table-header-cell actions-header">
+                <span class="header-text">Ações</span>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-user let-columns="columns" let-rowIndex="rowIndex">
+            <tr class="table-row" [class.even]="rowIndex % 2 === 0">
+              <!-- Nome -->
+              <td class="table-cell">
+                <div class="cell-content">
+                  <div class="user-avatar">
+                    @if (user.profilePictureUrl) {
+                    <img [src]="user.profilePictureUrl" alt="{{ user.name }}" class="profile-picture">
+                    } @else {
+                    <div class="avatar-initial">
+                      {{ user.name.charAt(0).toUpperCase() }}
+                    </div>
+                    }
+                  </div>
+                  <div class="user-info">
+                    <span class="user-name">{{ user.name }}</span>
+                    <span *ngIf="user.ongName" class="user-ong">
+                      <i class="pi pi-building"></i> {{ user.ongName }}
+                    </span>
+                    <span *ngIf="user.phoneNumber" class="user-phone">
+                      <i class="pi pi-phone"></i> {{ user.phoneNumber }}
+                    </span>
+                  </div>
+                </div>
+              </td>
+
+              <!-- E-mail -->
+              <td class="table-cell">
+                <div class="cell-content">
+                  <span class="cell-text email">{{ user.email }}</span>
+                </div>
+              </td>
+
+              <!-- Permissões -->
+              <td class="table-cell">
+                <div class="cell-content">
+                  <div class="permissions-container">
+                    @for (permission of user.permissions; track permission) {
+                    <p-tag [value]="getPermissionDisplayName(permission)" [severity]="getPermissionSeverity(permission)"
+                      class="permission-tag" />
+                    }
+                    @if (user.permissions.length === 0) {
+                    <span class="no-permissions">Sem permissões</span>
+                    }
+                  </div>
+                </div>
+              </td>
+
+              <!-- Status -->
+              <td class="table-cell">
+                <div class="cell-content">
+                  <div class="tags-container">
+                    <p-tag [value]="getStatusName(user.isActive)" [severity]="getSeverity(user.isActive)"
+                      class="status-tag" />
+                  </div>
+                </div>
+              </td>
+
+              <!-- Data de Cadastro -->
+              <td class="table-cell">
+                <div class="cell-content">
+                  <span class="cell-text date">{{ user.createdAt | date: "dd/MM/yyyy HH:mm" }}</span>
+                </div>
+              </td>
+
+              <!-- Ações -->
+              <td class="table-cell actions-cell">
+                <div class="actions-container">
+                  @for (action of getFilteredActions(user.isActive); track action) {
+                  @if (!action.isSwitch) {
+                  <div class="action-item">
+                    <button class="action-btn action_icon" [class]="getActionButtonClass(action)"
+                      (click)="action.method(user, $event)" [pTooltip]="action.label">
+                      <i [ngClass]="action.icon"></i>
+                    </button>
+                  </div>
+                  }
+                  @if (action.isSwitch) {
+                  <div class="action-item">
+                    <label class="switch" [pTooltip]="action.label">
+                      <input type="checkbox" [checked]="user.isActive" (change)="toggleUserStatus(user, $event)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  }
+                  }
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr class="empty-row">
+              <td [attr.colspan]="cols.length + 1" class="empty-cell">
+                <div class="empty-state">
+                  <div class="empty-illustration">
+                    <img src="@assets/svg/no_data.svg" alt="Nenhum usuário encontrado" class="empty-image" />
+                  </div>
+                  <div class="empty-content">
+                    <h3 class="empty-title">Nenhum usuário encontrado</h3>
+                    <p class="empty-description">
+                      Não encontramos nenhum usuário cadastrado com os filtros informados.
+                    </p>
+                    <button class="btn_success_custom empty-action" (click)="clearFilters()">
+                      <i class="pi pi-refresh"></i>
+                      Limpar Filtros
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmação -->
+<p-confirmDialog #cd styleClass="custom-confirm-dialog" key="user_list_dialog">
+  <ng-template #headless let-message let-onAccept="onAccept" let-onReject="onReject">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ cd.confirmation?.header }}</h3>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-message" [innerHTML]="cd.confirmation?.message"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn_success_outline_custom modal-btn" (click)="onReject()">
+          Cancelar
+        </button>
+        <button (click)="onAccept()" class="btn_success_custom modal-btn">
+          {{ cd.confirmation?.acceptButtonProps.label }}
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-confirmDialog>
+
+<!-- Modal de Usuário -->
+<app-user-modal [(visible)]="modalVisible" [mode]="userToView ? 'view' : 'create'" [userToView]="userToView"
+  (userCreated)="onUserCreated($event)">
+</app-user-modal>

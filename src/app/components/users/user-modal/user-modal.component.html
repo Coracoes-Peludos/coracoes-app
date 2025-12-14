@@ -1,0 +1,163 @@
+<p-dialog [(visible)]="visible" [modal]="true" [style]="{ width: '600px' }" [draggable]="false" [resizable]="false"
+  [closable]="true" (onHide)="onHide()" [header]="title" [closeOnEscape]="true"
+  [breakpoints]="{ '960px': '75vw', '640px': '90vw' }" [contentStyle]="{ padding: '0' }">
+
+  <ng-template pTemplate="headless">
+    <div class="custom-dialog">
+      <!-- Header -->
+      <div class="dialog-header">
+        <h2 class="dialog-title">{{ title }}</h2>
+        <button class="dialog-close-btn" (click)="onHide()" aria-label="Fechar">
+          <i class="pi pi-times"></i>
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="dialog-content">
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+          <div class="form-content">
+
+            <!-- Exibe tipo de usuário (apenas para visualização) -->
+            @if (mode === 'view') {
+            <div class="form-group">
+              <label class="field-label">Tipo de Usuário</label>
+              <div class="permission-display">
+                <p-tag value="Administrador" severity="danger" class="permission-tag">
+                </p-tag>
+              </div>
+            </div>
+            }
+
+            <!-- Nome -->
+            <div class="form-group">
+              <label for="name" class="field-label">
+                Nome Completo <span class="required">*</span>
+              </label>
+              <input pInputText id="name" formControlName="name" placeholder="Digite o nome completo"
+                [class.p-invalid]="userForm.get('name')?.invalid && userForm.get('name')?.touched"
+                [disabled]="loading || mode === 'view'">
+              @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
+              <small class="p-error">
+                @if (userForm.get('name')?.errors?.['required']) {
+                Nome é obrigatório
+                }
+                @if (userForm.get('name')?.errors?.['minlength']) {
+                Mínimo de 3 caracteres
+                }
+              </small>
+              }
+            </div>
+
+            <!-- E-mail -->
+            <div class="form-group">
+              <label for="email" class="field-label">
+                E-mail <span class="required">*</span>
+              </label>
+              <input pInputText id="email" formControlName="email" placeholder="exemplo@email.com"
+                [class.p-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+                [disabled]="loading || mode === 'view'">
+              @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+              <small class="p-error">
+                @if (userForm.get('email')?.errors?.['required']) {
+                E-mail é obrigatório
+                }
+                @if (userForm.get('email')?.errors?.['email']) {
+                Digite um e-mail válido
+                }
+              </small>
+              }
+            </div>
+
+            <!-- Telefone -->
+            <div class="form-group">
+              <label for="phoneNumber" class="field-label">
+                Telefone <span class="required">*</span>
+              </label>
+              <div class="phone-field check_">
+                <p-inputMask mask="(99) 99999-9999" id="phoneNumber" formControlName="phoneNumber"
+                  placeholder="(99) 99999-9999"
+                  [class.p-invalid]="userForm.get('phoneNumber')?.invalid && userForm.get('phoneNumber')?.touched"
+                  [disabled]="loading || mode === 'view'">
+                </p-inputMask>
+                <div class="whatsapp-toggle checkbox_">
+                  <input id="isWhatsapp" type="checkbox" formControlName="isWhatsapp"
+                    [disabled]="loading || mode === 'view'" />
+                  <label for="isWhatsapp">WhatsApp</label>
+                </div>
+              </div>
+              @if (userForm.get('phoneNumber')?.invalid && userForm.get('phoneNumber')?.touched) {
+              <small class="p-error">Telefone é obrigatório</small>
+              }
+            </div>
+
+            <!-- Senha (apenas no modo criação) -->
+            @if (mode === 'create') {
+            <div class="form-group">
+              <label for="password" class="field-label">
+                Senha
+                <span class="field-hint">(opcional - se não informada, será gerado um código de primeiro acesso)</span>
+              </label>
+              <p-password id="password" formControlName="password" [toggleMask]="true" [feedback]="true"
+                placeholder="Digite uma senha" [inputStyle]="{ width: '100%' }" [promptLabel]="'Digite uma senha'"
+                [weakLabel]="'Fraca'" [mediumLabel]="'Média'" [strongLabel]="'Forte'" [disabled]="loading">
+              </p-password>
+              @if (userForm.get('password')?.invalid && userForm.get('password')?.touched) {
+              <small class="p-error">
+                @if (userForm.get('password')?.errors?.['minlength']) {
+                Mínimo de 6 caracteres
+                }
+                @if (userForm.get('password')?.errors?.['pattern']) {
+                Deve conter letras maiúsculas, minúsculas e números
+                }
+              </small>
+              }
+            </div>
+
+            <!-- Confirmar Senha -->
+            <div class="form-group">
+              <label for="confirmPassword" class="field-label">
+                Confirmar Senha
+              </label>
+              <p-password id="confirmPassword" formControlName="confirmPassword" [toggleMask]="true"
+                placeholder="Confirme a senha" [inputStyle]="{ width: '100%' }" [disabled]="loading">
+              </p-password>
+              @if (userForm.hasError('mismatch') && userForm.get('confirmPassword')?.touched) {
+              <small class="p-error">As senhas não coincidem</small>
+              }
+            </div>
+
+            <!-- Enviar e-mail de boas-vindas -->
+            <div class="form-group checkbox-field">
+              <div class="checkbox_">
+                <input id="sendWelcomeEmail" type="checkbox" formControlName="sendWelcomeEmail" [disabled]="loading" />
+                <label for="sendWelcomeEmail">Enviar e-mail de boas-vindas</label>
+              </div>
+              <small class="field-hint">
+                Envia um e-mail com as instruções de acesso ao novo administrador
+              </small>
+            </div>
+            }
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            @if (mode === 'create') {
+            <button type="submit" class="btn btn-success" [disabled]="!isFormValid || loading">
+              @if (loading) {
+              <i class="pi pi-spinner pi-spin"></i>
+              }
+              Cadastrar Administrador
+            </button>
+            }
+
+            @if (mode === 'view') {
+            <button type="button" class="btn btn-outline" (click)="onHide()">
+              Fechar
+            </button>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </ng-template>
+</p-dialog>

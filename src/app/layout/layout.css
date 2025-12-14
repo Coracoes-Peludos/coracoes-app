@@ -1,0 +1,15 @@
+:host {
+  height: auto;
+  min-height: 100dvh;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  min-height: calc(100dvh - 20dvh);
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+}

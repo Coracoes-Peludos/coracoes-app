@@ -1,0 +1,91 @@
+<section class="toolbar" [class]="isDash() ? 'dash' : ''">
+  <div class="itens">
+    <img class="logo" [ngSrc]="isDash() ? '@assets/img/logo-white.png' : '@assets/img/logo.png'" alt="logo" width="170"
+      height="67">
+
+    <button class="hamburger" (click)="toggleMenu()" [class.active]="isMenuOpen()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <section class="menu desktop-menu">
+      @for (item of menuItem(); track $index) {
+      <a class="menu-item" [routerLink]="item.path" [routerLinkActive]="item.path ? 'active' : ''"
+        #rla="routerLinkActive" (click)="handleMenuItemClick(item)">
+        @if (rla.isActive && item.path) { <img
+          [ngSrc]="isDash() ? '@assets/img/menu_pata_white.png' : '@assets/img/menu_pata.png'" alt="logo" width="19"
+          height="19">
+        }
+        {{ item.label }}
+      </a>
+      }
+
+      @if (isLoggedIn()) {
+      <div class="profile-menu-container">
+        <button class="profile-icon shadow-2" (click)="toggleProfileMenu()">
+          <img [ngSrc]="getProfilePhoto()" alt="Foto de perfil" width="35" height="35" class="profile-photo">
+        </button>
+
+        @if (isProfileMenuOpen()) {
+        <div class="profile-dropdown shadow-2">
+          @for (item of USER_MENU_DROP; track $index) {
+          <button class="dropdown-item" (click)="item?.action()">
+            <i [ngClass]="item.icon"></i>
+            <span>
+              {{item.label}}
+            </span>
+          </button>
+          }
+        </div>
+        }
+      </div>
+      }
+    </section>
+
+    <!-- Menu Mobile Simplificado -->
+    @if (isMenuOpen()) {
+    <div class="mobile-menu-overlay" (click)="closeMenu()"></div>
+    }
+    <section class="mobile-menu" [class.active]="isMenuOpen()">
+      <div class="mobile-menu-content">
+        @for (item of menuItem(); track $index) {
+        @if (item.path !== '/login') {
+        <a class="mobile-menu-item" [routerLink]="item.path" [routerLinkActive]="item.path ? 'active' : ''"
+          #rla="routerLinkActive" (click)="handleMenuItemClick(item)">
+          @if (rla.isActive && item.path) {
+          <img [ngSrc]="isDash() ? '@assets/img/menu_pata_white.png' : '@assets/img/menu_pata.png'" alt="logo"
+            width="19" height="19">
+          }
+          {{ item.label }}
+        </a>
+        }
+        }
+
+        <!-- Área de login/perfil mobile -->
+        <div class="mobile-profile-area">
+          @if (!isLoggedIn()) {
+          <a class="mobile-login-btn" [routerLink]="'/login'" (click)="closeMenu()">
+            Entrar
+          </a>
+          } @else {
+          <div class="mobile-profile-options">
+            <a class="mobile-menu-item" (click)="goToMyData(); closeMenu()">
+              <i class="icon-user"></i>
+              Meus Dados
+            </a>
+            <a class="mobile-menu-item logout-btn" (click)="logout(); closeMenu()">
+              <i class="icon-logout"></i>
+              Sair
+            </a>
+          </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+@if (showChangePasswordModal()) {
+<app-change-password-modal (closed)="onPasswordModalClosed()" />
+}

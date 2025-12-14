@@ -1,0 +1,494 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  width: 100dvw;
+  height: auto;
+  min-height: var(--min-height);
+  overflow-x: hidden;
+}
+
+.home .loading {
+  height: var(--min-height);
+}
+
+.home .home_img {
+  width: 100%;
+  height: 100dvh;
+  max-height: 650px;
+  min-height: 300px;
+  object-fit: cover;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.home .home_text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.home .home_text p {
+  text-align: center;
+  font-family: "Aboreto", system-ui;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  width: min(90%, 800px);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.img-logo {
+  width: min(16rem, 90vw);
+  height: min(16rem, 90vw);
+  background-color: #a7c686;
+  border-radius: 50%;
+  padding: 1rem;
+  object-fit: contain;
+  display: block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.img-dog {
+  border-radius: 50%;
+  width: min(18rem, 90vw);
+  height: min(18rem, 90vw);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.about {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 0;
+  width: 100%;
+}
+
+.about-title {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-family: "Aboreto", system-ui;
+  padding: 1rem 0 1.5rem 0;
+  margin: 0;
+}
+
+.about-text {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #3e3c3c;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.home .pet_list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.home .pet_list .title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.home .pet_list .card_list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.home .pet_list .card_list {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.home .pet_list .card_list .card_pet {
+  flex: 1 1 calc(33.333% - 1rem);
+  width: auto;
+  max-width: calc(100% / 3 - 1rem);
+}
+
+.home .pet_list .action {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.home .pet_list .action button {
+  padding: 0.75rem 3rem;
+  background: var(--cor-primaria) !important;
+  border-color: var(--cor-primaria) !important;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.home .pet_list .action button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.vertical-line-1,
+.vertical-line-2 {
+  width: 3px;
+  background-color: #ccc;
+  border-radius: 2px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.vertical-line-1 {
+  margin: 0 1rem;
+}
+
+.vertical-line-2 {
+  margin: 0 1rem;
+}
+
+.home .title {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  text-align: center;
+  margin: 0;
+  padding: 1rem 0;
+}
+
+.home .addres {
+  padding: 2rem 0;
+}
+
+/* Estilos para o Banner de Achados e Perdidos na Home */
+.lost-found-banner-section {
+  background: linear-gradient(135deg, var(--cor-light) 0%, #e8f4f1 100%);
+  border-radius: 12px;
+  margin: 2rem 0;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.lost-found-banner-section .banner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.lost-found-banner-section .banner-text {
+  flex: 1;
+}
+
+.lost-found-banner-section .banner-text .title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin: 0 0 1rem 0;
+  color: var(--cor-primaria);
+  text-align: left;
+  border-bottom: none;
+}
+
+.lost-found-banner-section .subtitle {
+  font-size: 1.25rem;
+  color: var(--cor-secundaria);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.lost-found-banner-section .description {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.lost-found-banner-section .banner-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lost-found-banner-section .banner-image {
+  flex: 0 0 35%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lost-found-banner-section .illustration {
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+}
+
+/* Botões específicos para o banner */
+.lost-found-banner-section .btn_success_custom,
+.lost-found-banner-section .btn_success_outline_custom {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.lost-found-banner-section .btn_success_custom:hover,
+.lost-found-banner-section .btn_success_outline_custom:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsividade para o banner na home */
+@media (max-width: 992px) {
+  .lost-found-banner-section .banner-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .lost-found-banner-section .banner-text .title {
+    text-align: center;
+  }
+
+  .lost-found-banner-section .description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .lost-found-banner-section .banner-actions {
+    justify-content: center;
+  }
+
+  .lost-found-banner-section .banner-image {
+    flex: 0 0 auto;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .lost-found-banner-section {
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .lost-found-banner-section .banner-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .lost-found-banner-section .btn_success_custom,
+  .lost-found-banner-section .btn_success_outline_custom {
+    width: 100%;
+    max-width: 250px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .lost-found-banner-section {
+    padding: 1rem;
+  }
+
+  .lost-found-banner-section .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .lost-found-banner-section .description {
+    font-size: 0.9rem;
+  }
+
+  .lost-found-banner-section .banner-image {
+    max-width: 200px;
+  }
+}
+
+/* Media Queries Otimizadas para o banner */
+@media (max-width: 1200px) {
+  .home .home_img {
+    height: 45vh;
+    max-height: 450px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .home .home_img {
+    height: 40vh;
+    max-height: 400px;
+  }
+
+  .about {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .home .home_img {
+    height: 35vh;
+    max-height: 350px;
+    background-attachment: scroll;
+    /* Remove parallax em mobile */
+  }
+
+  .home .home_text {
+    padding: 1.5rem;
+    min-height: 12dvh;
+  }
+
+  .about {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .about:nth-child(even) {
+    flex-direction: column-reverse;
+  }
+
+  .vertical-line-1,
+  .vertical-line-2 {
+    width: 80%;
+    height: 3px;
+    margin: 1rem auto;
+  }
+
+  .home .pet_list .card_list .card_pet {
+    flex: 1 1 calc(50% - 1rem);
+    min-width: 250px;
+  }
+
+  .default_base {
+    padding: 0 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .home .home_img {
+    height: 30vh;
+    max-height: 300px;
+  }
+
+  .home .home_text {
+    padding: 1rem;
+    min-height: 10dvh;
+  }
+
+  .home .pet_list .card_list {
+    gap: 1rem;
+  }
+
+  .home .pet_list .card_list .card_pet {
+    flex: 1 1 100%;
+    min-width: 100%;
+    max-width: 400px;
+  }
+
+  .home .pet_list .action button {
+    padding: 0.75rem 2rem;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .about {
+    padding: 1.5rem 0;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home .home_img {
+    height: 25vh;
+    min-height: 200px;
+  }
+
+  .home .home_text {
+    padding: 0.75rem;
+  }
+
+  .home .pet_list .title img {
+    display: none;
+  }
+
+  .home .home_text p {
+    width: 95%;
+    font-size: medium;
+  }
+
+  .img-logo,
+  .img-dog {
+    width: min(14rem, 80vw);
+    height: min(14rem, 80vw);
+  }
+
+  .home .pet_list {
+    gap: 1.5rem;
+  }
+
+  .default_base {
+    padding: 0 0.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .home .home_img {
+    height: 22vh;
+    min-height: 180px;
+  }
+
+  .home .home_text p {
+    font-size: 1.25rem;
+  }
+
+  .img-logo,
+  .img-dog {
+    width: 12rem;
+    height: 12rem;
+  }
+}
+
+/* Para telas muito grandes (4K) */
+@media (min-width: 2000px) {
+  .home .home_img {
+    height: 40vh;
+    max-height: 600px;
+  }
+
+  .default_base {
+    max-width: 1400px;
+  }
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  .home .home_img {
+    background-attachment: scroll;
+  }
+
+  .home .pet_list .action button {
+    transition: none;
+  }
+
+  .home .pet_list .action button:hover {
+    transform: none;
+  }
+}
+
+/* Suporte para orientação landscape em mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .home .home_img {
+    height: 70vh;
+    min-height: 250px;
+  }
+
+  .home .home_text {
+    min-height: 8dvh;
+    padding: 0.5rem;
+  }
+}

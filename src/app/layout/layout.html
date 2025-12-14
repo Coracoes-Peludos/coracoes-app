@@ -1,0 +1,11 @@
+<section
+  class="w-full min-h-screen h-auto flex flex-col justify-between bg-no-repeat bg-right-bottom  bg-[length:15%] sm:bg-[length:12%] md:bg-[length:15%] lg:bg-[length:10%]"
+  [ngClass]="{
+    'bg-[url(assets/img/footer.png)]': showBackground()
+  }">
+  <app-toolbar />
+  <section class="content">
+    <router-outlet></router-outlet>
+  </section>
+  <app-footer />
+</section>

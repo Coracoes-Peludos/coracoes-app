@@ -1,0 +1,76 @@
+<div class="default_base">
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Encontre uma ONG</h1>
+        <p class="subtitle">Conheça organizações que transformam vidas</p>
+        <p class="description">
+          Descubra ONGs dedicadas ao resgate, cuidado e proteção de animais que precisam de um novo começo.
+        </p>
+        <div class="banner-actions">
+          <button class="btn_success_custom" routerLink="/ong/register">
+            <i class="bi bi-plus-circle"></i>
+            Cadastre sua ONG
+          </button>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/img/ong_list_banner.png" alt="ONGs que ajudam animais" class="illustration">
+      </div>
+    </div>
+  </div>
+  <div class="list_ongs f-inter">
+    <div class="header">
+      <div class="search-input" [ngClass]="isLoading ? 'disabled' : ''">
+        <input type="text" placeholder="Busque uma ONG pelo nome..." [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()" #searchInput [disabled]="isLoading" />
+        @if (searchTerm) {
+        <button class="clear-search" (click)="clearSearch()" type="button" [disabled]="isLoading">
+          <i class="bi bi-x-circle"></i>
+        </button>
+        }
+        <i class="bi bi-search"></i>
+      </div>
+    </div>
+    <div class="ongs_container">
+      @if (isLoading) {
+      <div class="loading shadow-1">
+        <app-loading txt="Aguarde um pouquinho… estamos buscando as ONGs 🐾" />
+      </div>
+      }@else {
+      @for (ong of ongs; track $index) {
+      <app-ong-card [ong]="ong" />
+      }@empty {
+      <div class="empty-state">
+        <div class="empty-illustration">
+          <img src="@assets/img/not-found.png" alt="Nenhum pet encontrado" class="illustration">
+        </div>
+        <h3 class="f-inter">
+          @if (searchTerm) {
+          Nenhuma ONG encontrada para "{{searchTerm}}"
+          } @else {
+          Nenhuma ONG disponível no momento
+          }
+        </h3>
+        <p class="f-inter">
+          @if (searchTerm) {
+          Tente ajustar os termos da busca ou verificar a ortografia.
+          } @else {
+          Volte em breve para conhecer novas organizações cadastradas.
+          }
+        </p>
+
+        @if (searchTerm) {
+        <button class="btn_success_outline_custom" (click)="clearSearch()">
+          Limpar Busca
+        </button>
+        }
+      </div>
+      }
+      <app-pagination *ngIf="paginationConfig.totalCount > 0" [config]="paginationConfig" [showPageSizeSelector]="true"
+        (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+      </app-pagination>
+      }
+    </div>
+  </div>
+</div>

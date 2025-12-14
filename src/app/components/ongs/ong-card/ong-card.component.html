@@ -1,0 +1,26 @@
+<div class="ong_card shadow-2 f-inter">
+  <div class="logo_container shadow-1"
+    [style.backgroundImage]="'url(' + (ong.profilePicture?.url ?? '@assets/img/banner_home.png') + ')'">
+  </div>
+
+
+  <div class="content_container">
+    <p class="f-aboreto title">{{ ong.name }}</p>
+    <p class="description" [innerHTML]="ong.description | safeHtml"></p>
+
+    <div class="details">
+      <p class="detail-item"><strong>Endereço:</strong> {{ getAddress(ong.addresses) }}</p>
+      <p class="detail-item"><strong>Telefone/WhatsApp:</strong> {{ ong.phoneNumber }}</p>
+      <p class="detail-item"><strong>E-mail:</strong> {{ ong.email }}</p>
+      <div class="btn_container">
+        <div class="social_icons">
+          <p class="detail-item"><strong>Redes Sociais:</strong> </p>
+          <a *ngFor="let social of ong.socialMedias" [href]="social.link" target="_blank" rel="noopener noreferrer">
+            <i [ngClass]="[getIcon(social.name), 'icon-social', social.name]"></i>
+          </a>
+        </div>
+        <button class="btn_success_custom" (click)="view()">Visualizar</button>
+      </div>
+    </div>
+  </div>
+</div>

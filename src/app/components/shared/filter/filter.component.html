@@ -1,0 +1,26 @@
+<aside class="filters">
+  @if (imageSrc) {
+  <img class="filter-image" [src]="imageSrc" alt="Filtros" />
+  }
+
+  @for (menu of items; track $index) {
+  <section class="filter-group shadow-2" [class.expanded]="menu.expanded">
+    <header class="filter-header" (click)="toggleExpand(menu)">
+      <span>{{ menu.title }}</span>
+      <i class="bi cursor-pointer" [class.bi-chevron-down]="!menu.expanded" [class.bi-chevron-up]="menu.expanded"></i>
+    </header>
+
+    @if (menu.expanded) {
+    <div class="filter-options">
+      @for (subItem of menu.items; track $index) {
+      <label class="filter-option">
+        <input type="checkbox" [id]="subItem.id" [checked]="isChecked(menu.title, subItem.id)"
+          (change)="toggleFilter(menu.title, subItem.id, $event)" />
+        {{ subItem.title }}
+      </label>
+      }
+    </div>
+    }
+  </section>
+  }
+</aside>

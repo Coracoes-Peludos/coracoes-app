@@ -1,0 +1,341 @@
+<form class="w-full" [formGroup]="form" (ngSubmit)="send()">
+  <div class="default_base pet_add f-inter">
+    <!-- Header -->
+    <div class="form-header">
+      <p class="f-aboreto title">Dados do PET</p>
+      <p class="form-subtitle">Cadastre as informações completas do pet para o sistema de adoção</p>
+    </div>
+
+    <div class="flex flex-col gap-8">
+      <!-- Status de Adoção -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Status de Adoção</h3>
+          <p class="section-description">Informe a situação atual do pet no processo de adoção</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Status de adoção *</label>
+            <select formControlName="adoptionStatus" class="form-select"
+              [class.error]="form.get('adoptionStatus')?.touched && form.get('adoptionStatus')?.invalid">
+              <option disabled value="">Selecione o status...</option>
+              @for (s of status; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('adoptionStatus')?.touched && form.get('adoptionStatus')?.invalid) {
+            <small class="error-message">Status de adoção é obrigatório.</small>
+            }
+          </div>
+
+          @if (form.get('adoptionStatus')?.value === 'ADOTADO') {
+          <div class="form_group">
+            <label class="form-label" for="adoptedDate">Data de Adoção *</label>
+            <input type="date" id="adoptedDate" formControlName="adoptedDate" [max]="maxDate" class="form-input"
+              [class.error]="form.get('adoptedDate')?.touched && form.get('adoptedDate')?.invalid" />
+            @if (form.get('adoptedDate')?.touched && form.get('adoptedDate')?.invalid) {
+            <small class="error-message">Data de Adoção é obrigatória.</small>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Informações Básicas -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Informações Básicas</h3>
+          <p class="section-description">Dados principais de identificação do pet</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label" for="name">Nome *</label>
+            <input id="name" formControlName="name" placeholder="Nome do PET" class="form-input"
+              [class.error]="form.get('name')?.touched && form.get('name')?.invalid" />
+            @if (form.get('name')?.touched && form.get('name')?.invalid) {
+            <small class="error-message">Nome é obrigatório.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label" for="admissionDate">Data de Ingresso *</label>
+            <input type="date" id="admissionDate" formControlName="admissionDate" [max]="maxDate" class="form-input"
+              [class.error]="form.get('admissionDate')?.touched && form.get('admissionDate')?.invalid" />
+            @if (form.get('admissionDate')?.touched && form.get('admissionDate')?.invalid) {
+            <small class="error-message">Data de Ingresso é obrigatória.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label" for="breed">Raça *</label>
+            <input id="breed" formControlName="breed" placeholder="Raça do PET" class="form-input"
+              [class.error]="form.get('breed')?.touched && form.get('breed')?.invalid" />
+            @if (form.get('breed')?.touched && form.get('breed')?.invalid) {
+            <small class="error-message">Raça é obrigatória.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Endereço *</label>
+            <select formControlName="addressId" class="form-select"
+              [class.error]="form.get('addressId')?.touched && form.get('addressId')?.invalid">
+              <option disabled value="">Selecione o endereço...</option>
+              @for (s of address; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('addressId')?.touched && form.get('addressId')?.invalid) {
+            <small class="error-message">Endereço é obrigatório.</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Características Físicas -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Características Físicas</h3>
+          <p class="section-description">Informações sobre a aparência e características do pet</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Sexo *</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" id="genderF" formControlName="gender" value="F"
+                  [class.error]="form.get('gender')?.touched && form.get('gender')?.invalid" />
+                <span class="radio-label">Fêmea</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" id="genderM" formControlName="gender" value="M"
+                  [class.error]="form.get('gender')?.touched && form.get('gender')?.invalid" />
+                <span class="radio-label">Macho</span>
+              </label>
+            </div>
+            @if (form.get('gender')?.touched && form.get('gender')?.invalid) {
+            <small class="error-message">Sexo do animal é obrigatório.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Espécie *</label>
+            <select formControlName="species" class="form-select"
+              [class.error]="form.get('species')?.touched && form.get('species')?.invalid">
+              <option disabled value="">Selecione a espécie...</option>
+              @for (s of especie; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('species')?.touched && form.get('species')?.invalid) {
+            <small class="error-message">Espécie é obrigatória.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Porte *</label>
+            <select formControlName="size" class="form-select"
+              [class.error]="form.get('size')?.touched && form.get('size')?.invalid">
+              <option disabled value="">Selecione o porte...</option>
+              @for (s of porte; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('size')?.touched && form.get('size')?.invalid) {
+            <small class="error-message">Porte é obrigatório.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Cor predominante *</label>
+            <select formControlName="mainColor" class="form-select"
+              [class.error]="form.get('mainColor')?.touched && form.get('mainColor')?.invalid">
+              <option disabled value="">Selecione a cor...</option>
+              @for (s of cor; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('mainColor')?.touched && form.get('mainColor')?.invalid) {
+            <small class="error-message">Cor predominante é obrigatória.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Idade aproximada *</label>
+            <select formControlName="approximateAge" class="form-select"
+              [class.error]="form.get('approximateAge')?.touched && form.get('approximateAge')?.invalid">
+              <option disabled value="">Selecione a idade...</option>
+              @for (s of idade; track $index) {
+              <option [value]="s.id">{{ s.label }}</option>
+              }
+            </select>
+            @if (form.get('approximateAge')?.touched && form.get('approximateAge')?.invalid) {
+            <small class="error-message">Idade aproximada é obrigatória.</small>
+            }
+          </div>
+          <div class="form_group"></div> <!-- Espaço vazio para alinhamento -->
+        </div>
+      </div>
+
+      <!-- Fotos do PET -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Fotos do PET</h3>
+          <p class="section-description">Adicione fotos para mostrar o pet aos possíveis adotantes</p>
+        </div>
+
+        <div class="w-full files_" [class.dragover]="isDragOver" (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+          <div class="photo-upload" (click)="fileInput.click()">
+            <i class="pi pi-cloud-upload"></i>
+            <div class="upload-text">
+              <span class="upload-title">Selecione ou arraste fotos aqui</span>
+              <span class="upload-subtitle">Formatos suportados: JPG, PNG (Máx. 5MB por imagem)</span>
+            </div>
+            <input #fileInput type="file" multiple accept="image/*" (change)="onFilesSelected($event)" hidden />
+          </div>
+
+          <div class="photo-preview">
+            @for (photo of previewItems; track $index) {
+            <div class="photo-thumb">
+              <img [src]="photo.url" alt="Preview" />
+              <button type="button" class="remove-btn" (click)="removePhoto($index)" title="Remover">
+                <i class="pi pi-times"></i>
+              </button>
+            </div>
+            }
+            @if (!previewItems.length) {
+            <p class="no-photo-text">Nenhuma imagem selecionada.</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Saúde -->
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Saúde</h3>
+          <p class="section-description">Informações sobre a saúde e cuidados veterinários do pet</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label" for="deworming">
+              Vermifugação <span class="optional-text">(opcional)</span>
+            </label>
+            <input type="date" id="deworming" formControlName="deworming" [max]="maxDate" class="form-input"
+              [class.error]="form.get('deworming')?.touched && form.get('deworming')?.invalid" />
+            @if (form.get('deworming')?.touched && form.get('deworming')?.invalid) {
+            <small class="error-message">Data de vermifugação inválida.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label" for="rabiesVaccination">
+              Vacinação Antirrábica <span class="optional-text">(opcional)</span>
+            </label>
+            <input type="date" id="rabiesVaccination" formControlName="rabiesVaccination" [max]="maxDate"
+              class="form-input"
+              [class.error]="form.get('rabiesVaccination')?.touched && form.get('rabiesVaccination')?.invalid" />
+            @if (form.get('rabiesVaccination')?.touched && form.get('rabiesVaccination')?.invalid) {
+            <small class="error-message">Data da vacinação inválida.</small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form_group">
+            <label class="form-label">Castrado?</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" id="neuteredYes" formControlName="neutered" [value]="true"
+                  [class.error]="form.get('neutered')?.touched && form.get('neutered')?.invalid" />
+                <span class="radio-label">Sim</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" id="neuteredNo" formControlName="neutered" [value]="false"
+                  [class.error]="form.get('neutered')?.touched && form.get('neutered')?.invalid" />
+                <span class="radio-label">Não</span>
+              </label>
+            </div>
+            @if (form.get('neutered')?.touched && form.get('neutered')?.invalid) {
+            <small class="error-message">Informe se o animal é castrado.</small>
+            }
+          </div>
+
+          <div class="form_group">
+            <label class="form-label">Necessidades Especiais?</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" id="specialNeedsYes" formControlName="specialNeeds" [value]="true"
+                  [class.error]="form.get('specialNeeds')?.touched && form.get('specialNeeds')?.invalid" />
+                <span class="radio-label">Sim</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" id="specialNeedsNo" formControlName="specialNeeds" [value]="false"
+                  [class.error]="form.get('specialNeeds')?.touched && form.get('specialNeeds')?.invalid" />
+                <span class="radio-label">Não</span>
+              </label>
+            </div>
+            @if (form.get('specialNeeds')?.touched && form.get('specialNeeds')?.invalid) {
+            <small class="error-message">Informe se o animal possui necessidades especiais.</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-header">
+          <h3 class="section-title">Descrição e Histórico</h3>
+          <p class="section-description">Forneça informações detalhadas sobre o pet para os possíveis adotantes</p>
+        </div>
+        <div class="textarea-container">
+          <label class="form-label" for="description">Descrição *</label>
+          <app-quill-editor formControlName="description" placeholder="Descreva o pet (máximo 2000 caracteres)">
+          </app-quill-editor>
+
+          <div class="editor-footer">
+            <div class="char-counter" [class.warning]="descriptionTextLength > 1800">
+              {{ descriptionTextLength }}/2000 caracteres
+            </div>
+          </div>
+
+          @if (form.get('description')?.touched && form.get('description')?.invalid) {
+          @if (form.get('description')?.hasError('required')) {
+          <small class="error-message">Descrição é obrigatória.</small>
+          }
+          @if (form.get('description')?.hasError('maxlength')) {
+          <small class="error-message">Máximo de 2000 caracteres.</small>
+          }
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="form-actions">
+      <p-confirmdialog key="confirmPetDialog" [position]="'center'" [style]="{ width: '450px' }"
+        header="Pet cadastrado com sucesso!" icon="pi pi-paw text-green-500" acceptLabel="Ir para lista de pets"
+        acceptButtonStyleClass="p-button-success" [closable]="false" [rejectVisible]="false" />
+
+      <div class="actions">
+        <button type="button" class="btn_success_outline_custom" (click)="cancel()">
+          <i class="pi pi-arrow-left"></i> Voltar
+        </button>
+        <button type="submit" class="btn_success_custom" [disabled]="form.invalid || isSubmitting">
+          @if(isSubmitting) {
+          <i class="pi pi-spin pi-spinner"></i> Salvando... } @else {
+          Salvar Pet }
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

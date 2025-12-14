@@ -1,0 +1,111 @@
+<div class="default_base pets_gen_ong">
+  <!-- Banner Section - Gerenciar Pets -->
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Gerenciar Pets</h1>
+        <p class="subtitle">Adicione, edite e visualize todos os pets sob sua responsabilidade</p>
+        <p class="description">Gerencie o cadastro, informações e status de todos os animais disponíveis para adoção em
+          sua organização.</p>
+        <div class="banner-actions">
+          <button class="back-home-btn" routerLink="/painel/dashboard/home">
+            <i class="pi pi-arrow-left"></i>
+            Voltar para Home
+          </button>
+          <button class="add-pet-btn" (click)="navigate('/painel/dashboard/gen-pets/add')">
+            <i class="pi pi-plus"></i>
+            Adicionar Pet
+          </button>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/svg/pets_card.svg" alt="Gerenciamento de Pets" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <div class="pets-admin">
+    <app-filter [items]="items" [selectedFilters]="selectedFilters" [imageSrc]="'@assets/img/fotos/adopter-animals.png'"
+      (filtersChange)="onFilterChange()"></app-filter>
+
+    <main class="list">
+      <div class="search-bar">
+        <div class="search-input">
+          <input type="text" placeholder="Busque um pet pelo nome..." [(ngModel)]="termoBusca"
+            (ngModelChange)="onSearchChange()" #searchInput [disabled]="isLoading" />
+
+          @if (termoBusca) {
+          <button class="clear-search" (click)="limparBusca()" type="button" [disabled]="isLoading">
+            <i class="bi bi-x-circle"></i>
+          </button>
+          }
+
+          <i class="bi bi-search"></i>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      @if (isLoading) {
+      <div class="loading-container">
+        <app-loading txt="Aguarde um pouquinho… estamos buscando os pets 🐾" />
+      </div>
+      }
+
+      <!-- Cards List - Só aparece quando NÃO está loading E há pets -->
+      @if (!isLoading && pets && pets.length > 0) {
+      <div class="card_list">
+        @for (pet of pets; track $index) {
+        <div class="card_pet">
+          <app-pet-card [pet]="pet" cardType="default" />
+        </div>
+        }
+      </div>
+      }
+
+      <!-- Empty State - Só aparece quando NÃO está loading E NÃO há pets -->
+      @if (!isLoading && (!pets || pets.length === 0)) {
+      <div class="empty-state">
+        <div class="empty-illustration">
+          <img src="@assets/svg/no_data.svg" alt="Nenhum pet encontrado" class="empty-image" />
+        </div>
+        <div class="empty-content">
+          <h3 class="empty-title">
+            @if (termoBusca) {
+            Nenhum pet encontrado
+            } @else {
+            Nenhum pet cadastrado
+            }
+          </h3>
+          <p class="empty-description">
+            @if (termoBusca) {
+            Não encontramos nenhum pet com o nome "{{ termoBusca }}". Tente buscar com outros termos.
+            } @else {
+            Não há pets cadastrados no momento. Que tal adicionar o primeiro pet?
+            }
+          </p>
+          <div class="empty-actions">
+            @if (termoBusca) {
+            <button class="btn_success_custom empty-action" (click)="limparBusca()">
+              <i class="pi pi-refresh"></i>
+              Limpar Busca
+            </button>
+            } @else {
+            <button class="btn_success_custom empty-action" (click)="navigate('/painel/dashboard/gen-pets/add')">
+              <i class="pi pi-plus"></i>
+              Adicionar Primeiro Pet
+            </button>
+            }
+          </div>
+        </div>
+      </div>
+      }
+
+      <!-- Pagination - Só aparece quando NÃO está loading E há pets E há mais de uma página -->
+      @if (!isLoading && pets && pets.length > 0 && paginationConfig.totalCount > 0) {
+      <app-pagination [config]="paginationConfig" [showPageSizeSelector]="true" [pageSizeOptions]="pageSizeOptions"
+        (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+      </app-pagination>
+      }
+    </main>
+  </div>
+</div>

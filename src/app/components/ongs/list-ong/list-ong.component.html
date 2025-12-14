@@ -1,0 +1,197 @@
+<div class="default_base">
+  <!-- Banner Section - Novo Design -->
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <h1 class="f-aboreto title">Gerenciar ONGs</h1>
+        <p class="subtitle">Administre as organizações cadastradas no sistema</p>
+        <p class="description">Aprove, reprove ou gerencie o status das ONGs que fazem parte da nossa rede de proteção
+          animal.</p>
+        <button class="back-home-btn" (click)="goBackToHome()">
+          <i class="pi pi-arrow-left"></i>
+          Voltar para Home
+        </button>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/svg/ongs_card.svg" alt="Gerenciamento de ONGs" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <div class="ong_list">
+    <div class="table-container">
+      @if (loading && (!ongs || ongs.length === 0)) {
+      <div class="loading-container">
+        <app-loading txt="Aguarde um pouquinho… estamos buscando as ONGs 🐾" />
+      </div>
+      }
+      <div class="card shadow-2" [class.hidden]="loading && (!ongs || ongs.length === 0)">
+        <p-table #dt [value]="ongs" dataKey="id" [rows]="rows" [totalRecords]="totalRecords" [lazy]="true"
+          (onLazyLoad)="onPageChange($event)" [loading]="loadingPaginator" [paginator]="true"
+          [rowsPerPageOptions]="[5, 10, 20]" [globalFilterFields]="getFields()" [columns]="cols"
+          [tableStyle]="{ 'min-width': '70rem', 'width': '100%' }" [sortMode]="'single'" [first]="first"
+          [showCurrentPageReport]="true" currentPageReportTemplate="Mostrando {first}-{last} de {totalRecords} ongs">
+          <ng-template pTemplate="caption">
+            <div class="table-header">
+              <div class="header-content">
+                <h3 class="table-title">Lista de ONGs Cadastradas</h3>
+
+                <div class="header-actions">
+
+                  <p-select [options]="statuses" optionLabel="label" optionValue="value"
+                    placeholder="Filtrar por status" [(ngModel)]="selectedStatus" (onChange)="onStatusFilterChange()"
+                    class="status-select" [showClear]="true">
+                  </p-select>
+
+                  <p-iconfield iconPosition="left" class="search-field">
+                    <p-inputicon>
+                      <i class="pi pi-search"></i>
+                    </p-inputicon>
+                    <input #searchInput pInputText type="text"
+                      (input)="dt.filterGlobal($any($event.target)?.value, 'contains')"
+                      placeholder="Buscar ONG pelo nome..." class="search-input" />
+                  </p-iconfield>
+
+                </div>
+              </div>
+            </div>
+          </ng-template>
+
+
+          <ng-template pTemplate="header" let-columns>
+            <tr class="table-header-row">
+              <th *ngFor="let col of columns" [pSortableColumn]="col.field" class="table-header-cell">
+                <div class="header-cell-content">
+                  <span class="header-text">{{ col.header }}</span>
+                  <p-sortIcon [field]="col.field" class="sort-icon"></p-sortIcon>
+                </div>
+              </th>
+              <th class="table-header-cell actions-header">
+                <span class="header-text">Ações</span>
+              </th>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-ong let-columns="columns" let-rowIndex="rowIndex">
+            <tr class="table-row" [class.even]="rowIndex % 2 === 0">
+              <td *ngFor="let td of columns" class="table-cell">
+                <div class="cell-content">
+                  @if (!td.isTag && !td.isDate) {
+                  <span class="cell-text">{{ ong[td.field] }}</span>
+                  }
+                  @if (td.isDate) {
+                  <span class="cell-text date">{{ ong[td.field] | date : "dd/MM/yyyy" }}</span>
+                  }
+                  @if (td.isTag) {
+                  <div class="tags-container">
+                    <p-tag [value]="getStatusName(ong.status)" [severity]="getSeverity(ong.status)"
+                      class="status-tag" />
+                    @if (ong.status != 'APROVADO_OBSERVACAO' && ong.observation) {
+                    <p-tag value="OBSERVAÇÃO" severity="warn" class="observation-tag" />
+                    }
+                  </div>
+                  }
+                </div>
+              </td>
+              <td class="table-cell actions-cell">
+                <div class="actions-container">
+                  @for (action of getFilteredActions(ong.status); track action) {
+                  @if (!action.isSwitch) {
+                  <div class="action-item">
+                    <button class="action-btn action_icon" [class]="getActionButtonClass(action)"
+                      (click)="action.method(ong, $event)" [pTooltip]="action.label">
+                      <i [ngClass]="action.icon"></i>
+                    </button>
+                  </div>
+                  }
+                  @if (action.isSwitch) {
+                  <div class="action-item">
+                    <label class="switch" [pTooltip]="action.label">
+                      <input type="checkbox" [checked]="ong.status == 'ATIVO'"
+                        (change)="toggleOngStatus(ong, $event)" />
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  }
+                  }
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr class="empty-row">
+              <td [attr.colspan]="cols.length + 1" class="empty-cell">
+                <div class="empty-state">
+                  <div class="empty-illustration">
+                    <img src="@assets/svg/no_data.svg" alt="Nenhuma ONG encontrada" class="empty-image" />
+                  </div>
+                  <div class="empty-content">
+                    <h3 class="empty-title">Nenhuma ONG encontrada</h3>
+                    <p class="empty-description">
+                      Não encontramos nenhuma organização cadastrada com o nome informado.
+                    </p>
+                    <button class="btn_success_custom empty-action" (click)="clearFilters()">
+                      <i class="pi pi-refresh"></i>
+                      Limpar Filtros
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmação -->
+<p-confirmDialog #cd styleClass="custom-confirm-dialog" key="lis_ong_dialog">
+  <ng-template #headless let-message let-onAccept="onAccept" let-onReject="onReject">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title">{{ cd.confirmation?.header }}</h3>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-message" [innerHTML]="cd.confirmation?.message"></p>
+
+        @if (currentAction === 'approve') {
+        <div class="modal-option">
+          <label class="checkbox-option">
+            <input type="checkbox" [(ngModel)]="addObservation" class="checkbox-input" />
+            <span class="checkmark"></span>
+            <span class="checkbox-label">Deseja adicionar uma observação?</span>
+          </label>
+        </div>
+        }
+
+        @if (currentAction === 'reject' || currentAction === 'disable' || addObservation) {
+        <div class="modal-textarea">
+          <label for="observationText" class="textarea-label">
+            @if (currentAction === 'reject') {
+            Motivo da recusa:
+            } @else if (currentAction === 'disable') {
+            Motivo da desativação:
+            } @else {
+            Observação:
+            }
+          </label>
+          <textarea id="observationText" [(ngModel)]="observationText" rows="4"
+            placeholder="Digite sua observação aqui..." class="textarea-field"></textarea>
+        </div>
+        }
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn_success_outline_custom modal-btn" (click)="onReject()">
+          Cancelar
+        </button>
+        <button (click)="onAccept()" class="btn_success_custom modal-btn"
+          [disabled]="(currentAction === 'reject' || currentAction === 'disable') && (!observationText || observationText == '')">
+          {{ cd.confirmation?.acceptButtonProps.label }}
+        </button>
+      </div>
+    </div>
+  </ng-template>
+</p-confirmDialog>

@@ -1,0 +1,159 @@
+<div class="default_base">
+  @if (loading) {
+  <div class="loading">
+    <app-loading txt="Carregando informações do usuário..." />
+  </div>
+  } @else if (user) {
+  <!-- Banner Section -->
+  <div class="banner-section">
+    <div class="banner-content">
+      <div class="banner-text">
+        <button class="back-btn" (click)="goBackToList()">
+          <i class="pi pi-arrow-left"></i>
+          Voltar
+        </button>
+        <div class="user-header">
+          <div class="user-avatar-large">
+            @if (user.profilePictureUrl) {
+            <img [src]="user.profilePictureUrl" alt="{{ user.name }}" class="profile-picture-large">
+            } @else {
+            <div class="avatar-initial-large">
+              {{ user.name.charAt(0).toUpperCase() }}
+            </div>
+            }
+          </div>
+          <div class="user-info-header">
+            <h1 class="f-aboreto title">{{ user.name }}</h1>
+            <div class="user-meta">
+              @for (permission of user.permissions; track permission) {
+              <p-tag [value]="getPermissionDisplayName(permission)" [severity]="getPermissionSeverity(permission)"
+                class="permission-tag" />
+              }
+              <span class="user-status" [class.active]="user.isActive">
+                <i class="pi pi-circle-fill"></i>
+                {{ user.isActive ? 'Ativo' : 'Inativo' }}
+              </span>
+            </div>
+
+            <div class="user-contact">
+              @if (user.email) {
+              <div class="contact-item">
+                <i class="pi pi-envelope"></i>
+                <span>{{ user.email }}</span>
+              </div>
+              }
+              @if (user.phoneNumber) {
+              <div class="contact-item">
+                <i class="pi pi-phone"></i>
+                <span>{{ user.phoneNumber }}</span>
+              </div>
+              }
+              @if (user.createdAt) {
+              <div class="contact-item">
+                <i class="pi pi-calendar"></i>
+                <span>Membro desde {{ user.createdAt | date:'dd/MM/yyyy' }}</span>
+              </div>
+              }
+            </div>
+
+            @if (isCurrentUser) {
+            <div class="user-actions">
+              <button class="btn_success_outline_custom" (click)="editProfile()">
+                <i class="pi pi-user-edit"></i>
+                Editar Perfil
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      <div class="banner-image">
+        <img src="@assets/svg/user_profile.svg" alt="Perfil do Usuário" class="illustration">
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção de Pets do Usuário -->
+
+  <div class="user-pets-section">
+    <div class="section-header">
+      <h2 class="section-title">
+        <i class="pi pi-heart"></i>
+        Pets Cadastrados
+        <span class="pets-count">({{ petsTotalCount }})</span>
+      </h2>
+      @if (isCurrentUser) {
+      <button class="btn_success_custom" routerLink="/painel/dashboard/gen-lost-found/add">
+        <i class="pi pi-plus"></i>
+        Reportar Novo Pet
+      </button>
+      }
+    </div>
+
+    @if (loadingPets && userPets.length === 0) {
+    <div class="loading-container">
+      <app-loading txt="Carregando pets do usuário..." />
+    </div>
+    }
+
+    @if (!loadingPets && userPets.length === 0) {
+    <div class="empty-pets">
+      <div class="empty-illustration">
+        <img src="@assets/svg/no_pets.svg" alt="Nenhum pet cadastrado" class="empty-image">
+      </div>
+      <div class="empty-content">
+        <h3 class="empty-title">Nenhum pet cadastrado</h3>
+        <p class="empty-description">
+          {{ isCurrentUser
+          ? 'Você ainda não cadastrou nenhum pet achado ou perdido.'
+          : 'Este usuário ainda não cadastrou nenhum pet.'
+          }}
+        </p>
+        @if (isCurrentUser) {
+        <button class="btn_success_custom empty-action" routerLink="/painel/dashboard/gen-lost-found/add">
+          <i class="pi pi-plus"></i>
+          Cadastrar Primeiro Pet
+        </button>
+        }
+      </div>
+    </div>
+    }
+
+    @if (userPets.length > 0) {
+    <div class="pets-grid">
+      @for (pet of userPets; track pet.id) {
+      <div class="pet-card-wrapper">
+        <app-pet-card [lost_found]="pet" [cardType]="'lost-found'" [typeButtonsLostFound]="'simple'" />
+      </div>
+      }
+    </div>
+
+    <!-- Paginação para Pets -->
+    <!-- @if (petsTotalCount > petsPageSize) {
+    <div class="pets-pagination">
+      <div class="pagination-info">
+        Mostrando {{ (petsPage - 1) * petsPageSize + 1 }} -
+        {{ Math.min(petsPage * petsPageSize, petsTotalCount) }} de {{ petsTotalCount }} pets
+      </div>
+      <div class="pagination-controls">
+        <button class="pagination-btn" [disabled]="petsPage === 1" (click)="onPetsPageChange(petsPage - 1)">
+          <i class="pi pi-chevron-left"></i>
+        </button>
+
+        @for (page of getPages(); track page) {
+        <button class="pagination-btn" [class.active]="page === petsPage" (click)="onPetsPageChange(page)">
+          {{ page }}
+        </button>
+        }
+
+        <button class="pagination-btn" [disabled]="petsPage * petsPageSize >= petsTotalCount"
+          (click)="onPetsPageChange(petsPage + 1)">
+          <i class="pi pi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    } -->
+    }
+  </div>
+  }
+</div>
